@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, spacing } from '../theme';
+import { spacing, type } from '../theme';
 import { SketchArrow } from './SketchArrow';
 
 type Props = {
@@ -20,7 +20,7 @@ export function DrawerToggle({ label, open, onPress, arrowSide = 'end', inset = 
       style={[styles.row, inset > 0 ? { marginLeft: inset } : null]}
     >
       {arrowSide === 'start' ? arrow : null}
-      <Text style={styles.label}>{label}</Text>
+      <Text style={type.label}>{label}</Text>
       {arrowSide === 'end' ? arrow : null}
     </Pressable>
   );
@@ -32,11 +32,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: spacing.sm,
-    paddingVertical: spacing.xs,
-  },
-  label: {
-    color: colors.ink,
-    fontWeight: '800',
-    fontSize: 16,
+    minHeight: 32,
   },
 });

@@ -1,37 +1,17 @@
-import { Image, StyleSheet, View } from 'react-native';
-
-const SOURCE_WIDTH = 30;
-const SOURCE_HEIGHT = 65;
+import Svg, { Path } from 'react-native-svg';
+import { colors } from '../theme';
 
 type Props = {
   direction: 'down' | 'right';
   size?: number;
+  color?: string;
 };
 
-export function SketchArrow({ direction, size = 22 }: Props) {
-  const height = size;
-  const width = (size * SOURCE_WIDTH) / SOURCE_HEIGHT;
-  const boxWidth = direction === 'right' ? height : width;
-  const boxHeight = direction === 'right' ? width : height;
-
+// A fine chevron: right when a drawer is closed, down when it is open.
+export function SketchArrow({ direction, size = 14, color = colors.gold }: Props) {
   return (
-    <View style={[styles.box, { width: boxWidth, height: boxHeight }]}>
-      <Image
-        source={require('../../assets/sketch-arrow.png')}
-        accessible={false}
-        style={{
-          width,
-          height,
-          transform: [{ rotate: direction === 'right' ? '-90deg' : '0deg' }],
-        }}
-      />
-    </View>
+    <Svg width={size} height={size} viewBox="0 0 16 16" style={{ transform: [{ rotate: direction === 'down' ? '90deg' : '0deg' }] }}>
+      <Path d="M 5 2.5 L 11 8 L 5 13.5" stroke={color} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
   );
 }
-
-const styles = StyleSheet.create({
-  box: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Circle } from 'react-native-svg';
 import { searchTrackMeta } from '../navigation/tracks';
-import { sketchCirclePath } from '../sketch';
 import type { SearchTrack } from '../types/demo';
-import { colors, spacing } from '../theme';
+import { colors, spacing, type } from '../theme';
 import { SketchFrame } from './SketchFrame';
 import { WheelIcon } from './WheelIcon';
 
@@ -106,7 +105,7 @@ export function ModeWheel({ index, onChange, onOpen }: Props) {
           onPress={() => onOpen(current.id)}
           style={styles.namePress}
         >
-          <SketchFrame fill={colors.card} seed={11} style={styles.nameFrame} contentStyle={styles.namePad}>
+          <SketchFrame fill={colors.card} gilded style={styles.nameFrame} contentStyle={styles.namePad}>
             <Text style={styles.name}>{current.id}</Text>
           </SketchFrame>
         </Pressable>
@@ -146,19 +145,17 @@ export function ModeWheel({ index, onChange, onOpen }: Props) {
               style={{ position: 'absolute', left: -pad, top: -pad }}
             >
               {front ? (
-                <Path
-                  d={sketchCirclePath(DISC, itemIndex + 3)}
-                  fill="none"
-                  stroke={colors.likeStamp}
-                  strokeWidth={10}
-                />
+                <Circle cx={DISC / 2} cy={DISC / 2} r={DISC / 2 + 2} fill={colors.goldLight} fillOpacity={0.35} />
               ) : null}
-              <Path
-                d={sketchCirclePath(DISC, itemIndex + 3)}
-                fill={colors.wheel}
-                stroke={colors.ink}
-                strokeWidth={1.75}
+              <Circle
+                cx={DISC / 2}
+                cy={DISC / 2}
+                r={DISC / 2 - 3}
+                fill={front ? colors.parchment : colors.parchmentStrong}
+                stroke={front ? colors.sapphire : colors.gold}
+                strokeWidth={front ? 3 : 1.25}
               />
+              <Circle cx={DISC / 2} cy={DISC / 2} r={DISC / 2 - 9} fill="none" stroke={colors.gold} strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 5" />
             </Svg>
             <View style={styles.iconSlot} pointerEvents="none">
               <WheelIcon track={item.id} />
@@ -197,9 +194,8 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.md,
   },
   name: {
-    color: colors.ink,
-    fontWeight: '800',
-    fontSize: 22,
+    ...type.title,
+    fontSize: 24,
     textAlign: 'center',
   },
   disc: {

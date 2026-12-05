@@ -1,0 +1,71 @@
+import { StyleSheet, Text, View } from 'react-native';
+import { demoUser } from '../data/mockData';
+import { maxEnergy, nextRegenLabel } from '../store/energy';
+import { useAppStore } from '../store/useAppStore';
+import { colors, spacing, type } from '../theme';
+
+// The portfolio's top status strip, used here as the explorer's HUD: who you are, and your energy.
+export function StatusStrip() {
+  const energyTokens = useAppStore((state) => state.energyTokens);
+  const isPaidMember = useAppStore((state) => state.isPaidMember);
+  const lastRegenTimestamp = useAppStore((state) => state.lastRegenTimestamp);
+  const isIncognito = useAppStore((state) => state.isIncognito);
+  const cap = maxEnergy(isPaidMember);
+  const regen = nextRegenLabel(energyTokens, lastRegenTimestamp, Date.now(), isPaidMember);
+
+  return (
+    <View style={styles.strip}>
+      <View style={styles.side}>
+        <View style={[styles.dot, isIncognito ? styles.dotHidden : null]} />
+        <Text style={type.label} numberOfLines={1}>
+          {isIncognito ? `${demoUser.name} · Incognito` : demoUser.name}
+        </Text>
+      </View>
+      <View style={styles.side} accessibilityLabel={`${energyTokens} of ${cap} energy. ${regen}.`}>
+        <Text style={styles.spark}>✦</Text>
+        <Text style={[type.label, styles.energy]} numberOfLines={1}>
+          {energyTokens}/{cap} Energy
+        </Text>
+        <Text style={type.label} numberOfLines={1}>
+          · {regen}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  strip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    backgroundColor: 'rgba(227, 245, 255, 0.85)',
+    borderBottomWidth: 1,
+    borderBottomColor: colors.hairline,
+  },
+  side: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flexShrink: 0,
+  },
+  dot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.sapphire,
+  },
+  dotHidden: {
+    backgroundColor: colors.inkSoft,
+  },
+  spark: {
+    color: colors.gold,
+    fontSize: 12,
+  },
+  energy: {
+    color: colors.gold,
+  },
+});

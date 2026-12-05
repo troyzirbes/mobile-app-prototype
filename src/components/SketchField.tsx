@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, spacing } from '../theme';
+import { colors, radii, shadow, spacing, type } from '../theme';
 import { SketchArrow } from './SketchArrow';
-import { SketchFrame } from './SketchFrame';
 
 type Props = {
   value: string;
@@ -15,7 +14,7 @@ type Props = {
 export function SketchField({ value, onChangeText, align = 'center', labelInset = 0, open = true, onToggle }: Props) {
   const label = (
     <>
-      <Text style={styles.or}>or type it out</Text>
+      <Text style={styles.or}>Or type it out</Text>
       <SketchArrow direction={open ? 'down' : 'right'} size={20} />
     </>
   );
@@ -46,20 +45,20 @@ export function SketchField({ value, onChangeText, align = 'center', labelInset 
         </View>
       )}
       {open ? (
-        <SketchFrame fill={colors.card} seed={6} style={styles.stretch} contentStyle={styles.inputPad}>
+        <View style={styles.field}>
           <View style={styles.fieldRow}>
             <TextInput
               value={value}
               onChangeText={onChangeText}
-              placeholder="illustrative AI prompt for display only"
+              placeholder="Describe who you hope to meet"
               placeholderTextColor={colors.muted}
               style={styles.input}
             />
             <View accessible={false} style={styles.send}>
-              <SketchArrow direction="right" size={26} />
+              <SketchArrow direction="right" size={16} color={colors.parchment} />
             </View>
           </View>
-        </SketchFrame>
+        </View>
       ) : null}
     </View>
   );
@@ -82,18 +81,18 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   or: {
-    color: colors.ink,
-    fontWeight: '700',
-    fontSize: 15,
-    lineHeight: 22,
+    ...type.label,
   },
-  stretch: {
+  field: {
     alignSelf: 'stretch',
-  },
-  inputPad: {
-    paddingLeft: spacing.xxl,
-    paddingRight: spacing.xl,
-    paddingVertical: spacing.sm,
+    backgroundColor: colors.parchment,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radii.card,
+    paddingLeft: spacing.lg,
+    paddingRight: spacing.sm,
+    paddingVertical: spacing.xs,
+    ...shadow,
   },
   fieldRow: {
     width: '100%',
@@ -102,18 +101,17 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   input: {
+    ...type.body,
     flex: 1,
-    color: colors.ink,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 16,
     paddingVertical: spacing.sm,
     userSelect: 'text',
   },
   send: {
     width: 36,
     height: 36,
-    borderRadius: 18,
-    backgroundColor: colors.muted,
+    borderRadius: radii.button,
+    backgroundColor: colors.sapphire,
     alignItems: 'center',
     justifyContent: 'center',
   },

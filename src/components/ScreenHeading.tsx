@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing } from '../theme';
+import { colors, spacing, type } from '../theme';
 import { InfoBubble } from './InfoBubble';
 
 type Props = {
@@ -64,11 +64,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
+    ...type.title,
     flexShrink: 1,
-    color: colors.ink,
-    fontSize: 22,
-    fontWeight: '800',
-    lineHeight: 28,
     textAlign: 'center',
   },
   titleStart: {
@@ -77,9 +74,11 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   detail: {
-    color: colors.muted,
-    lineHeight: 20,
-    textAlign: 'center',
+    ...type.bodySoft,
+    textAlign: 'left',
+    borderLeftWidth: 2,
+    borderLeftColor: colors.gold,
+    paddingLeft: spacing.md,
   },
   detailStart: {
     textAlign: 'left',

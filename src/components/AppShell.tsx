@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing } from '../theme';
+import { colors, spacing, type } from '../theme';
 import { AdventureScreen } from './AdventureScreen';
 import { AppInfoScreen } from './AppInfoScreen';
 import { ContextualNav } from './ContextualNav';
@@ -12,6 +12,7 @@ import { LikesHubScreen } from './LikesHubScreen';
 import { LocationScreen } from './LocationScreen';
 import { MyProfileScreen } from './MyProfileScreen';
 import { PersonScreen } from './PersonScreen';
+import { StatusStrip } from './StatusStrip';
 import { TrackScreen } from './TrackScreen';
 
 export function AppShell() {
@@ -61,6 +62,7 @@ export function AppShell() {
 
   return (
     <View style={styles.frame}>
+      {screen !== 'Intro' ? <StatusStrip /> : null}
       {statusMessage ? (
         <View style={styles.notice}>
           <Text style={styles.noticeText}>{statusMessage}</Text>
@@ -85,14 +87,16 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.lg,
     marginTop: spacing.sm,
     backgroundColor: colors.ink,
-    borderRadius: 999,
+    borderLeftWidth: 3,
+    borderLeftColor: colors.goldLight,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
   noticeText: {
-    color: colors.white,
-    fontWeight: '700',
+    ...type.body,
+    color: colors.parchment,
     fontSize: 13,
+    lineHeight: 18,
   },
   body: {
     flex: 1,

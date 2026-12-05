@@ -1,32 +1,30 @@
-import { useState, type ReactNode } from 'react';
-import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-import { sketchRoundRectPath } from '../sketch';
-import { colors, spacing } from '../theme';
+import type { ReactNode } from 'react';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { colors, radii, shadow, spacing } from '../theme';
 
 type Props = {
   children: ReactNode;
   fill: string;
   stroke?: string;
   seed?: number;
+  gilded?: boolean;
   style?: StyleProp<ViewStyle>;
   contentStyle?: StyleProp<ViewStyle>;
 };
 
-export function SketchFrame({ children, fill, stroke = colors.ink, seed = 1, style, contentStyle }: Props) {
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const onLayout = (event: LayoutChangeEvent) => {
-    const { width, height } = event.nativeEvent.layout;
-    setSize((current) => (current.width === width && current.height === height ? current : { width, height }));
-  };
-
+// A parchment panel: hairline edge, soft shadow, optional gold rule along the top.
+// (Kept under its old name so every screen picks up the new look; `seed` is no longer used.)
+export function SketchFrame({ children, fill, stroke, gilded = false, style, contentStyle }: Props) {
+  const isCard = fill === colors.card || fill === colors.white;
   return (
-    <View onLayout={onLayout} style={[styles.frame, style]}>
-      {size.width > 0 && size.height > 0 ? (
-        <Svg width={size.width} height={size.height} style={StyleSheet.absoluteFill} pointerEvents="none">
-          <Path d={sketchRoundRectPath(size.width, size.height, seed)} fill={fill} stroke={stroke} strokeWidth={2} />
-        </Svg>
-      ) : null}
+    <View
+      style={[
+        styles.frame,
+        isCard ? styles.card : { backgroundColor: fill, borderColor: stroke ?? fill },
+        gilded ? styles.gilded : null,
+        style,
+      ]}
+    >
       <View style={[styles.content, contentStyle]}>{children}</View>
     </View>
   );
@@ -35,10 +33,20 @@ export function SketchFrame({ children, fill, stroke = colors.ink, seed = 1, sty
 const styles = StyleSheet.create({
   frame: {
     alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderRadius: radii.card,
+  },
+  card: {
+    backgroundColor: colors.parchment,
+    borderColor: colors.hairline,
+    ...shadow,
+  },
+  gilded: {
+    borderTopWidth: 2,
+    borderTopColor: colors.gold,
   },
   content: {
-    paddingLeft: spacing.xxl,
-    paddingRight: spacing.xl,
+    paddingHorizontal: spacing.xl,
     paddingVertical: spacing.lg,
   },
 });

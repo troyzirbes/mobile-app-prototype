@@ -1,6 +1,5 @@
-import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
-import { colors, spacing } from '../theme';
-import { SketchFrame } from './SketchFrame';
+import { Pressable, StyleSheet, Text } from 'react-native';
+import { colors, radii, spacing, type } from '../theme';
 
 type Props = {
   label: string;
@@ -11,38 +10,48 @@ type Props = {
   block?: boolean;
 };
 
-export function SketchButton({
-  label,
-  onPress,
-  fill = colors.likeStamp,
-  textColor = colors.white,
-  seed = 3,
-  block = false,
-}: Props) {
-  const frameStyle: StyleProp<ViewStyle> = block ? styles.block : undefined;
+// Primary actions are solid sapphire; buttons given a light fill render as quiet outlined ones.
+export function SketchButton({ label, onPress, fill = colors.sapphire, textColor, block = false }: Props) {
+  const quiet = fill === colors.card || fill === colors.white || fill === colors.parchment;
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={frameStyle}>
-      <SketchFrame fill={fill} seed={seed} style={frameStyle} contentStyle={styles.pad}>
-        <Text style={[styles.label, block ? styles.center : null, { color: textColor }]}>{label}</Text>
-      </SketchFrame>
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.base,
+        quiet ? styles.quiet : { backgroundColor: fill, borderColor: fill },
+        block ? styles.block : null,
+        pressed ? styles.pressed : null,
+      ]}
+    >
+      <Text style={[type.button, styles.label, { color: textColor ?? (quiet ? colors.ink : colors.parchment) }]}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  base: {
+    alignSelf: 'flex-start',
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.sm,
+    borderWidth: 1,
+    borderRadius: radii.button,
+  },
+  quiet: {
+    backgroundColor: colors.parchment,
+    borderColor: colors.border,
+  },
   block: {
     alignSelf: 'stretch',
   },
-  pad: {
-    paddingLeft: spacing.lg,
-    paddingRight: spacing.lg,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.sm,
+  pressed: {
+    opacity: 0.85,
   },
   label: {
-    fontWeight: '800',
-  },
-  center: {
     textAlign: 'center',
   },
 });

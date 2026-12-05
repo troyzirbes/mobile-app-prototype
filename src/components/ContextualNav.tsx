@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { contextualNav } from '../navigation/contextualNav';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing } from '../theme';
+import { colors, fonts, spacing } from '../theme';
 
 export function ContextualNav() {
   const screen = useAppStore((state) => state.activeScreen);
@@ -38,31 +38,41 @@ export function ContextualNav() {
 const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
-    borderTopWidth: 2,
-    borderTopColor: colors.ink,
-    backgroundColor: colors.card,
-    paddingVertical: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.hairline,
+    backgroundColor: colors.parchment,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.sm,
   },
   item: {
     flex: 1,
     alignItems: 'center',
-    gap: spacing.xs,
+    gap: spacing.sm,
     paddingHorizontal: 2,
+    minHeight: 44,
   },
   diamond: {
-    width: 10,
-    height: 10,
+    width: 14,
+    height: 14,
     borderWidth: 1.5,
-    borderColor: colors.coralDeep,
+    borderColor: colors.gold,
+    backgroundColor: colors.parchment,
     transform: [{ rotate: '45deg' }],
   },
   diamondOn: {
-    backgroundColor: colors.coralDeep,
+    backgroundColor: colors.goldLight,
+    borderColor: colors.gold,
+    shadowColor: colors.goldCore,
+    shadowOpacity: 0.6,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 0 },
   },
   label: {
-    color: colors.muted,
-    fontSize: 10,
-    fontWeight: '700',
+    color: colors.inkSoft,
+    fontFamily: fonts.mono,
+    fontSize: 9.5,
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
     textAlign: 'center',
   },
   labelOn: {

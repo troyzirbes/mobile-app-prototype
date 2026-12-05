@@ -1,7 +1,8 @@
-import { View, ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Svg, { Circle, Line } from 'react-native-svg';
 import { demoUser } from '../data/mockData';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing } from '../theme';
+import { colors, spacing, type } from '../theme';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
 
@@ -19,34 +20,70 @@ const leftOut = [
   'Payments, photo upload, and a live map.',
 ];
 
+// A small constellation: the five search styles as stars on one path.
+const stars: Array<[number, number, number]> = [
+  [18, 58, 3],
+  [74, 22, 4.5],
+  [140, 46, 3],
+  [196, 14, 3.5],
+  [262, 52, 5],
+];
+
+function Constellation() {
+  return (
+    <Svg width="100%" height={72} viewBox="0 0 280 72" preserveAspectRatio="xMidYMid meet" accessible={false}>
+      {stars.slice(1).map(([x, y], index) => {
+        const from = stars[index];
+        return from ? (
+          <Line key={index} x1={from[0]} y1={from[1]} x2={x} y2={y} stroke={colors.gold} strokeOpacity={0.55} strokeWidth={1} />
+        ) : null;
+      })}
+      {stars.map(([x, y, r], index) => (
+        <Circle key={index} cx={x} cy={y} r={r + 3} fill={colors.goldLight} fillOpacity={0.25} />
+      ))}
+      {stars.map(([x, y, r], index) => (
+        <Circle key={`c${index}`} cx={x} cy={y} r={r} fill={colors.goldCore} />
+      ))}
+    </Svg>
+  );
+}
+
+function Item({ text }: { text: string }) {
+  return (
+    <View style={styles.item}>
+      <Text style={styles.bullet}>✦</Text>
+      <Text style={[type.body, styles.itemText]}>{text}</Text>
+    </View>
+  );
+}
+
 export function IntroScreen() {
   const goTo = useAppStore((state) => state.goTo);
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.kicker}>Demo Intro</Text>
-      <SketchFrame fill={colors.card} seed={2} style={styles.stretch}>
-        <Text style={styles.title}>Demo dating app to complement case study</Text>
-        <Text style={styles.body}>
-          {demoUser.name} is already on this phone. Paid features are unlocked. There is no account to create.
-        </Text>
-      </SketchFrame>
-      <SketchFrame fill={colors.card} seed={4} style={styles.stretch}>
+      <Text style={[type.label, styles.gold]}>Case study companion</Text>
+      <Text style={styles.title}>A demo dating app to complement the case study</Text>
+      <Text style={type.bodySoft}>
+        {demoUser.name} is already on this phone. Paid features are unlocked. There is no account to create.
+      </Text>
+      <Constellation />
+      <SketchFrame fill={colors.card} gilded style={styles.stretch}>
+        <Text style={[type.label, styles.listLabel]}>What it supports</Text>
         <View style={styles.stack}>
-          <Text style={styles.heading}>Here's what it does support:</Text>
           {included.map((item) => (
-            <Text key={item} style={styles.item}>
-              - {item}
-            </Text>
-          ))}
-          <Text style={styles.heading}>Left out of this demo:</Text>
-          {leftOut.map((item) => (
-            <Text key={item} style={styles.item}>
-              - {item}
-            </Text>
+            <Item key={item} text={item} />
           ))}
         </View>
       </SketchFrame>
-      <SketchButton label="Let's go!" seed={7} onPress={() => goTo('Home')} />
+      <View style={styles.leftOut}>
+        <Text style={[type.label, styles.listLabel]}>Left out of this demo</Text>
+        {leftOut.map((item) => (
+          <Text key={item} style={type.bodySoft}>
+            {item}
+          </Text>
+        ))}
+      </View>
+      <SketchButton label="Let's go!" block onPress={() => goTo('Home')} />
     </ScrollView>
   );
 }
@@ -56,41 +93,46 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: spacing.lg,
-    gap: spacing.md,
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.xxl,
     paddingBottom: spacing.xxl,
-    alignItems: 'center',
+    gap: spacing.md,
+  },
+  gold: {
+    color: colors.gold,
+  },
+  title: {
+    ...type.title,
+    fontSize: 32,
+    lineHeight: 38,
   },
   stretch: {
     alignSelf: 'stretch',
   },
+  listLabel: {
+    marginBottom: spacing.md,
+  },
   stack: {
-    gap: spacing.sm,
-  },
-  kicker: {
-    color: colors.ink,
-    fontSize: 28,
-    fontWeight: '800',
-    textAlign: 'center',
-  },
-  title: {
-    color: colors.ink,
-    fontSize: 22,
-    fontWeight: '800',
-    lineHeight: 28,
-  },
-  heading: {
-    color: colors.ink,
-    fontWeight: '800',
-    marginTop: spacing.sm,
-  },
-  body: {
-    color: colors.muted,
-    lineHeight: 20,
-    marginTop: spacing.sm,
+    gap: spacing.md,
   },
   item: {
-    color: colors.ink,
-    lineHeight: 20,
+    flexDirection: 'row',
+    gap: spacing.md,
+  },
+  bullet: {
+    color: colors.gold,
+    fontSize: 12,
+    lineHeight: 22,
+  },
+  itemText: {
+    flex: 1,
+  },
+  leftOut: {
+    gap: spacing.xs,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.hairline,
+    marginBottom: spacing.sm,
   },
 });

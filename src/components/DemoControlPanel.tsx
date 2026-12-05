@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing } from '../theme';
+import { colors, spacing, type } from '../theme';
 import { DrawerToggle } from './DrawerToggle';
 import { SketchButton } from './SketchButton';
 
@@ -49,9 +49,9 @@ export function DemoControlPanel() {
 
 const styles = StyleSheet.create({
   panel: {
-    borderTopWidth: 2,
-    borderTopColor: colors.ink,
-    backgroundColor: colors.background,
+    borderTopWidth: 1,
+    borderTopColor: colors.hairline,
+    backgroundColor: colors.parchmentStrong,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
@@ -60,9 +60,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
   },
   energy: {
-    color: colors.muted,
-    fontWeight: '700',
-    fontSize: 12,
+    ...type.label,
   },
   row: {
     flexDirection: 'row',

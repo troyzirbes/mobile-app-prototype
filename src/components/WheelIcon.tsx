@@ -8,8 +8,8 @@ type Props = {
 };
 
 const stroke = {
-  stroke: colors.ink,
-  strokeWidth: 2.6,
+  stroke: colors.sapphireDeep,
+  strokeWidth: 2.2,
   fill: 'none' as const,
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
