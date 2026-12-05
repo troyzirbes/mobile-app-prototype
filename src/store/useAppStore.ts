@@ -76,6 +76,7 @@ type Actions = {
   setLocationLocalOnly: (locationLocalOnly: boolean) => void;
   setUserName: (userName: string) => void;
   setTrackPicks: (track: SearchTrack, patch: Partial<TrackPicks>) => void;
+  setGuildRequest: (request: string) => void;
   setStatusPlace: (statusPlace: StatusPlace, statusLandmark: string | null) => void;
 };
 
@@ -177,6 +178,7 @@ export const useAppStore = create<AppState>()(
       setLocationLocalOnly: (locationLocalOnly) => set({ locationLocalOnly }),
       setUserName: (userName) => set({ userName: userName.trim() }),
       setStatusPlace: (statusPlace, statusLandmark) => set({ statusPlace, statusLandmark }),
+      setGuildRequest: (guildRequest) => set({ guildRequest: guildRequest.trim() }),
       setTrackPicks: (track, patch) => {
         const current = get().trackPicks[track] ?? { selected: [], typed: '' };
         set({ trackPicks: { ...get().trackPicks, [track]: { ...current, ...patch } } });
@@ -229,6 +231,7 @@ export const useAppStore = create<AppState>()(
         connectionIntents: state.connectionIntents,
         userName: state.userName,
         trackPicks: state.trackPicks,
+        guildRequest: state.guildRequest,
         statusPlace: state.statusPlace,
         statusLandmark: state.statusLandmark,
       }),

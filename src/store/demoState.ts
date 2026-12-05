@@ -55,6 +55,7 @@ export type DemoData = {
   connectionIntents: Record<string, ConnectIntent>;
   userName: string;
   trackPicks: Partial<Record<SearchTrack, TrackPicks>>;
+  guildRequest: string;
   statusPlace: StatusPlace;
   statusLandmark: string | null;
 };
@@ -125,6 +126,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     connectionIntents: {},
     userName: '',
     trackPicks: {},
+    guildRequest: '',
     statusPlace: 'approx',
     statusLandmark: null,
   };

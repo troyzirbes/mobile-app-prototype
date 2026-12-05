@@ -9,12 +9,25 @@ type Props = {
   labelInset?: number;
   open?: boolean;
   onToggle?: () => void;
+  label?: string;
+  placeholder?: string;
+  onSubmit?: () => void;
 };
 
-export function SketchField({ value, onChangeText, align = 'center', labelInset = 0, open = true, onToggle }: Props) {
+export function SketchField({
+  value,
+  onChangeText,
+  align = 'center',
+  labelInset = 0,
+  open = true,
+  onToggle,
+  label: labelText = 'Or type it out',
+  placeholder = 'Describe who you hope to meet',
+  onSubmit,
+}: Props) {
   const label = (
     <>
-      <Text style={styles.or}>Or type it out</Text>
+      <Text style={styles.or}>{labelText}</Text>
       <SketchArrow direction={open ? 'down' : 'right'} size={20} />
     </>
   );
@@ -50,13 +63,22 @@ export function SketchField({ value, onChangeText, align = 'center', labelInset 
             <TextInput
               value={value}
               onChangeText={onChangeText}
-              placeholder="Describe who you hope to meet"
+              placeholder={placeholder}
               placeholderTextColor={colors.muted}
+              accessibilityLabel={placeholder}
+              returnKeyType={onSubmit ? 'search' : 'done'}
+              onSubmitEditing={onSubmit}
               style={styles.input}
             />
-            <View accessible={false} style={styles.send}>
-              <SketchArrow direction="right" size={16} color={colors.parchment} />
-            </View>
+            {onSubmit ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="Find your guild" onPress={onSubmit} style={styles.send}>
+                <SketchArrow direction="right" size={16} color={colors.parchment} />
+              </Pressable>
+            ) : (
+              <View accessible={false} style={styles.send}>
+                <SketchArrow direction="right" size={16} color={colors.parchment} />
+              </View>
+            )}
           </View>
         </View>
       ) : null}

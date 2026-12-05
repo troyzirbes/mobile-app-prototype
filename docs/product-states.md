@@ -80,3 +80,12 @@ Each search style remembers its own picked traits and typed text, even after swi
 An illustrated, invented neighborhood (no live map, nothing leaves the device). Drag to pan; pinch, scroll, or use + and − to zoom; the ring button centers on you. People appear as soft circles around an approximate area, never an exact spot. Gold circles mean they've posted a status; status tags appear once you zoom in. Tapping someone opens a quick view (distance, things in common, status, Like · 1, Full profile). The full profile opens over the map, so closing it returns to the same zoom, position, and quick view.
 
 Add a status takes a short line and where to show it: no location, your approximate area, or a landmark. Filters (remembered): local only or local and Limited-Timers, commonalities, activities (matched to date bounties), statuses relating to a word, and Limited Time dates. Limited-Timers never appear on the map; they sit in their own drawer for the dates they're here.
+
+## Find your guild (Home)
+
+The text box under the mode wheel ("Or find your guild") turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
+
+- Runs on the device with simple word matching (`src/store/matchmaker.ts`): interests and their synonyms, style words, age phrases ("30s", "under 35", "older"), "tonight/now" (favors people with a live status), and other words found in bios, date bounties, and statuses.
+- When nothing in the request matches, the guild fills with the people who share the most interests with you, labeled that way.
+- Locals only. Liked, skipped, blocked, busy people drop out, and the guild refills.
+- The request is saved (`guildRequest`), so after opening, liking, or closing a profile you land back on the same guild. Clear empties it; Reset State clears it too.
