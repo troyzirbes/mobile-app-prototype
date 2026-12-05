@@ -14,7 +14,7 @@ type Props = {
 };
 
 // Shows a person's Gemini portrait. Without one, it shows a pixel-art party member.
-// Hidden photos (blind audition) show a faceless silhouette with a gold question mark.
+// Hidden photos (Speed Running) show a faceless silhouette with a gold question mark.
 export function Avatar({ name, hidden, size = 72, profileId, sprite, palette }: Props) {
   const portrait = profileId ? portraits[profileId] : undefined;
   if (hidden) {

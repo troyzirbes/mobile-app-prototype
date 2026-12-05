@@ -30,7 +30,9 @@ export function LikesHubScreen() {
     <View style={styles.frame}>
       <Text style={styles.lead}>
         {tab === 'Interested'
-          ? 'People who liked you. Reciprocate is free and opens Exploring, not a chat.'
+          ? data.likePlusExploration
+            ? 'People who liked you. Reciprocate is free and opens Exploring, not a chat.'
+            : 'People who liked you. Reciprocate is free and, with Direct contact, opens a chat.'
           : tab === 'Exploring'
             ? 'You both opted in. Questions, a game, voice, or a co-op scene happen before Allow.'
             : 'Chats you allowed. Close one to free a slot on the attention gate.'}

@@ -59,7 +59,7 @@ export function YouView() {
         </Pressable>
         <Pressable accessibilityRole="button" onPress={() => data.toggleBlindAudition()} style={styles.secondary}>
           <Text style={styles.secondaryText}>
-            {data.blindAudition ? 'Blind audition is hiding photos' : 'Blind audition is off'}
+            {data.blindAudition ? 'Speed Running is hiding photos' : 'Speed Running is off'}
           </Text>
         </Pressable>
       </View>

@@ -40,7 +40,7 @@ export function ProfilePhotos({ profile, hidden, width, height }: Props) {
         <View style={styles.center}>
           <PixelSprite sprite={spriteFor(profile.name)} palette="mystery" size={Math.min(width, height) * 0.62} />
           <Text style={[type.label, styles.hiddenNote]}>
-            {hidden ? 'Blind audition · play a voice note or a co-op scene to see photos' : 'No photo yet'}
+            {hidden ? 'Speed Running · play a voice note or a co-op scene to see photos' : 'No photo yet'}
           </Text>
         </View>
         {caption}

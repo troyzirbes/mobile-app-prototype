@@ -34,7 +34,7 @@ Demo controls on every screen: +3 Charisma, −3 Charisma, Simulate Like, Reset 
 | --- | --- | --- | --- |
 | Stranger | On a search track when age and identity match both ways. | Default. Also Disallow, Pass, or Skip. | Like, Like + intro, or an incoming like. |
 | Interested | They liked you. | First open seeds two. Simulate Like adds another local match. | Reciprocate moves them to Exploring and spends 0 charisma. Pass removes them. |
-| Exploring | Both people opted in. Messaging is closed. | Reciprocate, a search-track like while Like + Exploring is on, or an Adventure intent. | Allow opens a chat when the cap has room and direct contact is on. Disallow returns to strangers. |
+| Exploring | Both people opted in. Messaging is closed. | A like or a like back while "After a like" is Exploring first (or with Direct contact when the chat cap is full), or an Adventure intent. | Allow opens a chat when the cap has room. Disallow returns to strangers. |
 | Connection | Messages are open. | Allow. | Close removes the chat and frees a cap slot. |
 
 A like from a search track costs 1. An intro note costs 3. Those are the only charisma spends for a relationship. Skip hides someone for 30 days. Block removes them on this device.
@@ -56,16 +56,18 @@ Age and identity have to fit both people. Residents and Limited-Timers never sha
 
 On someone else's profile: Like · 1, Intro · 3, Skip 30 days, Block, voice notes, co-op, and Challenge authenticity. A challenge can start once every 24 hours. Passing adds Recently Verified for 24 hours. Starting the challenge uses that day even if time runs out.
 
-On My Profile: bio, a voice intro saved locally, Adventure, Location, the daily like cap, Like + Exploring, Direct contact, blind audition, Incognito, and the chat cap. Pause stops new likes. Delete clears the device and returns to the intro.
+"After a like" is one choice, not two switches: **Exploring first** (default) puts both people in Exploring and chat waits for Allow; **Direct contact** opens a chat right away when the chat cap has room. Code: `likePlusExploration` (true = Exploring first).
 
-Blind audition keeps photos as a placeholder until a voice note or co-op for that person is finished.
+On My Profile: bio, a voice intro saved locally, Adventure, Location, the daily like cap, the after-a-like choice (Exploring first or Direct contact), Speed Running, Incognito, and the chat cap. Pause stops new likes. Delete clears the device and returns to the intro.
+
+Speed Running (called blind audition until Dec 5, 2026; `blindAudition` in the code) keeps photos as a placeholder until a voice note or co-op for that person is finished.
 
 ## When an action waits
 
 | Action | It waits when |
 | --- | --- |
 | Like or intro | Charisma is below the cost, discovery is paused, or the daily like cap is used up. |
-| Allow | They are not in Exploring, direct contact is off, or the chat cap is full. A full cap with auto Incognito turns Incognito on and does not open the chat. |
+| Allow | They are not in Exploring, or the chat cap is full. A full cap with auto Incognito turns Incognito on and does not open the chat. |
 | Challenge | One was started in the last 24 hours. |
 | Location Limited-Timers | No date window overlaps their trip. |
 

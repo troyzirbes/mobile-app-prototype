@@ -94,7 +94,7 @@ const palettes: Record<'hero' | 'twilight' | 'mystery', Palette> = {
     c: colors.gold,
     W: colors.parchment,
   },
-  // Blind audition: a silhouette in the party colours, with no face.
+  // Speed Running: a silhouette in the party colours, with no face.
   mystery: {
     K: colors.ink,
     H: colors.twilightInk,

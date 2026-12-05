@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ENERGY_NOTE } from '../store/energy';
+import { useAppStore } from '../store/useAppStore';
 import { colors, fonts, radii, spacing } from '../theme';
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
 
 export function NoteModal({ name, onClose, onSend }: Props) {
   const [note, setNote] = useState('');
+  const exploringFirst = useAppStore((state) => state.likePlusExploration);
   if (!name) {
     return null;
   }
@@ -19,7 +21,9 @@ export function NoteModal({ name, onClose, onSend }: Props) {
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
           <Text style={styles.title}>Note for {name}</Text>
-          <Text style={styles.body}>This costs {ENERGY_NOTE} charisma. A reply opens Exploring, not a chat.</Text>
+          <Text style={styles.body}>This costs {ENERGY_NOTE} charisma.{' '}
+            {exploringFirst ? 'They land in Exploring, not a chat.' : 'With Direct contact, it opens a chat.'}
+          </Text>
           <TextInput
             value={note}
             onChangeText={setNote}

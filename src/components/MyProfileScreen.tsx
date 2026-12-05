@@ -52,15 +52,31 @@ export function MyProfileScreen() {
           <Text style={styles.secondaryText}>+</Text>
         </Pressable>
       </View>
-      <Toggle
-        label={data.likePlusExploration ? 'Like + Exploring is on' : 'Like + Exploring is off'}
-        onPress={() => data.setSafety({ likePlusExploration: !data.likePlusExploration })}
-      />
-      <Toggle
-        label={data.directContact ? 'Direct contact is on' : 'Direct contact is off'}
-        onPress={() => data.setSafety({ directContact: !data.directContact })}
-      />
-      <Toggle label={data.blindAudition ? 'Blind audition is hiding photos' : 'Blind audition is off'} onPress={() => data.toggleBlindAudition()} />
+      <Text style={styles.label}>After a like</Text>
+      <View accessibilityRole="radiogroup" style={styles.segment}>
+        {(
+          [
+            { label: 'Exploring first', on: data.likePlusExploration },
+            { label: 'Direct contact', on: !data.likePlusExploration },
+          ] as const
+        ).map((option, index) => (
+          <Pressable
+            key={option.label}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: option.on }}
+            onPress={() => data.setSafety({ likePlusExploration: index === 0 })}
+            style={[styles.segmentItem, option.on ? styles.segmentOn : null]}
+          >
+            <Text style={[styles.secondaryText, option.on ? styles.segmentTextOn : null]}>{option.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Text style={styles.help}>
+        {data.likePlusExploration
+          ? 'You both land in Exploring. Messaging opens only when you Allow.'
+          : 'A like or a like back opens a chat right away, if your chat cap has room.'}
+      </Text>
+      <Toggle label={data.blindAudition ? 'Speed Running is hiding photos' : 'Speed Running is off'} onPress={() => data.toggleBlindAudition()} />
       <Toggle label={data.isIncognito ? 'Incognito is on' : 'Incognito is off'} onPress={() => data.toggleIncognito()} />
       <Toggle
         label={data.attentionGate.enabled ? `Chat cap ${data.attentionGate.maxActiveChats} is on` : 'Chat cap is off'}
@@ -144,6 +160,25 @@ const styles = StyleSheet.create({
   secondaryText: {
     fontFamily: fonts.bodyBold,
     color: colors.ink,
+  },
+  segment: {
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: radii.button,
+    overflow: 'hidden',
+  },
+  segmentItem: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: spacing.md,
+    backgroundColor: colors.card,
+  },
+  segmentOn: {
+    backgroundColor: colors.sapphire,
+  },
+  segmentTextOn: {
+    color: colors.parchment,
   },
   stepper: {
     flexDirection: 'row',

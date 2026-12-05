@@ -5,6 +5,7 @@ import {
   beginChallenge,
   createInitialDemo,
   disallowDM,
+  discoverProfiles,
   fillAttentionGate,
   reciprocateLike,
   sendLike,
@@ -115,5 +116,31 @@ describe('track picks', () => {
   it('start empty for every search style', () => {
     assert.deepEqual(createInitialDemo(0).trackPicks, {});
     assert.equal(createInitialDemo(0).guildRequest, '');
+  });
+});
+
+describe('after a like', () => {
+  it('Exploring first puts them in Exploring, Direct contact opens a chat', () => {
+    const base = createInitialDemo(now);
+    const target = discoverProfiles({ ...base, activeTrack: 'Commonalities' })[0];
+    assert.ok(target);
+    const exploring = sendLike({ ...base, likePlusExploration: true }, target.id, null, now);
+    assert.ok(exploring.data.learningStageQueue.some((item) => item.id === target.id));
+    assert.equal(exploring.data.activeChats.length, base.activeChats.length);
+
+    const direct = sendLike({ ...base, likePlusExploration: false }, target.id, null, now);
+    assert.ok(direct.data.activeChats.some((chat) => chat.profile.id === target.id));
+    assert.ok(!direct.data.learningStageQueue.some((item) => item.id === target.id));
+  });
+
+  it('Direct contact falls back to Exploring when the chat cap is full', () => {
+    const base = createInitialDemo(now);
+    const [first, second] = discoverProfiles({ ...base, activeTrack: 'Commonalities' });
+    assert.ok(first && second);
+    const full = { ...base, likePlusExploration: false, attentionGate: { ...base.attentionGate, enabled: true, maxActiveChats: 1 } };
+    const one = sendLike({ ...full, activeChats: [] }, first.id, null, now);
+    const two = sendLike(one.data, second.id, null, now + 1);
+    assert.equal(two.data.activeChats.length, 1);
+    assert.ok(two.data.learningStageQueue.some((item) => item.id === second.id));
   });
 });

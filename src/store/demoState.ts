@@ -45,8 +45,8 @@ export type DemoData = {
   maxDailyLikes: number;
   adventureEnabled: boolean;
   locationEnabled: boolean;
+  // One choice: true = Exploring first (Allow opens a chat), false = Direct contact (a like opens a chat).
   likePlusExploration: boolean;
-  directContact: boolean;
   accountPaused: boolean;
   profileBio: string;
   voiceIntroSaved: boolean;
@@ -117,7 +117,6 @@ export function createInitialDemo(now = Date.now()): DemoData {
     adventureEnabled: true,
     locationEnabled: true,
     likePlusExploration: true,
-    directContact: true,
     accountPaused: false,
     profileBio: 'Keeps weeknights open and would rather walk somewhere than book a room.',
     voiceIntroSaved: false,
@@ -185,6 +184,18 @@ function likesSentOnDay(data: DemoData, now: number): number {
   return data.likesSentDay === dayKey(now) ? data.likesSentCount : 0;
 }
 
+function chatCapFull(data: DemoData): boolean {
+  return data.attentionGate.enabled && data.activeChats.length >= data.attentionGate.maxActiveChats;
+}
+
+// Where a new mutual interest lands: Exploring first, or straight into a chat with Direct contact.
+function connect(data: DemoData, profile: MockProfile, now: number): { data: DemoData; place: 'chat' | 'exploring' } {
+  if (!data.likePlusExploration && !chatCapFull(data)) {
+    return { data: { ...data, activeChats: [...data.activeChats, openChat(profile, data.userName, now)] }, place: 'chat' };
+  }
+  return { data: { ...data, learningStageQueue: [...data.learningStageQueue, profile] }, place: 'exploring' };
+}
+
 export function sendLike(data: DemoData, profileId: string, note: string | null, now: number): Step {
   if (data.accountPaused) {
     return { data, ok: false, message: 'Discovery is paused on this device.' };
@@ -201,23 +212,23 @@ export function sendLike(data: DemoData, profileId: string, note: string | null,
     return { data: spent.data, ok: false, message: 'That profile is not in the local deck.' };
   }
   const cleared = withoutProfile(spent.data, profileId);
-  const learningStageQueue = spent.data.likePlusExploration
-    ? [...cleared.learningStageQueue, profile]
-    : cleared.learningStageQueue;
+  const joined = connect({ ...spent.data, ...cleared }, profile, now);
+  const first = profile.name.split(' ')[0] ?? profile.name;
   return {
     data: {
-      ...spent.data,
-      ...cleared,
-      learningStageQueue,
+      ...joined.data,
       likesSentDay: dayKey(now),
       likesSentCount: likesSentOnDay(spent.data, now) + 1,
     },
     ok: true,
-    message: spent.data.likePlusExploration
-      ? note
-        ? `Note sent to ${profile.name}. They are in Exploring, not a chat.`
-        : `${profile.name} is in Exploring. Messaging stays closed until you allow it.`
-      : `Like sent to ${profile.name}. Exploring is off, so no learning stage opened.`,
+    message:
+      joined.place === 'chat'
+        ? `Direct contact: your chat with ${first} is open.`
+        : spent.data.likePlusExploration
+          ? note
+            ? `Note sent to ${profile.name}. They are in Exploring, not a chat.`
+            : `${profile.name} is in Exploring. Messaging stays closed until you allow it.`
+          : `Your chat cap is full, so ${profile.name} waits in Exploring.`,
   };
 }
 
@@ -227,14 +238,18 @@ export function reciprocateLike(data: DemoData, profileId: string, now: number):
     return { data, ok: false, message: 'That like is no longer waiting.' };
   }
   const refreshed = withRegen(data, now);
+  const joined = connect(
+    { ...refreshed, incomingLikes: refreshed.incomingLikes.filter((item) => item.id !== profileId) },
+    profile,
+    now,
+  );
   return {
-    data: {
-      ...refreshed,
-      incomingLikes: refreshed.incomingLikes.filter((item) => item.id !== profileId),
-      learningStageQueue: [...refreshed.learningStageQueue, profile],
-    },
+    data: joined.data,
     ok: true,
-    message: `${profile.name} is in Exploring. Direct messaging is still closed, and this cost 0 charisma.`,
+    message:
+      joined.place === 'chat'
+        ? `Direct contact: your chat with ${profile.name} is open. This cost 0 charisma.`
+        : `${profile.name} is in Exploring. Direct messaging is still closed, and this cost 0 charisma.`,
   };
 }
 
@@ -288,17 +303,11 @@ function openChat(profile: MockProfile, userName: string, now: number): ActiveCh
 }
 
 export function allowDM(data: DemoData, profileId: string, now: number): Step {
-  if (!data.directContact) {
-    return { data, ok: false, message: 'Direct contact is off in Comfort Mode.' };
-  }
   const profile = data.learningStageQueue.find((item) => item.id === profileId);
   if (!profile) {
     return { data, ok: false, message: 'They are not in Exploring.' };
   }
-  const full =
-    data.attentionGate.enabled &&
-    data.activeChats.length >= data.attentionGate.maxActiveChats;
-  if (full) {
+  if (chatCapFull(data)) {
     const incognito = data.attentionGate.autoToggleOnThreshold ? true : data.isIncognito;
     return {
       data: { ...data, isIncognito: incognito },
@@ -492,7 +501,9 @@ export function simulateIncomingLike(data: DemoData): Step {
   return {
     data: { ...data, incomingLikes: [...data.incomingLikes, profile] },
     ok: true,
-    message: `${profile.name} liked you. Liking them back opens Exploring, not a chat.`,
+    message: data.likePlusExploration
+      ? `${profile.name} liked you. Liking them back opens Exploring, not a chat.`
+      : `${profile.name} liked you. With Direct contact, liking them back opens a chat.`,
   };
 }
 

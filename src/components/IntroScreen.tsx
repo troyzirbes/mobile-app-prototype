@@ -11,7 +11,7 @@ const included = [
   'You hold up to 10 charisma, and 1 comes back every 30 minutes. A like costs 1, an intro note costs 3, and liking someone back is free.',
   'Exploring comes before a chat: speed questions, a mini game, voice notes, and a co-op scene.',
   'Allow opens a conversation. Disallow sets you both back to strangers.',
-  'A chat cap, blind audition, and a once-a-day authenticity check.',
+  'A chat cap, Speed Running, and a once-a-day authenticity check.',
 ];
 
 const leftOut = [
