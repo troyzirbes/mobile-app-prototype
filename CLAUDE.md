@@ -50,6 +50,7 @@ When building or changing a screen, look at the matching wireframe in `design/wi
 - TypeScript: no `any`, no non-null assertions, no ts-ignore. Function components, one per file, named exports (`App.tsx` stays default).
 - Styles via `StyleSheet.create`, reusing existing colors and spacing.
 - Keep everything on the device: no network calls for people, likes, voice notes, or chats.
+- **Return people to where they were.** After an action (like, intro, skip, block, close, a modal), the user lands back on the screen they came from in the same state: same traits picked, same panels open, same scroll. Profiles open as a layer over the current screen (`AppShell`) so it stays mounted; keep that pattern, and don't reset screen state on actions. Only an explicit Home or a different track starts fresh.
 
 ## Commands
 

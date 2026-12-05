@@ -68,3 +68,7 @@ Blind audition keeps photos as a placeholder until a voice note or co-op for tha
 | Allow | They are not in Exploring, direct contact is off, or the chat cap is full. A full cap with auto Incognito turns Incognito on and does not open the chat. |
 | Challenge | One was started in the last 24 hours. |
 | Location visitors | No date window overlaps their trip. |
+
+## Returning from a profile
+
+A profile opens on top of the screen it was found on. Like, intro, skip, report and block, and the close button all return to that screen exactly as it was left, with the same traits picked and the same panels open. Only the Home action goes to Home.

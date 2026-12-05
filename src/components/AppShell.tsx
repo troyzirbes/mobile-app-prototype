@@ -4,6 +4,7 @@ import { useAppStore } from '../store/useAppStore';
 import { colors, spacing, type } from '../theme';
 import { AdventureScreen } from './AdventureScreen';
 import { AppInfoScreen } from './AppInfoScreen';
+import { CelestialBackdrop } from './CelestialBackdrop';
 import { ContextualNav } from './ContextualNav';
 import { DemoControlPanel } from './DemoControlPanel';
 import { HomeScreen } from './HomeScreen';
@@ -48,9 +49,9 @@ export function AppShell() {
     });
   }, []);
 
-  const body = viewingProfileId ? (
-    <PersonScreen />
-  ) : screen === 'Intro' ? (
+  // The screen you came from stays mounted under an open profile, so closing, liking,
+  // or skipping returns you to it exactly as you left it (picked traits, scroll, panels).
+  const body = screen === 'Intro' ? (
     <IntroScreen />
   ) : screen === 'Home' ? (
     <HomeScreen />
@@ -68,16 +69,34 @@ export function AppShell() {
     <TrackScreen />
   );
 
+  const notice = (
+    <View style={styles.notice}>
+      <Text style={styles.noticeText}>{statusMessage}</Text>
+    </View>
+  );
+
   return (
     <View style={styles.frame}>
-      {screen !== 'Intro' && !viewingProfileId ? <StatusStrip /> : null}
-      {statusMessage ? (
-        <View style={styles.notice}>
-          <Text style={styles.noticeText}>{statusMessage}</Text>
+      <View style={styles.stage}>
+        <View
+          style={styles.stage}
+          importantForAccessibility={viewingProfileId ? 'no-hide-descendants' : 'auto'}
+          aria-hidden={viewingProfileId ? true : undefined}
+          pointerEvents={viewingProfileId ? 'none' : 'auto'}
+        >
+          {screen !== 'Intro' ? <StatusStrip /> : null}
+          {statusMessage && !viewingProfileId ? notice : null}
+          <View style={styles.body}>{body}</View>
+          <ContextualNav />
         </View>
-      ) : null}
-      <View style={styles.body}>{body}</View>
-      {viewingProfileId ? null : <ContextualNav />}
+        {viewingProfileId ? (
+          <View style={styles.overlay}>
+            <CelestialBackdrop />
+            {statusMessage ? notice : null}
+            <PersonScreen />
+          </View>
+        ) : null}
+      </View>
       <DemoControlPanel />
     </View>
   );
@@ -90,6 +109,14 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 440,
     alignSelf: 'center',
+  },
+  stage: {
+    flex: 1,
+    minHeight: 0,
+  },
+  overlay: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: colors.sky,
   },
   notice: {
     marginHorizontal: spacing.lg,
