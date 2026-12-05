@@ -38,7 +38,8 @@ export type DemoData = {
   viewingProfileId: string | null;
   blockedIds: string[];
   skippedUntil: Record<string, number>;
-  // Pacing: how many people can like you in one day. Likes you send are limited only by charisma.
+  // Pacing (opt-in): how many people can like you in one day. Likes you send are limited only by charisma.
+  pacingEnabled: boolean;
   likesReceivedDay: string;
   likesReceivedCount: number;
   maxDailyLikes: number;
@@ -104,6 +105,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     viewingProfileId: null,
     blockedIds: [],
     skippedUntil: {},
+    pacingEnabled: false,
     likesReceivedDay: '',
     likesReceivedCount: 0,
     maxDailyLikes: 10,
@@ -456,7 +458,7 @@ export function connectWithIntent(data: DemoData, profileId: string, intent: Con
 }
 
 export function simulateIncomingLike(data: DemoData, now: number): Step {
-  if (likesReceivedOnDay(data, now) >= data.maxDailyLikes) {
+  if (data.pacingEnabled && likesReceivedOnDay(data, now) >= data.maxDailyLikes) {
     return {
       data,
       ok: false,

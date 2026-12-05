@@ -137,8 +137,17 @@ describe('invisible', () => {
 });
 
 describe('pacing', () => {
-  it('caps the likes you receive in a day, not the ones you send', () => {
+  it('is off by default, so likes keep coming', () => {
     const base = { ...createInitialDemo(now), maxDailyLikes: 1, incomingLikes: [] };
+    assert.equal(base.pacingEnabled, false);
+    const first = simulateIncomingLike(base, now);
+    const second = simulateIncomingLike(first.data, now + 1);
+    assert.equal(second.ok, true);
+    assert.equal(second.data.incomingLikes.length, 2);
+  });
+
+  it('when on, caps the likes you receive in a day, not the ones you send', () => {
+    const base = { ...createInitialDemo(now), pacingEnabled: true, maxDailyLikes: 1, incomingLikes: [] };
     const first = simulateIncomingLike(base, now);
     assert.equal(first.ok, true);
     const second = simulateIncomingLike(first.data, now + 1);

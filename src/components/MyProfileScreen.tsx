@@ -112,32 +112,41 @@ export function MyProfileScreen() {
         </SettingGroup>
 
         <SettingGroup title="Pacing">
-          <View style={styles.block}>
-            <Text style={styles.itemLabel}>Likes you can receive a day</Text>
-            <View style={styles.stepper}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Fewer likes a day"
-                onPress={() => data.setSafety({ maxDailyLikes: Math.max(1, data.maxDailyLikes - 1) })}
-                style={styles.step}
-              >
-                <Text style={styles.stepText}>−</Text>
-              </Pressable>
-              <Text style={styles.count}>{data.maxDailyLikes}</Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="More likes a day"
-                onPress={() => data.setSafety({ maxDailyLikes: Math.min(20, data.maxDailyLikes + 1) })}
-                style={styles.step}
-              >
-                <Text style={styles.stepText}>+</Text>
-              </Pressable>
+          <SettingChoice
+            label="Pace the likes you receive"
+            options={onOff}
+            value={data.pacingEnabled}
+            onChange={(pacingEnabled) => data.setSafety({ pacingEnabled })}
+            description={
+              data.pacingEnabled
+                ? `Up to ${data.maxDailyLikes} ${data.maxDailyLikes === 1 ? 'person' : 'people'} can like you each day. After that, new likes wait until tomorrow. ${likesReceivedOnDay(data, Date.now())} so far today.`
+                : 'Off: anyone can like you, any time. Turn it on if a busy inbox gets to be too much.'
+            }
+          />
+          {data.pacingEnabled ? (
+            <View style={styles.block}>
+              <Text style={styles.itemLabel}>Likes a day</Text>
+              <View style={styles.stepper}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Fewer likes a day"
+                  onPress={() => data.setSafety({ maxDailyLikes: Math.max(1, data.maxDailyLikes - 1) })}
+                  style={styles.step}
+                >
+                  <Text style={styles.stepText}>−</Text>
+                </Pressable>
+                <Text style={styles.count}>{data.maxDailyLikes}</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="More likes a day"
+                  onPress={() => data.setSafety({ maxDailyLikes: Math.min(20, data.maxDailyLikes + 1) })}
+                  style={styles.step}
+                >
+                  <Text style={styles.stepText}>+</Text>
+                </Pressable>
+              </View>
             </View>
-            <Text style={styles.description}>
-              Up to {data.maxDailyLikes} {data.maxDailyLikes === 1 ? 'person' : 'people'} can like you each day. After that, new likes
-              wait until tomorrow so you're never swamped. {likesReceivedOnDay(data, Date.now())} so far today.
-            </Text>
-          </View>
+          ) : null}
         </SettingGroup>
 
         <SettingGroup title="Comfort">

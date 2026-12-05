@@ -12,7 +12,7 @@ Launch, and **Reset State**, open **Demo Intro**. The intro asks for a name, whi
 | Incoming likes | Jordan Hale and Andre Brooks, on Interested. Reciprocate costs 0. |
 | Exploring | Empty. |
 | Connections | Empty. |
-| Pacing | Up to 10 people can like you a day; more wait until tomorrow. Likes you send are limited only by charisma. |
+| Pacing | Off (opt-in). When on, up to 10 people can like you a day; more wait until tomorrow. Likes you send are limited only by charisma. |
 
 ## Navigation
 
@@ -57,9 +57,9 @@ On someone else's profile: Like · 1, Intro · 3, Skip 30 days, Block, voice not
 
 "After a like" is one choice, not two switches: **Exploring first** (default) puts both people in Exploring and chat waits for Allow; **Direct contact** opens a chat right away. Code: `likePlusExploration` (true = Exploring first).
 
-My Profile follows wireframe 9: **Profile** (photos, interests, details, voice intro), **Safety & Security** in groups (Mode opt-in: Adventure, Location · Pacing (was "Liked Fatigue Mode" in the wireframe): likes you can receive a day · Comfort: after a like · Privacy: Speed Running, Invisibility Potion), then **Account** (Delete asks you to tap twice). There is no separate pause: the Invisibility Potion covers it. Each setting shows its options side by side and one line explaining the current choice.
+My Profile follows wireframe 9: **Profile** (photos, interests, details, voice intro), **Safety & Security** in groups (Mode opt-in: Adventure, Location · Pacing (was "Liked Fatigue Mode" in the wireframe): opt-in, then likes you can receive a day · Comfort: after a like · Privacy: Speed Running, Invisibility Potion), then **Account** (Delete asks you to tap twice). There is no separate pause: the Invisibility Potion covers it. Each setting shows its options side by side and one line explaining the current choice.
 
-On My Profile: bio, a voice intro saved locally, Adventure, Location, Pacing (a cap on likes you receive), the after-a-like choice (Exploring first or Direct contact), Speed Running, and the Invisibility Potion. Delete clears the device and returns to the intro.
+On My Profile: bio, a voice intro saved locally, Adventure, Location, Pacing (an opt-in cap on likes you receive), the after-a-like choice (Exploring first or Direct contact), Speed Running, and the Invisibility Potion. Delete clears the device and returns to the intro.
 
 Speed Running (called blind audition until Dec 5, 2026; `blindAudition` in the code) keeps photos as a placeholder until a voice note or co-op for that person is finished.
 
