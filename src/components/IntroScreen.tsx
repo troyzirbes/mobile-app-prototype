@@ -88,7 +88,6 @@ export function IntroScreen() {
       <Text style={type.bodySoft}>Paid features are unlocked. There is no account to create, just tell us what to call you.</Text>
       <Constellation />
       <View style={styles.comfort}>
-        <Text style={[type.label, styles.gold]}>Comfort & safety first</Text>
         <Text style={type.bodySoft}>Set these before anything else. You can change them any time on My Profile.</Text>
         <AccessibilityChoices showMotion={false} />
       </View>
