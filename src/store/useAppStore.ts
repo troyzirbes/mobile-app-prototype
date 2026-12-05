@@ -69,7 +69,7 @@ type Actions = {
   skipProfile: (profileId: string) => void;
   blockProfile: (profileId: string) => void;
   connectWithIntent: (profileId: string, intent: ConnectIntent) => void;
-  setSafety: (patch: Partial<Pick<DemoData, 'adventureEnabled' | 'locationEnabled' | 'likePlusExploration' | 'accountPaused' | 'maxDailyLikes' | 'blindAudition' | 'isIncognito'>>) => void;
+  setSafety: (patch: Partial<Pick<DemoData, 'adventureEnabled' | 'locationEnabled' | 'likePlusExploration' | 'maxDailyLikes' | 'blindAudition' | 'isIncognito'>>) => void;
   setProfileBio: (profileBio: string) => void;
   saveVoiceIntro: () => void;
   setLocationStatus: (locationStatus: string) => void;
@@ -222,7 +222,6 @@ export const useAppStore = create<AppState>()(
         adventureEnabled: state.adventureEnabled,
         locationEnabled: state.locationEnabled,
         likePlusExploration: state.likePlusExploration,
-        accountPaused: state.accountPaused,
         profileBio: state.profileBio,
         voiceIntroSaved: state.voiceIntroSaved,
         locationStatus: state.locationStatus,

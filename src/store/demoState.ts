@@ -47,7 +47,6 @@ export type DemoData = {
   locationEnabled: boolean;
   // One choice: true = Exploring first (Allow opens a chat), false = Direct contact (a like opens a chat).
   likePlusExploration: boolean;
-  accountPaused: boolean;
   profileBio: string;
   voiceIntroSaved: boolean;
   locationStatus: string;
@@ -117,7 +116,6 @@ export function createInitialDemo(now = Date.now()): DemoData {
     adventureEnabled: true,
     locationEnabled: true,
     likePlusExploration: true,
-    accountPaused: false,
     profileBio: 'Keeps weeknights open and would rather walk somewhere than book a room.',
     voiceIntroSaved: false,
     locationStatus: '',
@@ -197,9 +195,6 @@ function connect(data: DemoData, profile: MockProfile, now: number): { data: Dem
 }
 
 export function sendLike(data: DemoData, profileId: string, note: string | null, now: number): Step {
-  if (data.accountPaused) {
-    return { data, ok: false, message: 'Discovery is paused on this device.' };
-  }
   if (data.isIncognito) {
     return { data, ok: false, message: "You're invisible, so finding and liking are off. Become visible on My Profile." };
   }

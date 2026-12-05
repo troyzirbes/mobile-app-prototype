@@ -184,10 +184,10 @@ export function MyProfileScreen() {
             }
           />
           <SettingChoice
-            label="Visibility"
+            label="Invisibility Potion"
             options={[
-              { label: 'Visible', value: false },
-              { label: 'Invisible', value: true },
+              { label: 'Off', value: false },
+              { label: 'On', value: true },
             ]}
             value={data.isIncognito}
             onChange={(isIncognito) => {
@@ -197,28 +197,14 @@ export function MyProfileScreen() {
             }}
             description={
               data.isIncognito
-                ? "Nobody can find you, and you can't search for anyone. Likes, Exploring, and chats you already have still work."
-                : 'People can find you, and you can search for them.'
+                ? "You're invisible: nobody can find you, and you can't search for anyone. Likes, Exploring, and chats you already have still work."
+                : "You're visible: people can find you, and you can search for them."
             }
           />
         </SettingGroup>
       </SettingSection>
 
       <SettingSection title="Account">
-        <SettingChoice
-          label="Discovery"
-          options={[
-            { label: 'Active', value: false },
-            { label: 'Paused', value: true },
-          ]}
-          value={data.accountPaused}
-          onChange={(accountPaused) => data.setSafety({ accountPaused })}
-          description={
-            data.accountPaused
-              ? 'Paused: no new likes go out, and nobody new finds you. Chats stay open.'
-              : 'Active: you can like people and be found.'
-          }
-        />
         <View style={styles.block}>
           <Pressable
             accessibilityRole="button"

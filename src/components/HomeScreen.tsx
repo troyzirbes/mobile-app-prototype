@@ -30,7 +30,6 @@ export function HomeScreen() {
         title={`How do you want to explore today, ${data.userName}?`}
         detail={current.detail}
       />
-      {data.accountPaused ? <Text style={styles.help}>Discovery is paused. Profile can turn it back on.</Text> : null}
       <ModeWheel index={index} onChange={setIndex} onOpen={data.goTo} />
       <SketchField
         value={draft}
