@@ -70,14 +70,14 @@ export function AppShell() {
 
   return (
     <View style={styles.frame}>
-      {screen !== 'Intro' ? <StatusStrip /> : null}
+      {screen !== 'Intro' && !viewingProfileId ? <StatusStrip /> : null}
       {statusMessage ? (
         <View style={styles.notice}>
           <Text style={styles.noticeText}>{statusMessage}</Text>
         </View>
       ) : null}
       <View style={styles.body}>{body}</View>
-      <ContextualNav />
+      {viewingProfileId ? null : <ContextualNav />}
       <DemoControlPanel />
     </View>
   );

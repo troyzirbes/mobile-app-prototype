@@ -1,106 +1,153 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Animated, Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import { demoUser, getProfileById } from '../data/mockData';
-import { ENERGY_LIKE, ENERGY_NOTE } from '../store/energy';
 import { photosRevealed } from '../store/demoState';
 import { overlapScore } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, radii, spacing } from '../theme';
-import { Avatar } from './Avatar';
+import { colors, fonts, spacing } from '../theme';
 import { ChallengeModal } from './ChallengeModal';
 import { CoOpModal } from './CoOpModal';
 import { NoteModal } from './NoteModal';
-import { VoiceNotes } from './VoiceNotes';
+import { ProfileActionBar } from './ProfileActionBar';
+import { ProfileDetailsPanel } from './ProfileDetailsPanel';
+import { ProfilePhotos } from './ProfilePhotos';
+import { ReportModal } from './ReportModal';
 
+const TAB = 22;
+
+// Wireframes 8a, 8aa, and 8x: a full photo card, a details panel that slides over it,
+// and the contextual actions with their charisma cost.
 export function PersonScreen() {
   const data = useAppStore();
   const profile = data.viewingProfileId ? getProfileById(data.viewingProfileId) : undefined;
   const [noteOpen, setNoteOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [coOpFor, setCoOpFor] = useState<MockProfile | null>(null);
   const [challengeFor, setChallengeFor] = useState<MockProfile | null>(null);
+  const [card, setCard] = useState({ width: 0, height: 0 });
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const scrollX = useRef(new Animated.Value(0)).current;
+  const slider = useRef<ScrollView>(null);
+
   if (!profile) {
     return null;
   }
+  const firstName = profile.name.split(' ')[0] ?? profile.name;
   const shared = profile.interests.filter((interest) => demoUser.interests.includes(interest));
   const hidden = !photosRevealed(data, profile.id);
+  const verified = (data.verifiedUntil[profile.id] ?? 0) > Date.now();
+  const panelWidth = Math.round(card.width * 0.88);
+  const travel = Math.max(panelWidth - TAB, 1);
+
+  const onLayout = (event: LayoutChangeEvent) => {
+    const { width, height } = event.nativeEvent.layout;
+    setCard({ width: Math.round(width), height: Math.round(height) });
+  };
+
+  const toggleDetails = () => {
+    slider.current?.scrollTo({ x: detailsOpen ? 0 : travel, animated: true });
+  };
+
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <View style={styles.top}>
-        <Pressable accessibilityRole="button" onPress={() => data.closePerson()}>
-          <Text style={styles.close}>Close</Text>
-        </Pressable>
+    <View style={styles.screen}>
+      <View style={styles.cardWrap}>
+        <View style={styles.card} onLayout={onLayout}>
+          {card.width > 0 ? (
+            <Animated.ScrollView
+              ref={slider}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              bounces={false}
+              snapToOffsets={[0, travel]}
+              decelerationRate="fast"
+              disableIntervalMomentum
+              scrollEventThrottle={16}
+              onScroll={Animated.event([{ nativeEvent: { contentOffset: { x: scrollX } } }], {
+                useNativeDriver: false,
+                listener: (event: { nativeEvent: { contentOffset: { x: number } } }) => {
+                  const open = event.nativeEvent.contentOffset.x > travel / 2;
+                  if (open !== detailsOpen) {
+                    setDetailsOpen(open);
+                  }
+                },
+              })}
+              contentContainerStyle={{ width: card.width - TAB + panelWidth }}
+            >
+              <View style={{ width: card.width - TAB, height: card.height }}>
+                <Animated.View
+                  style={{
+                    width: card.width,
+                    height: card.height,
+                    transform: [{ translateX: scrollX }],
+                    opacity: scrollX.interpolate({ inputRange: [0, travel], outputRange: [1, 0.45], extrapolate: 'clamp' }),
+                  }}
+                >
+                  <ProfilePhotos profile={profile} hidden={hidden} width={card.width} height={card.height} />
+                </Animated.View>
+              </View>
+              <ProfileDetailsPanel
+                profile={profile}
+                width={panelWidth}
+                height={card.height}
+                tab={TAB}
+                open={detailsOpen}
+                shared={shared}
+                overlap={overlapScore(demoUser.interests, profile.interests)}
+                verified={verified}
+                hidden={hidden}
+                onToggle={toggleDetails}
+                onHeard={() => data.markVoiceHeard(profile.id)}
+                onCoOp={() => setCoOpFor(profile)}
+                onChallenge={() => {
+                  void data.issueChallenge(profile.id).then((ok) => {
+                    if (ok) {
+                      setChallengeFor(profile);
+                    }
+                  });
+                }}
+              />
+            </Animated.ScrollView>
+          ) : null}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Close ${firstName}'s profile`}
+            hitSlop={10}
+            onPress={() => data.closePerson()}
+            style={styles.close}
+          >
+            <Text style={styles.closeText}>✕</Text>
+          </Pressable>
+        </View>
       </View>
-      <View style={styles.hero}>
-        <Avatar
-          name={profile.name}
-          profileId={profile.id}
-          color={profile.photos[0] ?? colors.pass}
-          hidden={hidden}
-          size={220}
-        />
-      </View>
-      <Text style={styles.name}>
-        {profile.name}, {profile.age}
-      </Text>
-      <Text style={styles.rate}>{profile.responseRate}</Text>
-      <Text style={styles.body}>{profile.bio}</Text>
-      {shared.length > 0 ? <Text style={styles.body}>In common: {shared.join(', ')}</Text> : null}
-      <Text style={styles.body}>{overlapScore(demoUser.interests, profile.interests)}% lifestyle overlap</Text>
-      {profile.bounty ? <Text style={styles.body}>Date bounty · {profile.bounty}</Text> : null}
-      {profile.isExplorer ? <Text style={styles.body}>Visiting {profile.explorerDates}. Not a local resident.</Text> : null}
-      {hidden ? <Text style={styles.body}>Photos stay hidden until a voice note or co-op scenario.</Text> : null}
-      {(data.verifiedUntil[profile.id] ?? 0) > Date.now() ? <Text style={styles.verified}>Recently Verified</Text> : null}
-      <VoiceNotes prompts={profile.audioPrompts} onHeard={() => data.markVoiceHeard(profile.id)} />
-      <View style={styles.actions}>
-        <Pressable accessibilityRole="button" onPress={() => data.goTo('Home')} style={styles.action}>
-          <Text style={styles.actionText}>Home</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => {
-            if (data.sendLike(profile.id, null)) {
-              data.closePerson();
-            }
-          }}
-          style={[styles.action, styles.primary]}
-        >
-          <Text style={[styles.actionText, styles.primaryText]}>✦ Like · {ENERGY_LIKE}</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => setNoteOpen(true)} style={[styles.action, styles.primary]}>
-          <Text style={[styles.actionText, styles.primaryText]}>✦ Intro · {ENERGY_NOTE}</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => data.skipProfile(profile.id)} style={styles.action}>
-          <Text style={styles.actionText}>Skip 30 days</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => data.blockProfile(profile.id)} style={styles.action}>
-          <Text style={styles.actionText}>Block</Text>
-        </Pressable>
-      </View>
-      <Pressable accessibilityRole="button" onPress={() => setCoOpFor(profile)} style={styles.secondary}>
-        <Text style={styles.secondaryText}>Co-op scenario</Text>
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => {
-          void data.issueChallenge(profile.id).then((ok) => {
-            if (ok) {
-              setChallengeFor(profile);
-            }
-          });
+      <ProfileActionBar
+        firstName={firstName}
+        onHome={() => data.goTo('Home')}
+        onLike={() => {
+          if (data.sendLike(profile.id, null)) {
+            data.closePerson();
+          }
         }}
-        style={styles.secondary}
-      >
-        <Text style={styles.secondaryText}>Challenge authenticity</Text>
-      </Pressable>
+        onIntro={() => setNoteOpen(true)}
+        onSkip={() => data.skipProfile(profile.id)}
+        onReport={() => setReportOpen(true)}
+      />
       <NoteModal
-        name={noteOpen ? profile.name : null}
+        name={noteOpen ? firstName : null}
         onClose={() => setNoteOpen(false)}
         onSend={(note) => {
           if (data.sendLike(profile.id, note)) {
             data.closePerson();
           }
           setNoteOpen(false);
+        }}
+      />
+      <ReportModal
+        name={reportOpen ? firstName : null}
+        onClose={() => setReportOpen(false)}
+        onConfirm={() => {
+          setReportOpen(false);
+          data.blockProfile(profile.id);
         }}
       />
       <CoOpModal profile={coOpFor} onClose={() => setCoOpFor(null)} onComplete={(profileId) => data.markCoOpComplete(profileId)} />
@@ -113,85 +160,46 @@ export function PersonScreen() {
           }
         }}
       />
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    minHeight: 0,
   },
-  content: {
-    padding: spacing.lg,
-    gap: spacing.sm,
-    paddingBottom: spacing.xxl,
-  },
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  close: {
-    fontFamily: fonts.bodyBold,
-    color: colors.ink,
-  },
-  hero: {
-    alignItems: 'center',
-  },
-  name: {
-    fontFamily: fonts.display,
-    color: colors.ink,
-    fontSize: 24,
-  },
-  rate: {
-    fontFamily: fonts.bodyBold,
-    color: colors.coralDeep,
-  },
-  body: {
-    fontFamily: fonts.body,
-    color: colors.ink,
-    lineHeight: 20,
-  },
-  verified: {
-    fontFamily: fonts.bodyBold,
-    color: colors.likeStamp,
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  action: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
-    borderRadius: radii.button,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    minHeight: 40,
-    justifyContent: 'center',
-  },
-  primary: {
-    backgroundColor: colors.sapphire,
-    borderColor: colors.sapphire,
-  },
-  primaryText: {
-    color: colors.parchment,
-  },
-  actionText: {
-    fontFamily: fonts.bodyBold,
-    color: colors.ink,
-    fontSize: 12,
-  },
-  secondary: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radii.button,
-    alignItems: 'center',
+  cardWrap: {
+    flex: 1,
+    minHeight: 0,
     padding: spacing.md,
   },
-  secondaryText: {
+  card: {
+    flex: 1,
+    minHeight: 0,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.gold,
+    borderRadius: 2,
+    backgroundColor: colors.twilight,
+  },
+  close: {
+    position: 'absolute',
+    top: spacing.md,
+    right: spacing.md,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(27, 46, 73, 0.55)',
+    borderWidth: 1,
+    borderColor: 'rgba(254, 250, 240, 0.6)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  closeText: {
     fontFamily: fonts.bodyBold,
-    color: colors.ink,
+    color: colors.parchment,
+    fontSize: 16,
+    lineHeight: 18,
   },
 });
