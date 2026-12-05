@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { displayScale } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import { colors, spacing, type } from '../theme';
 import { AdventureScreen } from './AdventureScreen';
@@ -23,6 +24,8 @@ export function AppShell() {
   const statusMessage = useAppStore((state) => state.statusMessage);
   const userName = useAppStore((state) => state.userName);
   const invisible = useAppStore((state) => state.isIncognito);
+  const scale = useAppStore((state) => displayScale[state.displaySize]);
+  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
 
   // The demo needs a name first: without one, always go back to the intro.
   useEffect(() => {
@@ -81,29 +84,44 @@ export function AppShell() {
     </View>
   );
 
+  // Display size: lay the app out on a smaller canvas and scale it up to fill the frame,
+  // so text, icons, and touch targets all grow together and nothing is cut off.
+  const zoomed =
+    scale !== 1 && box
+      ? { width: box.width / scale, height: box.height / scale, transform: [{ scale }], transformOrigin: 'top left' }
+      : styles.fill;
+
   return (
-    <View style={styles.frame}>
-      <View style={styles.stage}>
-        <View
-          style={styles.stage}
-          importantForAccessibility={viewingProfileId ? 'no-hide-descendants' : 'auto'}
-          aria-hidden={viewingProfileId ? true : undefined}
-          pointerEvents={viewingProfileId ? 'none' : 'auto'}
-        >
-          {screen !== 'Intro' ? <StatusStrip /> : null}
-          {statusMessage && !viewingProfileId ? notice : null}
-          <View style={styles.body}>{body}</View>
-          <ContextualNav />
-        </View>
-        {viewingProfileId ? (
-          <View style={styles.overlay}>
-            <CelestialBackdrop />
-            {statusMessage ? notice : null}
-            <PersonScreen />
+    <View
+      style={styles.frame}
+      onLayout={(event) => {
+        const { width, height } = event.nativeEvent.layout;
+        setBox((current) => (current && current.width === width && current.height === height ? current : { width, height }));
+      }}
+    >
+      <View style={zoomed}>
+        <View style={styles.stage}>
+          <View
+            style={styles.stage}
+            importantForAccessibility={viewingProfileId ? 'no-hide-descendants' : 'auto'}
+            aria-hidden={viewingProfileId ? true : undefined}
+            pointerEvents={viewingProfileId ? 'none' : 'auto'}
+          >
+            {screen !== 'Intro' ? <StatusStrip /> : null}
+            {statusMessage && !viewingProfileId ? notice : null}
+            <View style={styles.body}>{body}</View>
+            <ContextualNav />
           </View>
-        ) : null}
+          {viewingProfileId ? (
+            <View style={styles.overlay}>
+              <CelestialBackdrop />
+              {statusMessage ? notice : null}
+              <PersonScreen />
+            </View>
+          ) : null}
+        </View>
+        <DemoControlPanel />
       </View>
-      <DemoControlPanel />
     </View>
   );
 }
@@ -117,6 +135,10 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   stage: {
+    flex: 1,
+    minHeight: 0,
+  },
+  fill: {
     flex: 1,
     minHeight: 0,
   },

@@ -46,7 +46,7 @@ export function PersonScreen() {
   };
 
   const toggleDetails = () => {
-    slider.current?.scrollTo({ x: detailsOpen ? 0 : travel, animated: true });
+    slider.current?.scrollTo({ x: detailsOpen ? 0 : travel, animated: !data.reduceMotion });
   };
 
   return (

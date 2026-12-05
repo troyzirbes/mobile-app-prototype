@@ -3,6 +3,8 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Circle, Line } from 'react-native-svg';
 import { useAppStore } from '../store/useAppStore';
 import { colors, fonts, spacing, type } from '../theme';
+import { AccessibilityChoices } from './AccessibilityChoices';
+import { SettingChoice } from './SettingChoice';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
 
@@ -61,6 +63,8 @@ export function IntroScreen() {
   const goTo = useAppStore((state) => state.goTo);
   const savedName = useAppStore((state) => state.userName);
   const setUserName = useAppStore((state) => state.setUserName);
+  const locationEnabled = useAppStore((state) => state.locationEnabled);
+  const setSafety = useAppStore((state) => state.setSafety);
   const [name, setName] = useState(savedName);
   const [showError, setShowError] = useState(false);
   const missing = name.trim().length === 0;
@@ -80,6 +84,26 @@ export function IntroScreen() {
       <Text style={styles.title}>A demo dating app to complement the case study</Text>
       <Text style={type.bodySoft}>Paid features are unlocked. There is no account to create, just tell us what to call you.</Text>
       <Constellation />
+      <View style={styles.comfort}>
+        <Text style={[type.label, styles.gold]}>Comfort & safety first</Text>
+        <Text style={type.bodySoft}>Set these before anything else. You can change them any time on My Profile.</Text>
+        <AccessibilityChoices />
+        <SettingChoice
+          label="Location"
+          options={[
+            { label: 'Off', value: false },
+            { label: 'On', value: true },
+          ]}
+          value={locationEnabled}
+          onChange={(next) => setSafety({ locationEnabled: next })}
+          description={
+            locationEnabled
+              ? 'You show on the map as an approximate area, never an exact spot.'
+              : 'Nobody sees you on the map, and the map stays hidden for you too.'
+          }
+        />
+        <Text style={type.bodySoft}>Speed Running, the Invisibility Potion, and Pacing are on My Profile too.</Text>
+      </View>
       <SketchFrame fill={colors.card} gilded style={styles.stretch}>
         <Text style={[type.label, styles.listLabel]}>What it supports</Text>
         <View style={styles.stack}>
@@ -132,6 +156,10 @@ export function IntroScreen() {
 }
 
 const styles = StyleSheet.create({
+  comfort: {
+    alignSelf: 'stretch',
+    gap: spacing.md,
+  },
   screen: {
     flex: 1,
   },

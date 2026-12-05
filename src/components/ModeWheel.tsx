@@ -4,6 +4,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { searchTrackMeta } from '../navigation/tracks';
 import type { SearchTrack } from '../types/demo';
 import { colors, spacing, type } from '../theme';
+import { useAppStore } from '../store/useAppStore';
 import { SketchFrame } from './SketchFrame';
 import { WheelIcon } from './WheelIcon';
 
@@ -28,6 +29,9 @@ export function ModeWheel({ index, onChange, onOpen }: Props) {
   const angleRef = useRef(0);
   const [angle, setAngle] = useState(0);
   const [drag, setDrag] = useState(0);
+  const reduceMotion = useAppStore((state) => state.reduceMotion);
+  // Shrink to fit a narrow screen (or a larger display size), never grow past full size.
+  const [fit, setFit] = useState(1);
 
   useEffect(() => {
     const from = angleRef.current;
@@ -37,6 +41,11 @@ export function ModeWheel({ index, onChange, onOpen }: Props) {
     }
     while (from - to > Math.PI) {
       to += Math.PI * 2;
+    }
+    if (reduceMotion) {
+      angleRef.current = to;
+      setAngle(to);
+      return undefined;
     }
     const start = globalThis.performance.now();
     let frame = 0;
@@ -52,7 +61,7 @@ export function ModeWheel({ index, onChange, onOpen }: Props) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [index]);
+  }, [index, reduceMotion]);
 
   const pan = useMemo(
     () =>
@@ -97,77 +106,92 @@ export function ModeWheel({ index, onChange, onOpen }: Props) {
     .sort((left, right) => left.depth - right.depth);
 
   return (
-    <View style={styles.stage} {...pan.panHandlers}>
-      <View style={styles.nameSlot}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Open ${current.id}`}
-          onPress={() => onOpen(current.id)}
-          style={styles.namePress}
-        >
-          <SketchFrame fill={colors.card} gilded style={styles.nameFrame} contentStyle={styles.namePad}>
-            <Text style={styles.name}>{current.id}</Text>
-          </SketchFrame>
-        </Pressable>
-      </View>
-      {placed.map(({ item, itemIndex, depth, x, y, scale }) => {
-        const selected = itemIndex === index;
-        const front = selected && drag === 0 && depth > 0.9;
-        const pad = front ? 8 : 0;
-        return (
+    <View
+      style={[styles.fitBox, { height: STAGE_H * fit + spacing.xxl }]}
+      onLayout={(event) => {
+        const next = Math.min(1, event.nativeEvent.layout.width / STAGE_W);
+        setFit((value) => (Math.abs(value - next) < 0.01 ? value : next));
+      }}
+    >
+      <View
+        style={[styles.stage, fit < 1 ? { transform: [{ scale: fit }], transformOrigin: 'top center' } : null]}
+        {...pan.panHandlers}
+      >
+        <View style={styles.nameSlot}>
           <Pressable
-            key={item.id}
             accessibilityRole="button"
-            accessibilityLabel={front ? `Open ${item.id}` : item.id}
-            accessibilityState={{ selected }}
-            onPress={() => {
-              if (selected) {
-                onOpen(item.id);
-                return;
-              }
-              onChange(itemIndex);
-            }}
-            style={[
-              styles.disc,
-              {
-                left: x - DISC / 2,
-                top: y - DISC / 2,
-                zIndex: Math.round((depth + 1) * 20) + 1,
-                transform: [{ scale }],
-              },
-            ]}
+            accessibilityLabel={`Open ${current.id}`}
+            onPress={() => onOpen(current.id)}
+            style={styles.namePress}
           >
-            <Svg
-              width={DISC + pad * 2}
-              height={DISC + pad * 2}
-              viewBox={`${-pad} ${-pad} ${DISC + pad * 2} ${DISC + pad * 2}`}
-              pointerEvents="none"
-              style={{ position: 'absolute', left: -pad, top: -pad }}
-            >
-              {front ? (
-                <Circle cx={DISC / 2} cy={DISC / 2} r={DISC / 2 + 2} fill={colors.goldLight} fillOpacity={0.35} />
-              ) : null}
-              <Circle
-                cx={DISC / 2}
-                cy={DISC / 2}
-                r={DISC / 2 - 3}
-                fill={front ? colors.parchment : colors.parchmentStrong}
-                stroke={front ? colors.sapphire : colors.gold}
-                strokeWidth={front ? 3 : 1.25}
-              />
-              <Circle cx={DISC / 2} cy={DISC / 2} r={DISC / 2 - 9} fill="none" stroke={colors.gold} strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 5" />
-            </Svg>
-            <View style={styles.iconSlot} pointerEvents="none">
-              <WheelIcon track={item.id} />
-            </View>
+            <SketchFrame fill={colors.card} gilded style={styles.nameFrame} contentStyle={styles.namePad}>
+              <Text style={styles.name}>{current.id}</Text>
+            </SketchFrame>
           </Pressable>
-        );
-      })}
+        </View>
+        {placed.map(({ item, itemIndex, depth, x, y, scale }) => {
+          const selected = itemIndex === index;
+          const front = selected && drag === 0 && depth > 0.9;
+          const pad = front ? 8 : 0;
+          return (
+            <Pressable
+              key={item.id}
+              accessibilityRole="button"
+              accessibilityLabel={front ? `Open ${item.id}` : item.id}
+              accessibilityState={{ selected }}
+              onPress={() => {
+                if (selected) {
+                  onOpen(item.id);
+                  return;
+                }
+                onChange(itemIndex);
+              }}
+              style={[
+                styles.disc,
+                {
+                  left: x - DISC / 2,
+                  top: y - DISC / 2,
+                  zIndex: Math.round((depth + 1) * 20) + 1,
+                  transform: [{ scale }],
+                },
+              ]}
+            >
+              <Svg
+                width={DISC + pad * 2}
+                height={DISC + pad * 2}
+                viewBox={`${-pad} ${-pad} ${DISC + pad * 2} ${DISC + pad * 2}`}
+                pointerEvents="none"
+                style={{ position: 'absolute', left: -pad, top: -pad }}
+              >
+                {front ? (
+                  <Circle cx={DISC / 2} cy={DISC / 2} r={DISC / 2 + 2} fill={colors.goldLight} fillOpacity={0.35} />
+                ) : null}
+                <Circle
+                  cx={DISC / 2}
+                  cy={DISC / 2}
+                  r={DISC / 2 - 3}
+                  fill={front ? colors.parchment : colors.parchmentStrong}
+                  stroke={front ? colors.sapphire : colors.gold}
+                  strokeWidth={front ? 3 : 1.25}
+                />
+                <Circle cx={DISC / 2} cy={DISC / 2} r={DISC / 2 - 9} fill="none" stroke={colors.gold} strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 5" />
+              </Svg>
+              <View style={styles.iconSlot} pointerEvents="none">
+                <WheelIcon track={item.id} />
+              </View>
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  fitBox: {
+    alignSelf: 'stretch',
+    alignItems: 'center',
+  },
   stage: {
     width: STAGE_W,
     height: STAGE_H,

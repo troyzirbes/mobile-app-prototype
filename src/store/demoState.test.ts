@@ -22,6 +22,8 @@ describe('first download', () => {
     assert.equal(initial.isPaidMember, true);
     assert.equal(initial.isIncognito, false);
     assert.equal(initial.blindAudition, false);
+    assert.equal(initial.displaySize, 'default');
+    assert.equal(initial.reduceMotion, false);
     assert.equal(initial.activeTrack, 'Commonalities');
     assert.deepEqual(
       initial.incomingLikes.map((profile) => profile.id),

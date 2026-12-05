@@ -13,6 +13,10 @@ import type {
 import { applyRegen, DAY_MS, ENERGY_LIKE, ENERGY_NOTE, maxEnergy } from './energy';
 import { filterProfilesForTrack, isMutualMatch } from './matching';
 
+// Accessibility: Display size zooms the whole app; Reduce motion turns off sliding and gliding.
+export type DisplaySize = 'default' | 'larger' | 'largest';
+export const displayScale: Record<DisplaySize, number> = { default: 1, larger: 1.15, largest: 1.3 };
+
 export type DemoData = {
   energyTokens: number;
   lastRegenTimestamp: number;
@@ -55,6 +59,8 @@ export type DemoData = {
   userName: string;
   trackPicks: Partial<Record<SearchTrack, TrackPicks>>;
   guildRequest: string;
+  displaySize: DisplaySize;
+  reduceMotion: boolean;
   statusPlace: StatusPlace;
   statusLandmark: string | null;
 };
@@ -120,6 +126,8 @@ export function createInitialDemo(now = Date.now()): DemoData {
     userName: '',
     trackPicks: {},
     guildRequest: '',
+    displaySize: 'default',
+    reduceMotion: false,
     statusPlace: 'approx',
     statusLandmark: null,
   };

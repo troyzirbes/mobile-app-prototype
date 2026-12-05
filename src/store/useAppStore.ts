@@ -59,6 +59,7 @@ type Actions = {
   addEnergy: (delta: number) => void;
   simulateIncomingLike: () => void;
   resetDemo: () => void;
+  setAccessibility: (patch: Partial<Pick<DemoData, 'displaySize' | 'reduceMotion'>>) => void;
   goTo: (screen: AppScreen, likesTab?: LikesTab) => void;
   openPerson: (profileId: string) => void;
   closePerson: () => void;
@@ -177,10 +178,13 @@ export const useAppStore = create<AppState>()(
         const current = get().trackPicks[track] ?? { selected: [], typed: '' };
         set({ trackPicks: { ...get().trackPicks, [track]: { ...current, ...patch } } });
       },
+      // Reset keeps accessibility choices: they're about the person, not the demo.
       resetDemo: () => {
-        set({ ...createInitialDemo(), statusMessage: 'Demo state restored.' });
+        const { displaySize, reduceMotion } = get();
         void useAppStore.persist.clearStorage();
+        set({ ...createInitialDemo(), displaySize, reduceMotion, statusMessage: 'Demo state restored.' });
       },
+      setAccessibility: (patch) => set(patch),
     }),
     {
       name: STORAGE_KEY,
@@ -224,6 +228,8 @@ export const useAppStore = create<AppState>()(
         userName: state.userName,
         trackPicks: state.trackPicks,
         guildRequest: state.guildRequest,
+        displaySize: state.displaySize,
+        reduceMotion: state.reduceMotion,
         statusPlace: state.statusPlace,
         statusLandmark: state.statusLandmark,
       }),
