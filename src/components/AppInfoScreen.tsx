@@ -8,7 +8,7 @@ export function AppInfoScreen() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.title}>App info</Text>
       <Text style={styles.body}>
-        This demo supports five search styles, energy for likes you send, a free reciprocate into Exploring, and Allow before a chat.
+        This demo supports five search styles, charisma for likes you send, a free reciprocate into Exploring, and Allow before a chat.
       </Text>
       <Text style={styles.body}>
         Conduct: block and skip stay on this device. There is no report sent to a trust-and-safety team, because there is no server.

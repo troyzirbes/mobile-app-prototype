@@ -19,6 +19,7 @@ const palette = {
   goldLight: '#FBC959',
   goldCore: '#ECAA0B',
   ember: '#E6424C',
+  emberDeep: '#B3262F',
   verdant: '#015F43',
   twilight: '#E9E5F8',
   twilightInk: '#504472',

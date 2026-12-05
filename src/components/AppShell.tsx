@@ -19,6 +19,14 @@ export function AppShell() {
   const screen = useAppStore((state) => state.activeScreen);
   const viewingProfileId = useAppStore((state) => state.viewingProfileId);
   const statusMessage = useAppStore((state) => state.statusMessage);
+  const userName = useAppStore((state) => state.userName);
+
+  // The demo needs a name first: without one, always go back to the intro.
+  useEffect(() => {
+    if (!userName && screen !== 'Intro') {
+      useAppStore.getState().goTo('Intro');
+    }
+  }, [userName, screen]);
 
   useEffect(() => {
     useAppStore.getState().refreshEnergy();

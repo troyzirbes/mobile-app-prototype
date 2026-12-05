@@ -6,8 +6,8 @@ import { DrawerToggle } from './DrawerToggle';
 import { SketchButton } from './SketchButton';
 
 const controls = [
-  { label: '+3 Energy', run: (store: ReturnType<typeof useAppStore.getState>) => store.addEnergy(3) },
-  { label: '−3 Energy', run: (store: ReturnType<typeof useAppStore.getState>) => store.addEnergy(-3) },
+  { label: '+3 Charisma', run: (store: ReturnType<typeof useAppStore.getState>) => store.addEnergy(3) },
+  { label: '−3 Charisma', run: (store: ReturnType<typeof useAppStore.getState>) => store.addEnergy(-3) },
   { label: 'Simulate Like', run: (store: ReturnType<typeof useAppStore.getState>) => store.simulateIncomingLike() },
   { label: 'Reset State', run: (store: ReturnType<typeof useAppStore.getState>) => store.resetDemo() },
 ] as const;
@@ -28,7 +28,7 @@ export function DemoControlPanel() {
       <DrawerToggle label="Demo Controls" open={open} onPress={() => setOpen((value) => !value)} />
       {open ? (
         <View style={styles.body}>
-          <Text style={styles.energy}>{energyTokens} energy</Text>
+          <Text style={styles.energy}>{energyTokens} charisma</Text>
           <View style={styles.row}>
             {controls.map((control, index) => (
               <SketchButton

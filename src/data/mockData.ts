@@ -3,7 +3,7 @@ import type { DemoUser, MockProfile } from '../types/demo';
 
 export const demoUser: DemoUser = {
   id: 'demo-user',
-  name: 'Alex',
+  name: 'You',
   age: 29,
   identity: 'woman',
   seeking: ['man'],

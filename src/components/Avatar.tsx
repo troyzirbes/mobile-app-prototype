@@ -1,10 +1,7 @@
-import { createAvatar } from '@dicebear/core';
-import { personas } from '@dicebear/collection';
-import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
 import { portraits } from '../data/portraits';
 import { colors, fonts } from '../theme';
+import { PixelSprite, spriteFor, type SpriteName, type SpritePalette } from './PixelSprite';
 
 type Props = {
   name: string;
@@ -12,32 +9,28 @@ type Props = {
   hidden: boolean;
   size?: number;
   profileId?: string;
+  sprite?: SpriteName;
+  palette?: SpritePalette;
 };
 
-export function Avatar({ name, color, hidden, size = 72, profileId }: Props) {
-  const xml = useMemo(() => createAvatar(personas, { seed: name }).toString(), [name]);
+// Shows a person's Gemini portrait. Without one, it shows a pixel-art party member.
+// Hidden photos (blind audition) show a faceless silhouette with a gold question mark.
+export function Avatar({ name, hidden, size = 72, profileId, sprite, palette }: Props) {
   const portrait = profileId ? portraits[profileId] : undefined;
-  if (hidden || portrait === undefined) {
-    if (hidden) {
-      return (
-        <View
-          style={[
-            styles.circle,
-            {
-              width: size,
-              height: size,
-              borderRadius: 2,
-              backgroundColor: color,
-            },
-          ]}
-        >
-          <Text style={[styles.letter, { fontSize: size * 0.38 }]}>?</Text>
-        </View>
-      );
-    }
+  if (hidden) {
     return (
       <View style={[styles.frame, { width: size, height: size }]}>
-        <SvgXml xml={xml} width={size} height={size} />
+        <PixelSprite sprite={sprite ?? spriteFor(name)} palette="mystery" size={size} />
+        <View style={styles.overlay}>
+          <Text style={[styles.mark, { fontSize: size * 0.34, lineHeight: size * 0.42 }]}>?</Text>
+        </View>
+      </View>
+    );
+  }
+  if (portrait === undefined) {
+    return (
+      <View style={[styles.frame, { width: size, height: size }]}>
+        <PixelSprite sprite={sprite ?? spriteFor(name)} palette={palette ?? 'hero'} size={size} />
       </View>
     );
   }
@@ -56,12 +49,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.gold,
   },
-  circle: {
+  overlay: {
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  letter: {
-    fontFamily: fonts.bodyBold,
-    color: colors.white,
+  mark: {
+    fontFamily: fonts.display,
+    color: colors.goldLight,
+    textShadowColor: colors.ink,
+    textShadowRadius: 4,
+    textShadowOffset: { width: 0, height: 1 },
   },
 });

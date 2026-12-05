@@ -17,7 +17,7 @@ export function LikesView() {
       ) : null}
       {incomingLikes.map((profile) => (
         <View key={profile.id} style={styles.card}>
-          <Avatar name={profile.name} color={profile.photos[0] ?? colors.pass} hidden={false} size={56} />
+          <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.pass} hidden={false} size={56} />
           <View style={styles.meta}>
             <Text style={styles.name}>
               {profile.name}, {profile.age}

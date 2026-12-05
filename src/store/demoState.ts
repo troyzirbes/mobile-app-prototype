@@ -53,6 +53,7 @@ export type DemoData = {
   locationStatus: string;
   locationLocalOnly: boolean;
   connectionIntents: Record<string, ConnectIntent>;
+  userName: string;
 };
 
 export type Step = {
@@ -107,11 +108,12 @@ export function createInitialDemo(now = Date.now()): DemoData {
     likePlusExploration: true,
     directContact: true,
     accountPaused: false,
-    profileBio: 'Alex keeps weeknights open and would rather walk somewhere than book a room.',
+    profileBio: 'Keeps weeknights open and would rather walk somewhere than book a room.',
     voiceIntroSaved: false,
     locationStatus: '',
     locationLocalOnly: false,
     connectionIntents: {},
+    userName: '',
   };
 }
 
@@ -131,7 +133,7 @@ export function spendEnergy(data: DemoData, amount: number, now: number): Step {
     return {
       data: refreshed,
       ok: false,
-      message: `You need ${amount} energy. You have ${refreshed.energyTokens}.`,
+      message: `You need ${amount} charisma. You have ${refreshed.energyTokens}.`,
     };
   }
   return {
@@ -217,7 +219,7 @@ export function reciprocateLike(data: DemoData, profileId: string, now: number):
       learningStageQueue: [...refreshed.learningStageQueue, profile],
     },
     ok: true,
-    message: `${profile.name} is in Exploring. Direct messaging is still closed, and this cost 0 energy.`,
+    message: `${profile.name} is in Exploring. Direct messaging is still closed, and this cost 0 charisma.`,
   };
 }
 
@@ -254,7 +256,8 @@ export function disallowDM(data: DemoData, profileId: string): Step {
   };
 }
 
-function openChat(profile: MockProfile, now: number): ActiveChat {
+function openChat(profile: MockProfile, userName: string, now: number): ActiveChat {
+  const greeting = userName ? `Glad you allowed this, ${userName}.` : 'Glad you allowed this.';
   return {
     id: `chat-${profile.id}`,
     profile,
@@ -262,7 +265,7 @@ function openChat(profile: MockProfile, now: number): ActiveChat {
       {
         id: `m-${profile.id}-open`,
         from: 'them',
-        text: `Glad you allowed this, Alex. I'm ${profile.name.split(' ')[0]}.`,
+        text: `${greeting} I'm ${profile.name.split(' ')[0]}.`,
         at: now,
       },
     ],
@@ -294,7 +297,7 @@ export function allowDM(data: DemoData, profileId: string, now: number): Step {
     data: {
       ...data,
       learningStageQueue: data.learningStageQueue.filter((item) => item.id !== profileId),
-      activeChats: [...data.activeChats, openChat(profile, now)],
+      activeChats: [...data.activeChats, openChat(profile, data.userName, now)],
     },
     ok: true,
     message: `Chat with ${profile.name} is open.`,
@@ -488,7 +491,7 @@ export function fillAttentionGate(data: DemoData, now: number): Step {
     if (chats.length >= data.attentionGate.maxActiveChats) {
       break;
     }
-    chats.push(openChat(profile, now));
+    chats.push(openChat(profile, data.userName, now));
     used.add(profile.id);
   }
   const full = chats.length >= data.attentionGate.maxActiveChats;

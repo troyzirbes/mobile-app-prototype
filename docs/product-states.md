@@ -4,11 +4,11 @@ Case-study demo. Everything stays on the device. Registration, login, SMS, payme
 
 ## Where a first open lands
 
-Launch, and **Reset State**, open **Demo Intro**. **Let's go!** continues to Home as Alex, with paid features unlocked.
+Launch, and **Reset State**, open **Demo Intro**. The intro asks for a name, which is required: **Let's go!** shows an error until one is entered, then continues to Home. The name replaces "Alex" everywhere, and paid features are unlocked.
 
 | | |
 | --- | --- |
-| Energy | 8 of 10. One token returns every 30 minutes. |
+| Charisma | 8 of 10. One token returns every 30 minutes. |
 | Incoming likes | Jordan Hale and Andre Brooks, on Interested. Reciprocate costs 0. |
 | Exploring | Empty. |
 | Connections | Empty. |
@@ -26,18 +26,18 @@ The bottom bar changes with the screen. The section you are already in is left o
 | Aesthetic, Commonalities, Activities, Adventure, Location | Home and the other four tracks |
 | My Profile, Likes & Connections | Home, Interested, Exploring, Connections |
 
-Demo controls on every screen: +3 Energy, −3 Energy, Simulate Like, Reset State.
+Demo controls on every screen: +3 Charisma, −3 Charisma, Simulate Like, Reset State.
 
 ## Relationship states
 
 | State | Meaning | How it starts | How it ends |
 | --- | --- | --- | --- |
 | Stranger | On a search track when age and identity match both ways. | Default. Also Disallow, Pass, or Skip. | Like, Like + intro, or an incoming like. |
-| Interested | They liked Alex. | First open seeds two. Simulate Like adds another local match. | Reciprocate moves them to Exploring and spends 0 energy. Pass removes them. |
+| Interested | They liked you. | First open seeds two. Simulate Like adds another local match. | Reciprocate moves them to Exploring and spends 0 charisma. Pass removes them. |
 | Exploring | Both people opted in. Messaging is closed. | Reciprocate, a search-track like while Like + Exploring is on, or an Adventure intent. | Allow opens a chat when the cap has room and direct contact is on. Disallow returns to strangers. |
 | Connection | Messages are open. | Allow. | Close removes the chat and frees a cap slot. |
 
-A like from a search track costs 1. An intro note costs 3. Those are the only energy spends for a relationship. Skip hides someone for 30 days. Block removes them on this device.
+A like from a search track costs 1. An intro note costs 3. Those are the only charisma spends for a relationship. Skip hides someone for 30 days. Block removes them on this device.
 
 ## Search tracks
 
@@ -64,7 +64,7 @@ Blind audition keeps photos as a placeholder until a voice note or co-op for tha
 
 | Action | It waits when |
 | --- | --- |
-| Like or intro | Energy is below the cost, discovery is paused, or the daily like cap is used up. |
+| Like or intro | Charisma is below the cost, discovery is paused, or the daily like cap is used up. |
 | Allow | They are not in Exploring, direct contact is off, or the chat cap is full. A full cap with auto Incognito turns Incognito on and does not open the chat. |
 | Challenge | One was started in the last 24 hours. |
 | Location visitors | No date window overlaps their trip. |

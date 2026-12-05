@@ -30,7 +30,7 @@ export function ProfileSummary({
   return (
     <View style={styles.card}>
       <View style={styles.top}>
-        <Avatar name={profile.name} color={profile.photos[0] ?? colors.pass} hidden={hiddenPhoto || mystery} />
+        <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.pass} hidden={hiddenPhoto || mystery} />
         <View style={styles.meta}>
           <Text style={styles.name}>{name}</Text>
           <Text style={styles.rate}>{profile.responseRate}</Text>

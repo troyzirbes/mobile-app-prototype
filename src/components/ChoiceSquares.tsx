@@ -1,12 +1,9 @@
-import { useEffect, useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, spacing } from '../theme';
 
 const CHIP_W = 112;
 const CHIP_H = 40;
 const STAGGER = 48;
-const OVERHANG = 36;
-const START = STAGGER + OVERHANG;
 
 type Props = {
   options: string[];
@@ -20,7 +17,6 @@ type Props = {
 type Item = { key: string; label: string | null };
 
 export function ChoiceSquares({ options, selected, onToggle, emptySlots = 0, tones, maxSelected }: Props) {
-  const scroller = useRef<ScrollView>(null);
   const items: Item[] = [
     ...options.map((label) => ({ key: label, label })),
     ...Array.from({ length: emptySlots }, (_, index) => ({ key: `empty-${index}`, label: null })),
@@ -28,19 +24,13 @@ export function ChoiceSquares({ options, selected, onToggle, emptySlots = 0, ton
   const top = items.filter((_, index) => index % 2 === 0);
   const bottom = items.filter((_, index) => index % 2 === 1);
 
-  useEffect(() => {
-    scroller.current?.scrollTo({ x: START, animated: false });
-  }, [top.length, bottom.length]);
-
   return (
     <ScrollView
-      ref={scroller}
       horizontal
       nestedScrollEnabled
       showsHorizontalScrollIndicator={false}
       style={styles.rail}
       contentContainerStyle={styles.railContent}
-      contentOffset={{ x: START, y: 0 }}
     >
       <View style={styles.stack}>
         <View style={[styles.row, styles.rowTop]}>{renderChips(top, selected, onToggle, tones, maxSelected)}</View>
@@ -95,6 +85,7 @@ const styles = StyleSheet.create({
     marginHorizontal: -spacing.lg,
   },
   railContent: {
+    paddingLeft: spacing.lg,
     paddingRight: spacing.xxl,
   },
   stack: {

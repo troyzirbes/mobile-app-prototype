@@ -6,9 +6,9 @@ Troy is a product manager learning to code. Follow the teaching rules in his glo
 
 ## What the app is
 
-A local, on-device demo. No login, server, database, SMS, payments, photo upload, or live map: these are out of scope. You play as "Alex" with paid features unlocked.
+A local, on-device demo. No login, server, database, SMS, payments, photo upload, or live map: these are out of scope. The intro asks for your name (required), and the app uses it everywhere; paid features are unlocked.
 
-- **Energy**: liking costs energy, so attention is scarce (the project's working name was "scarcity dating"). Keep numbers low and easy to understand. Current: 8 of 10 to start, like = 1, intro note = 3, reciprocate and skip = 0, one token back every 30 minutes, daily like cap 10.
+- **Charisma**: liking costs charisma, so attention is scarce (the project's working name was "scarcity dating"). It was called energy until Dec 5, 2026; the code still names it `energy` (`energyTokens`, `ENERGY_LIKE`). Keep numbers low and easy to understand. Current: 8 of 10 to start, like = 1, intro note = 3, reciprocate and skip = 0, one token back every 30 minutes, daily like cap 10.
 - **Five search styles** (tracks): Aesthetic, Commonalities, Activities, Adventure, Location.
 - **Relationship states**: Stranger → Interested → Exploring → Connection. Exploring comes before chat; Allow opens a chat, Disallow returns both people to strangers. Chat cap of 2.
 - **Trust features**: blind audition (photos hidden until a voice note or co-op), challenge authenticity, incognito.
@@ -39,9 +39,8 @@ When building or changing a screen, look at the matching wireframe in `design/wi
 
 ## Known cleanup
 
-- README says energy returns every minute; code and product-states say 30 minutes.
 - Leftover "Learning Stage" wording (renamed Exploring), incl. `learningStageQueue` and `simulateIncomingLike`; unused `LikesView` still charges 10 to reciprocate (real flow charges 0).
-- Unused code still in the tree: the swipe deck (`SwipeDeck`, `SwipeCard`, `CardDeck`, `src/swipe.ts`), the Unsplash discovery deck, photos in `assets/profiles/`, and the DiceBear dependency (live portraits are JPGs in `assets/portraits/`).
+- Unused code still in the tree: the swipe deck (`SwipeDeck`, `SwipeCard`, `CardDeck`, `src/swipe.ts`), the Unsplash discovery deck, and photos in `assets/profiles/` (live portraits are JPGs in `assets/portraits/`; anyone without one gets an original pixel-art sprite from `PixelSprite`).
 
 ## Working rules
 
@@ -58,7 +57,7 @@ When building or changing a screen, look at the matching wireframe in `design/wi
 npm install         # install packages
 npm run web         # run in the browser
 npm start           # Expo dev server for phone (Expo Go) or simulator
-npm test            # 33 tests: energy, matching, demo state, navigation
+npm test            # 33 tests: charisma, matching, demo state, navigation
 npm run typecheck   # TypeScript check
 ```
 

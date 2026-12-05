@@ -27,7 +27,7 @@ import {
   type DemoData,
 } from './demoState';
 
-const STORAGE_KEY = 'spark-local-demo-v3';
+const STORAGE_KEY = 'spark-local-demo-v4';
 
 const searchTracks = new Set<AppScreen>(['Aesthetic', 'Commonalities', 'Activities', 'Adventure', 'Location']);
 
@@ -72,6 +72,7 @@ type Actions = {
   saveVoiceIntro: () => void;
   setLocationStatus: (locationStatus: string) => void;
   setLocationLocalOnly: (locationLocalOnly: boolean) => void;
+  setUserName: (userName: string) => void;
 };
 
 export type AppState = DemoData & Actions;
@@ -170,6 +171,7 @@ export const useAppStore = create<AppState>()(
       saveVoiceIntro: () => set({ voiceIntroSaved: true, statusMessage: 'Voice intro saved on this device.' }),
       setLocationStatus: (locationStatus) => set({ locationStatus, statusMessage: locationStatus ? 'Status saved on this device.' : 'Status cleared.' }),
       setLocationLocalOnly: (locationLocalOnly) => set({ locationLocalOnly }),
+      setUserName: (userName) => set({ userName: userName.trim() }),
       resetDemo: () => {
         set({ ...createInitialDemo(), statusMessage: 'Demo state restored.' });
         void useAppStore.persist.clearStorage();
@@ -216,6 +218,7 @@ export const useAppStore = create<AppState>()(
         locationStatus: state.locationStatus,
         locationLocalOnly: state.locationLocalOnly,
         connectionIntents: state.connectionIntents,
+        userName: state.userName,
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {

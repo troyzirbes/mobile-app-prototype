@@ -5,50 +5,58 @@ import { colors } from '../theme';
 type Props = {
   track: SearchTrack;
   size?: number;
+  color?: string;
+  accent?: string;
 };
 
-const stroke = {
-  stroke: colors.sapphireDeep,
-  strokeWidth: 2.2,
-  fill: 'none' as const,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-};
+// A four-point sparkle, the same star used across the portfolio.
+export function sparklePath(cx: number, cy: number, r: number): string {
+  return `M ${cx} ${cy - r} Q ${cx} ${cy} ${cx + r} ${cy} Q ${cx} ${cy} ${cx} ${cy + r} Q ${cx} ${cy} ${cx - r} ${cy} Q ${cx} ${cy} ${cx} ${cy - r} Z`;
+}
 
-export function WheelIcon({ track, size = 52 }: Props) {
+// Emblems for the five search styles: gem, linked rings, quest flag, compass, and map pin.
+export function WheelIcon({ track, size = 52, color = colors.sapphireDeep, accent = colors.goldLight }: Props) {
+  const stroke = {
+    stroke: color,
+    strokeWidth: 2.4,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64">
       {track === 'Aesthetic' ? (
-        <Path
-          d="M 26 16 C 26 8 42 6 36 16 M 8 30 L 32 16 L 56 30 M 12 30 Q 14 48 20 52 M 52 30 Q 50 48 44 52"
-          {...stroke}
-        />
+        <>
+          <Path d="M 22 12 H 42 L 50 24 H 14 Z" fill={accent} {...stroke} />
+          <Path d="M 14 24 L 32 54 L 50 24" fill="none" {...stroke} />
+          <Path d="M 27 24 L 32 54 L 37 24 M 22 12 L 27 24 L 32 12 L 37 24 L 42 12" fill="none" {...stroke} strokeWidth={1.6} />
+        </>
       ) : null}
       {track === 'Commonalities' ? (
-        <Path
-          d="M 10 10 H 22 V 22 H 10 Z M 42 10 H 54 V 22 H 42 Z M 16 22 V 34 C 16 50 48 50 48 34 V 22 M 26 22 V 32 C 26 40 38 40 38 32 V 22"
-          {...stroke}
-        />
+        <>
+          <Circle cx="24" cy="32" r="15" fill="none" {...stroke} />
+          <Circle cx="40" cy="32" r="15" fill="none" {...stroke} />
+          <Path d={sparklePath(32, 32, 8)} fill={accent} {...stroke} strokeWidth={1.4} />
+        </>
       ) : null}
       {track === 'Activities' ? (
         <>
-          <Circle cx="32" cy="18" r="12" {...stroke} />
-          <Path d="M 16 20 C 14 36 50 36 48 20 M 32 30 L 32 48 M 22 48 L 42 48" {...stroke} />
+          <Path d="M 6 52 L 26 22 L 35 35 L 42 26 L 58 52 Z" fill="none" {...stroke} />
+          <Path d="M 26 22 V 7" fill="none" {...stroke} />
+          <Path d="M 26 8 L 39 12 L 26 17 Z" fill={accent} {...stroke} strokeWidth={1.8} />
         </>
       ) : null}
       {track === 'Adventure' ? (
         <>
-          <Circle cx="22" cy="20" r="9" {...stroke} />
-          <Circle cx="40" cy="18" r="9" {...stroke} />
-          <Circle cx="20" cy="36" r="9" {...stroke} />
-          <Circle cx="38" cy="38" r="8.5" {...stroke} />
-          <Path d="M 30 42 Q 27 52 22 58" {...stroke} />
+          <Circle cx="32" cy="32" r="23" fill="none" {...stroke} />
+          <Path d="M 32 12 L 37 32 L 27 32 Z" fill={accent} {...stroke} strokeWidth={1.8} />
+          <Path d="M 32 52 L 27 32 L 37 32 Z" fill="none" {...stroke} strokeWidth={1.8} />
+          <Path d="M 12 32 H 18 M 46 32 H 52" fill="none" {...stroke} />
         </>
       ) : null}
       {track === 'Location' ? (
         <>
-          <Circle cx="32" cy="32" r="20" {...stroke} />
-          <Path d="M 12 32 Q 32 26 52 32 M 12 32 Q 32 40 52 32 M 32 12 Q 42 32 32 52 M 32 12 Q 22 32 32 52" {...stroke} />
+          <Path d="M 32 57 C 21 43 14 34 14 25 A 18 18 0 0 1 50 25 C 50 34 43 43 32 57 Z" fill="none" {...stroke} />
+          <Path d={sparklePath(32, 25, 9)} fill={accent} {...stroke} strokeWidth={1.4} />
         </>
       ) : null}
     </Svg>

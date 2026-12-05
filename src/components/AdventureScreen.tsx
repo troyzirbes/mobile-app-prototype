@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { demoUser } from '../data/mockData';
 import { discoverProfiles } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { ConnectIntent, MockProfile } from '../types/demo';
@@ -55,7 +54,7 @@ export function AdventureScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <ScreenHeading
-        title={`Looking for low-stakes excitement, ${demoUser.name}?`}
+        title={`Looking for low-stakes excitement, ${data.userName}?`}
         detail="Adventure is the wildcard track. It stays opt-in, and it does not open a chat by itself."
       />
       {!data.adventureEnabled ? (
@@ -78,7 +77,7 @@ export function AdventureScreen() {
       ) : null}
       {data.adventureEnabled && phase === 'prompt' && person ? (
         <View style={styles.card}>
-          <Text style={styles.heading}>Let's have a kiki, {demoUser.name}!</Text>
+          <Text style={styles.heading}>Let's have a kiki, {data.userName}!</Text>
           <Text style={styles.body}>{prompts[round % prompts.length]}</Text>
           <Text style={styles.timer}>{seconds > 0 ? `${seconds}s left` : "Time's almost up"}</Text>
           <TextInput
@@ -99,7 +98,7 @@ export function AdventureScreen() {
       ) : null}
       {data.adventureEnabled && phase === 'decision' && person ? (
         <View style={styles.card}>
-          <Text style={styles.heading}>What do you think, {demoUser.name}?</Text>
+          <Text style={styles.heading}>What do you think, {data.userName}?</Text>
           <Text style={styles.body}>Do you want to continue with {person.name}?</Text>
           <View style={styles.row}>
             <Pressable

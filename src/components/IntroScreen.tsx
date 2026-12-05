@@ -1,14 +1,14 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Circle, Line } from 'react-native-svg';
-import { demoUser } from '../data/mockData';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing, type } from '../theme';
+import { colors, fonts, spacing, type } from '../theme';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
 
 const included = [
   'Five ways to look: Aesthetic, Commonalities, Activities, Adventure, and Location.',
-  'You hold up to 10 energy, and 1 comes back every 30 minutes. A like costs 1, an intro note costs 3, and liking someone back is free.',
+  'You hold up to 10 charisma, and 1 comes back every 30 minutes. A like costs 1, an intro note costs 3, and liking someone back is free.',
   'Exploring comes before a chat: speed questions, a mini game, voice notes, and a co-op scene.',
   'Allow opens a conversation. Disallow sets you both back to strangers.',
   'A chat cap, blind audition, and a once-a-day authenticity check.',
@@ -59,13 +59,26 @@ function Item({ text }: { text: string }) {
 
 export function IntroScreen() {
   const goTo = useAppStore((state) => state.goTo);
+  const savedName = useAppStore((state) => state.userName);
+  const setUserName = useAppStore((state) => state.setUserName);
+  const [name, setName] = useState(savedName);
+  const [showError, setShowError] = useState(false);
+  const missing = name.trim().length === 0;
+
+  const start = () => {
+    if (missing) {
+      setShowError(true);
+      return;
+    }
+    setUserName(name);
+    goTo('Home');
+  };
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={[type.label, styles.gold]}>Case study companion</Text>
       <Text style={styles.title}>A demo dating app to complement the case study</Text>
-      <Text style={type.bodySoft}>
-        {demoUser.name} is already on this phone. Paid features are unlocked. There is no account to create.
-      </Text>
+      <Text style={type.bodySoft}>Paid features are unlocked. There is no account to create, just tell us what to call you.</Text>
       <Constellation />
       <SketchFrame fill={colors.card} gilded style={styles.stretch}>
         <Text style={[type.label, styles.listLabel]}>What it supports</Text>
@@ -83,7 +96,37 @@ export function IntroScreen() {
           </Text>
         ))}
       </View>
-      <SketchButton label="Let's go!" block onPress={() => goTo('Home')} />
+      <View style={styles.field}>
+        <Text nativeID="name-label" style={[type.label, styles.gold]}>
+          Your name <Text style={styles.required}>(required)</Text>
+        </Text>
+        <TextInput
+          value={name}
+          onChangeText={(text) => {
+            setName(text);
+            if (text.trim()) {
+              setShowError(false);
+            }
+          }}
+          onSubmitEditing={start}
+          placeholder="What should people call you?"
+          placeholderTextColor={colors.inkSoft}
+          autoCapitalize="words"
+          autoComplete="given-name"
+          maxLength={24}
+          returnKeyType="go"
+          accessibilityLabel="Your name, required"
+          accessibilityLabelledBy="name-label"
+          aria-invalid={showError && missing}
+          style={[styles.input, showError && missing ? styles.inputError : null]}
+        />
+        {showError && missing ? (
+          <Text accessibilityRole="alert" style={styles.error}>
+            Enter your name to start the demo.
+          </Text>
+        ) : null}
+      </View>
+      <SketchButton label="Let's go!" block onPress={start} />
     </ScrollView>
   );
 }
@@ -126,6 +169,32 @@ const styles = StyleSheet.create({
   },
   itemText: {
     flex: 1,
+  },
+  field: {
+    gap: spacing.sm,
+  },
+  required: {
+    color: colors.inkSoft,
+  },
+  input: {
+    fontFamily: fonts.body,
+    fontSize: 16,
+    color: colors.ink,
+    backgroundColor: colors.parchment,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 2,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+  },
+  inputError: {
+    borderColor: colors.ember,
+    borderWidth: 1.5,
+  },
+  error: {
+    fontFamily: fonts.bodyMedium,
+    color: colors.emberDeep,
+    fontSize: 13,
   },
   leftOut: {
     gap: spacing.xs,

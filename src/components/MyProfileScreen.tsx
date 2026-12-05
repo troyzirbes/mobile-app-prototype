@@ -13,11 +13,11 @@ export function MyProfileScreen() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.title}>My Profile</Text>
       <Text style={styles.lead}>
-        {demoUser.name}, {demoUser.age}. Edits stay on this device.
+        {data.userName}, {demoUser.age}. Edits stay on this device.
       </Text>
       <View style={styles.row}>
-        <Avatar name={demoUser.name} color={colors.coralDeep} hidden={false} size={72} />
-        <Avatar name={`${demoUser.name} 2`} color={colors.pass} hidden={false} size={72} />
+        <Avatar name={data.userName} color={colors.coralDeep} hidden={false} size={72} sprite="ranger" />
+        <Avatar name={`${data.userName} 2`} color={colors.pass} hidden={false} size={72} sprite="stargazer" palette="twilight" />
       </View>
       <Text style={styles.label}>Interests</Text>
       <ChoiceSquares

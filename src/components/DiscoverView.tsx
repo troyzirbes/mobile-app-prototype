@@ -45,7 +45,7 @@ export function DiscoverView() {
       <Text style={styles.lead}>
         {data.isIncognito
           ? 'Incognito is on. People are not being shown a live profile of you.'
-          : `${demoUser.name}, ${demoUser.age}. Paid demo, energy regenerates once a minute.`}
+          : `${data.userName}, ${demoUser.age}. Paid demo, charisma returns every 30 minutes.`}
       </Text>
       <View style={styles.chips}>
         {tracks.map((track) => (

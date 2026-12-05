@@ -1,15 +1,15 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { demoUser } from '../data/mockData';
 import { maxEnergy, nextRegenLabel } from '../store/energy';
 import { useAppStore } from '../store/useAppStore';
 import { colors, spacing, type } from '../theme';
 
-// The portfolio's top status strip, used here as the explorer's HUD: who you are, and your energy.
+// The portfolio's top status strip, used here as the explorer's HUD: who you are, and your charisma.
 export function StatusStrip() {
   const energyTokens = useAppStore((state) => state.energyTokens);
   const isPaidMember = useAppStore((state) => state.isPaidMember);
   const lastRegenTimestamp = useAppStore((state) => state.lastRegenTimestamp);
   const isIncognito = useAppStore((state) => state.isIncognito);
+  const userName = useAppStore((state) => state.userName);
   const cap = maxEnergy(isPaidMember);
   const regen = nextRegenLabel(energyTokens, lastRegenTimestamp, Date.now(), isPaidMember);
 
@@ -18,13 +18,13 @@ export function StatusStrip() {
       <View style={styles.side}>
         <View style={[styles.dot, isIncognito ? styles.dotHidden : null]} />
         <Text style={type.label} numberOfLines={1}>
-          {isIncognito ? `${demoUser.name} · Incognito` : demoUser.name}
+          {isIncognito ? `${userName} · Incognito` : userName}
         </Text>
       </View>
-      <View style={styles.side} accessibilityLabel={`${energyTokens} of ${cap} energy. ${regen}.`}>
+      <View style={styles.side} accessibilityLabel={`${energyTokens} of ${cap} charisma. ${regen}.`}>
         <Text style={styles.spark}>✦</Text>
         <Text style={[type.label, styles.energy]} numberOfLines={1}>
-          {energyTokens}/{cap} Energy
+          {energyTokens}/{cap} Charisma
         </Text>
         <Text style={type.label} numberOfLines={1}>
           · {regen}

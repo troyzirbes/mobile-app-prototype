@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
-import { demoUser } from '../data/mockData';
 import { searchTrackMeta } from '../navigation/tracks';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { profileStyles } from '../store/matching';
@@ -72,7 +71,7 @@ export function TrackScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <ScreenHeading
-        title={`${meta?.line ?? track},\n${demoUser.name}?`}
+        title={`${meta?.line ?? track},\n${data.userName}?`}
         detail={meta?.detail ?? ''}
         mark={<WheelIcon track={track} size={32} />}
         onTitleInset={setTitleInset}

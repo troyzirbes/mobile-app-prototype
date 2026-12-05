@@ -19,7 +19,7 @@ export function NoteModal({ name, onClose, onSend }: Props) {
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
           <Text style={styles.title}>Note for {name}</Text>
-          <Text style={styles.body}>This costs {ENERGY_NOTE} energy. A reply opens Exploring, not a chat.</Text>
+          <Text style={styles.body}>This costs {ENERGY_NOTE} charisma. A reply opens Exploring, not a chat.</Text>
           <TextInput
             value={note}
             onChangeText={setNote}

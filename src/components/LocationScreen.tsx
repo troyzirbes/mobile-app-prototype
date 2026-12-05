@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { demoUser } from '../data/mockData';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import { colors, fonts, radii, spacing } from '../theme';
@@ -24,7 +23,7 @@ export function LocationScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <ScreenHeading
-        title={`Looking for now or later, ${demoUser.name}?`}
+        title={`Looking for now or later, ${data.userName}?`}
         detail="Residents stay on the map. Visitors appear only in the explorer row, and only inside a date window."
       />
       {data.locationStatus ? <Text style={styles.status}>{data.locationStatus}</Text> : null}

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { demoUser } from '../data/mockData';
 import { maxEnergy } from '../store/energy';
 import { activeVibe } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
@@ -13,7 +12,7 @@ export function YouView() {
   const vibe = activeVibe(data.vibe, Date.now());
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.title}>{demoUser.name}</Text>
+      <Text style={styles.title}>{data.userName}</Text>
       <Text style={styles.lead}>
         Demo profile, paid features unlocked. Nothing here is sent to a server.
       </Text>
