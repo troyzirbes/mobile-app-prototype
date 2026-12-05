@@ -30,8 +30,64 @@ export function MyProfileScreen() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.title}>My Profile</Text>
       <Text style={styles.lead}>
-        {data.userName}, {demoUser.age}. Comfort and safety come first. Everything here stays on this device.
+        {data.userName}, {demoUser.age}. Everything here stays on this device.
       </Text>
+
+      <SettingSection title="Profile">
+        <View style={styles.block}>
+          <Text style={styles.itemLabel}>Photos</Text>
+          <View style={styles.photos}>
+            <Avatar name={data.userName} color={colors.coralDeep} hidden={false} size={84} sprite="ranger" />
+            <Avatar name={`${data.userName} 2`} color={colors.pass} hidden={false} size={84} sprite="stargazer" palette="twilight" />
+            <View style={styles.emptyPhoto}>
+              <Text style={styles.emptyPlus}>+</Text>
+            </View>
+          </View>
+          <Text style={styles.description}>Two of three slots used. Uploading isn't part of this demo.</Text>
+        </View>
+
+        <View style={styles.block}>
+          <Text style={styles.itemLabel}>Interests</Text>
+          <ChoiceSquares
+            options={[...demoUser.interests]}
+            selected={interests}
+            onToggle={(interest) =>
+              setInterests((current) =>
+                current.includes(interest) ? current.filter((item) => item !== interest) : [...current, interest],
+              )
+            }
+          />
+          <Text style={styles.description}>
+            {interests.length > 0 ? `Commonalities matches you on ${interests.length} of these.` : 'Pick at least one so Commonalities has something to match.'}
+          </Text>
+        </View>
+
+        <View style={styles.block}>
+          <Text style={styles.itemLabel}>Profile details</Text>
+          <TextInput
+            value={data.profileBio}
+            onChangeText={data.setProfileBio}
+            multiline
+            accessibilityLabel="Profile details"
+            placeholder="A line or two about you"
+            placeholderTextColor={colors.muted}
+            style={styles.input}
+          />
+          <Text style={styles.description}>This is the headline people read on your profile.</Text>
+        </View>
+
+        <View style={styles.block}>
+          <Text style={styles.itemLabel}>Voice intro</Text>
+          <Pressable accessibilityRole="button" onPress={() => data.saveVoiceIntro()} style={styles.secondary}>
+            <Text style={styles.secondaryText}>{data.voiceIntroSaved ? 'Record again' : 'Record'}</Text>
+          </Pressable>
+          <Text style={styles.description}>
+            {data.voiceIntroSaved
+              ? 'Saved on this device. With Speed Running on, people hear this before they see you.'
+              : 'Not recorded yet. A voice intro lets people hear you before they see you.'}
+          </Text>
+        </View>
+      </SettingSection>
 
       <SettingSection title="Accessibility">
         <AccessibilityChoices />
@@ -149,62 +205,6 @@ export function MyProfileScreen() {
             }
           />
         </SettingGroup>
-      </SettingSection>
-
-      <SettingSection title="Profile">
-        <View style={styles.block}>
-          <Text style={styles.itemLabel}>Photos</Text>
-          <View style={styles.photos}>
-            <Avatar name={data.userName} color={colors.coralDeep} hidden={false} size={84} sprite="ranger" />
-            <Avatar name={`${data.userName} 2`} color={colors.pass} hidden={false} size={84} sprite="stargazer" palette="twilight" />
-            <View style={styles.emptyPhoto}>
-              <Text style={styles.emptyPlus}>+</Text>
-            </View>
-          </View>
-          <Text style={styles.description}>Two of three slots used. Uploading isn't part of this demo.</Text>
-        </View>
-
-        <View style={styles.block}>
-          <Text style={styles.itemLabel}>Interests</Text>
-          <ChoiceSquares
-            options={[...demoUser.interests]}
-            selected={interests}
-            onToggle={(interest) =>
-              setInterests((current) =>
-                current.includes(interest) ? current.filter((item) => item !== interest) : [...current, interest],
-              )
-            }
-          />
-          <Text style={styles.description}>
-            {interests.length > 0 ? `Commonalities matches you on ${interests.length} of these.` : 'Pick at least one so Commonalities has something to match.'}
-          </Text>
-        </View>
-
-        <View style={styles.block}>
-          <Text style={styles.itemLabel}>Profile details</Text>
-          <TextInput
-            value={data.profileBio}
-            onChangeText={data.setProfileBio}
-            multiline
-            accessibilityLabel="Profile details"
-            placeholder="A line or two about you"
-            placeholderTextColor={colors.muted}
-            style={styles.input}
-          />
-          <Text style={styles.description}>This is the headline people read on your profile.</Text>
-        </View>
-
-        <View style={styles.block}>
-          <Text style={styles.itemLabel}>Voice intro</Text>
-          <Pressable accessibilityRole="button" onPress={() => data.saveVoiceIntro()} style={styles.secondary}>
-            <Text style={styles.secondaryText}>{data.voiceIntroSaved ? 'Record again' : 'Record'}</Text>
-          </Pressable>
-          <Text style={styles.description}>
-            {data.voiceIntroSaved
-              ? 'Saved on this device. With Speed Running on, people hear this before they see you.'
-              : 'Not recorded yet. A voice intro lets people hear you before they see you.'}
-          </Text>
-        </View>
       </SettingSection>
 
       <SettingSection title="Account">
