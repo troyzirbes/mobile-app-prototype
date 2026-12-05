@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { MockProfile } from '../types/demo';
 import { partnerChoice } from '../store/matching';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 
 const THINKING_MS = 2000;
 
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export function CoOpModal({ profile, onClose, onComplete }: Props) {
+  const styles = useStyles();
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [partner, setPartner] = useState<number | null>(null);
@@ -113,7 +115,8 @@ export function CoOpModal({ profile, onClose, onComplete }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   backdrop: {
     flex: 1,
     backgroundColor: colors.scrim,
@@ -184,6 +187,7 @@ const styles = StyleSheet.create({
   },
   primaryText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onAccent,
   },
-});
+  }),
+);

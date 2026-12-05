@@ -5,7 +5,8 @@ import { photosRevealed } from '../store/demoState';
 import { overlapScore } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, spacing } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 import { ChallengeModal } from './ChallengeModal';
 import { CoOpModal } from './CoOpModal';
 import { NoteModal } from './NoteModal';
@@ -19,6 +20,7 @@ const TAB = 22;
 // Wireframes 8a, 8aa, and 8x: a full photo card, a details panel that slides over it,
 // and the contextual actions with their charisma cost.
 export function PersonScreen() {
+  const styles = useStyles();
   const data = useAppStore();
   const profile = data.viewingProfileId ? getProfileById(data.viewingProfileId) : undefined;
   const [noteOpen, setNoteOpen] = useState(false);
@@ -164,7 +166,8 @@ export function PersonScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
     minHeight: 0,
@@ -198,8 +201,9 @@ const styles = StyleSheet.create({
   },
   closeText: {
     fontFamily: fonts.bodyBold,
-    color: colors.parchment,
+    color: colors.onInverse,
     fontSize: 16,
     lineHeight: 18,
   },
-});
+  }),
+);

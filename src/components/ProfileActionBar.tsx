@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ENERGY_LIKE, ENERGY_NOTE, maxEnergy, nextRegenLabel } from '../store/energy';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { InfoBubble } from './InfoBubble';
 import { NavIcon, type NavIconName } from './NavIcon';
 
@@ -25,6 +26,8 @@ type Action = {
 
 // Wireframe 8x: your charisma, then five diamond actions with their cost underneath.
 export function ProfileActionBar({ firstName, onHome, onLike, onIntro, onSkip, onReport }: Props) {
+  const { colors, type } = useTheme();
+  const styles = useStyles();
   const charisma = useAppStore((state) => state.energyTokens);
   const isPaidMember = useAppStore((state) => state.isPaidMember);
   const lastRegenTimestamp = useAppStore((state) => state.lastRegenTimestamp);
@@ -100,7 +103,8 @@ export function ProfileActionBar({ firstName, onHome, onLike, onIntro, onSkip, o
 
 const DIAMOND = 40;
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   wrap: {
     backgroundColor: colors.parchment,
     borderTopWidth: 1,
@@ -214,4 +218,5 @@ const styles = StyleSheet.create({
     color: colors.inkSoft,
     marginTop: 2,
   },
-});
+  }),
+);

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { landmarks } from '../data/cityMap';
 import type { StatusPlace } from '../store/demoState';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 type Props = {
   status: string;
@@ -20,6 +21,8 @@ const places: Array<{ id: StatusPlace; label: string }> = [
 
 // Wireframe 7ba: say what you're up for, and how much of where you are to share.
 export function LocationStatusPanel({ status, place, landmark, onClose, onSubmit }: Props) {
+  const { colors, type } = useTheme();
+  const styles = useStyles();
   const [draft, setDraft] = useState(status);
   const [where, setWhere] = useState<StatusPlace>(place);
   const [spot, setSpot] = useState<string | null>(landmark ?? landmarks[0]?.id ?? null);
@@ -95,7 +98,8 @@ export function LocationStatusPanel({ status, place, landmark, onClose, onSubmit
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   sheet: {
     ...StyleSheet.absoluteFill,
     backgroundColor: colors.parchment,
@@ -175,7 +179,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   chipTextOn: {
-    color: colors.parchment,
+    color: colors.onAccent,
   },
   note: {
     ...type.bodySoft,
@@ -205,6 +209,7 @@ const styles = StyleSheet.create({
   },
   submitText: {
     fontFamily: fonts.bodyBold,
-    color: colors.parchment,
+    color: colors.onAccent,
   },
-});
+  }),
+);

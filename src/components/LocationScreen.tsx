@@ -4,7 +4,8 @@ import { approximateArea, landmarks, milesFrom } from '../data/cityMap';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { DrawerToggle } from './DrawerToggle';
 import { activityChips, commonalityChips, LocationFilterPanel } from './LocationFilterPanel';
 import { LimitedTimersDrawer } from './LimitedTimersDrawer';
@@ -33,6 +34,8 @@ function matchesFilters(profile: MockProfile, selected: string[], statusQuery: s
 // Wireframes 7a–7c: a map you can drag and zoom, people as soft circles, a quick view on tap,
 // and the full profile one tap further (it opens over this screen, so the map stays as you left it).
 export function LocationScreen() {
+  const { type } = useTheme();
+  const styles = useStyles();
   const data = useAppStore();
   const [panel, setPanel] = useState<'none' | 'status' | 'filters'>('none');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -190,7 +193,8 @@ export function LocationScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
     minHeight: 0,
@@ -231,7 +235,7 @@ const styles = StyleSheet.create({
     top: spacing.md,
     left: spacing.md,
     right: 64,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.inverse,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     flexDirection: 'row',
@@ -241,7 +245,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontFamily: fonts.body,
-    color: colors.parchment,
+    color: colors.onInverse,
     fontSize: 13,
     flexShrink: 1,
   },
@@ -265,6 +269,7 @@ const styles = StyleSheet.create({
   },
   offButtonText: {
     fontFamily: fonts.bodyBold,
-    color: colors.parchment,
+    color: colors.onAccent,
   },
-});
+  }),
+);

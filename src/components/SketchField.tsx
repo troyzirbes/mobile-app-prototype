@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, radii, shadow, spacing, type } from '../theme';
+import { radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { SketchArrow } from './SketchArrow';
 
 type Props = {
@@ -25,6 +26,8 @@ export function SketchField({
   placeholder = 'Describe who you hope to meet',
   onSubmit,
 }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const label = (
     <>
       <Text style={styles.or}>{labelText}</Text>
@@ -72,11 +75,11 @@ export function SketchField({
             />
             {onSubmit ? (
               <Pressable accessibilityRole="button" accessibilityLabel="Find your guild" onPress={onSubmit} style={styles.send}>
-                <SketchArrow direction="right" size={16} color={colors.parchment} />
+                <SketchArrow direction="right" size={16} color={colors.onAccent} />
               </Pressable>
             ) : (
               <View accessible={false} style={styles.send}>
-                <SketchArrow direction="right" size={16} color={colors.parchment} />
+                <SketchArrow direction="right" size={16} color={colors.onAccent} />
               </View>
             )}
           </View>
@@ -86,7 +89,8 @@ export function SketchField({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type, shadow }) =>
+  StyleSheet.create({
   wrap: {
     alignItems: 'center',
     gap: spacing.md,
@@ -137,4 +141,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+  }),
+);

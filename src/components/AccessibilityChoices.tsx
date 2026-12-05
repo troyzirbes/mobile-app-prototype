@@ -1,5 +1,5 @@
 import { useAppStore } from '../store/useAppStore';
-import type { DisplaySize } from '../store/demoState';
+import type { ColorChoice, DisplaySize } from '../store/demoState';
 import { SettingChoice } from './SettingChoice';
 
 const sizeLine: Record<DisplaySize, string> = {
@@ -8,10 +8,17 @@ const sizeLine: Record<DisplaySize, string> = {
   largest: 'Everything is 30% bigger: text, icons, and buttons.',
 };
 
-// Display size and Reduce motion. Shown first on the intro and on My Profile.
+const colorLine: Record<ColorChoice, string> = {
+  standard: 'The usual parchment and sapphire.',
+  contrast: 'Darker text, stronger lines, and deeper gold, so everything is easier to read.',
+  dark: 'A night sky: dark surfaces with starlight text. Easier on the eyes in low light.',
+};
+
+// Display size, Color, and Reduce motion. Shown first on the intro and on My Profile.
 export function AccessibilityChoices() {
   const displaySize = useAppStore((state) => state.displaySize);
   const reduceMotion = useAppStore((state) => state.reduceMotion);
+  const colorMode = useAppStore((state) => state.colorMode);
   const setAccessibility = useAppStore((state) => state.setAccessibility);
   return (
     <>
@@ -25,6 +32,17 @@ export function AccessibilityChoices() {
         value={displaySize}
         onChange={(next) => setAccessibility({ displaySize: next })}
         description={sizeLine[displaySize]}
+      />
+      <SettingChoice
+        label="Color"
+        options={[
+          { label: 'Standard', value: 'standard' as ColorChoice },
+          { label: 'High contrast', value: 'contrast' as ColorChoice },
+          { label: 'Dark', value: 'dark' as ColorChoice },
+        ]}
+        value={colorMode}
+        onChange={(next) => setAccessibility({ colorMode: next })}
+        description={colorLine[colorMode]}
       />
       <SettingChoice
         label="Reduce motion"

@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 
 export type SettingOption<T> = { label: string; value: T };
 
@@ -14,6 +15,7 @@ type Props<T> = {
 
 // A labeled either/or (or one-of-three) choice with a line that explains the current pick.
 export function SettingChoice<T extends string | number | boolean>({ label, options, value, onChange, description }: Props<T>) {
+  const styles = useStyles();
   return (
     <View style={styles.wrap}>
       <Text style={styles.label}>{label}</Text>
@@ -38,7 +40,8 @@ export function SettingChoice<T extends string | number | boolean>({ label, opti
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   wrap: {
     gap: spacing.xs,
   },
@@ -74,7 +77,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   itemTextOn: {
-    color: colors.parchment,
+    color: colors.onAccent,
   },
   description: {
     fontFamily: fonts.body,
@@ -82,4 +85,5 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     color: colors.muted,
   },
-});
+  }),
+);

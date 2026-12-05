@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 
 const SEQUENCE = ['Palm', 'Two fingers', 'Wave'] as const;
 const LIMIT_SECONDS = 60;
@@ -12,6 +13,7 @@ type Props = {
 };
 
 export function ChallengeModal({ profileName, onClose, onPass }: Props) {
+  const styles = useStyles();
   const [index, setIndex] = useState(0);
   const [seconds, setSeconds] = useState(LIMIT_SECONDS);
   const [miss, setMiss] = useState(false);
@@ -88,7 +90,8 @@ export function ChallengeModal({ profileName, onClose, onPass }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   backdrop: {
     flex: 1,
     backgroundColor: colors.scrim,
@@ -119,14 +122,14 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   gesture: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.inverse,
     borderRadius: radii.button,
     padding: spacing.md,
     alignItems: 'center',
   },
   gestureText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onInverse,
   },
   hint: {
     fontFamily: fonts.bodyBold,
@@ -140,4 +143,5 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bodyBold,
     color: colors.muted,
   },
-});
+  }),
+);

@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 export function ChatsView() {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const chats = useAppStore((state) => state.activeChats);
   const sendChat = useAppStore((state) => state.sendChat);
   const receiveNpcReply = useAppStore((state) => state.receiveNpcReply);
@@ -85,7 +88,8 @@ export function ChatsView() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   content: {
     padding: spacing.lg,
     gap: spacing.md,
@@ -148,7 +152,7 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   mineText: {
-    color: colors.white,
+    color: colors.onAccent,
   },
   theirsText: {
     color: colors.ink,
@@ -169,13 +173,14 @@ const styles = StyleSheet.create({
     userSelect: 'text',
   },
   send: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.inverse,
     borderRadius: radii.button,
     paddingHorizontal: spacing.md,
     justifyContent: 'center',
   },
   sendText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onInverse,
   },
-});
+  }),
+);

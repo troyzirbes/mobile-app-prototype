@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, spacing } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 
 // A small named cluster inside a section, like "Comfort" or "Privacy".
 export function SettingGroup({ title, children }: { title: string; children: ReactNode }) {
+  const styles = useStyles();
   return (
     <View style={styles.group}>
       <Text style={styles.title}>{title}</Text>
@@ -12,7 +14,8 @@ export function SettingGroup({ title, children }: { title: string; children: Rea
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   group: {
     gap: spacing.md,
   },
@@ -21,4 +24,5 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: colors.inkSoft,
   },
-});
+  }),
+);

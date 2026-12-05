@@ -1,5 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 export const commonalityChips = ['climbing', 'cooking', 'live music', 'night markets', 'museums'];
 
@@ -32,6 +33,7 @@ type Props = {
 };
 
 function ChipRow({ options, selected, onToggle }: { options: string[]; selected: string[]; onToggle: (chip: string) => void }) {
+  const styles = useStyles();
   return (
     <View style={styles.chips}>
       {options.map((chip) => {
@@ -65,6 +67,8 @@ export function LocationFilterPanel({
   onClear,
   onClose,
 }: Props) {
+  const { colors, type } = useTheme();
+  const styles = useStyles();
   return (
     <View style={styles.sheet}>
       <View style={styles.header}>
@@ -137,7 +141,8 @@ export function LocationFilterPanel({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   sheet: {
     ...StyleSheet.absoluteFill,
     backgroundColor: colors.parchment,
@@ -199,7 +204,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   chipTextOn: {
-    color: colors.parchment,
+    color: colors.onAccent,
   },
   input: {
     fontFamily: fonts.body,
@@ -236,6 +241,7 @@ const styles = StyleSheet.create({
   },
   submitText: {
     fontFamily: fonts.bodyBold,
-    color: colors.parchment,
+    color: colors.onAccent,
   },
-});
+  }),
+);

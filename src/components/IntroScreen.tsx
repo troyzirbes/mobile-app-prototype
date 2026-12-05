@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Circle, Line } from 'react-native-svg';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { AccessibilityChoices } from './AccessibilityChoices';
 import { SettingChoice } from './SettingChoice';
 import { SketchButton } from './SketchButton';
@@ -32,6 +33,7 @@ const stars: Array<[number, number, number]> = [
 ];
 
 function Constellation() {
+  const { colors } = useTheme();
   return (
     <Svg width="100%" height={72} viewBox="0 0 280 72" preserveAspectRatio="xMidYMid meet">
       {stars.slice(1).map(([x, y], index) => {
@@ -51,6 +53,8 @@ function Constellation() {
 }
 
 function Item({ text }: { text: string }) {
+  const { type } = useTheme();
+  const styles = useStyles();
   return (
     <View style={styles.item}>
       <Text style={styles.bullet}>✦</Text>
@@ -60,6 +64,8 @@ function Item({ text }: { text: string }) {
 }
 
 export function IntroScreen() {
+  const { colors, type } = useTheme();
+  const styles = useStyles();
   const goTo = useAppStore((state) => state.goTo);
   const savedName = useAppStore((state) => state.userName);
   const setUserName = useAppStore((state) => state.setUserName);
@@ -155,7 +161,8 @@ export function IntroScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   comfort: {
     alignSelf: 'stretch',
     gap: spacing.md,
@@ -232,4 +239,5 @@ const styles = StyleSheet.create({
     borderLeftColor: colors.hairline,
     marginBottom: spacing.sm,
   },
-});
+  }),
+);

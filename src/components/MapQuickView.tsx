@@ -2,7 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { demoUser } from '../data/mockData';
 import { ENERGY_LIKE } from '../store/energy';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { Avatar } from './Avatar';
 
 type Props = {
@@ -17,6 +18,8 @@ type Props = {
 
 // Tapping someone on the map shows this card first; the full profile is one tap further.
 export function MapQuickView({ profile, hidden, status, distance, onClose, onLike, onOpen }: Props) {
+  const { colors, type } = useTheme();
+  const styles = useStyles();
   const first = profile.name.split(' ')[0] ?? profile.name;
   const shared = profile.interests.filter((interest) => demoUser.interests.includes(interest));
   return (
@@ -57,7 +60,8 @@ export function MapQuickView({ profile, hidden, status, distance, onClose, onLik
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   card: {
     position: 'absolute',
     left: spacing.md,
@@ -137,6 +141,7 @@ const styles = StyleSheet.create({
   },
   primaryText: {
     fontFamily: fonts.bodyBold,
-    color: colors.parchment,
+    color: colors.onAccent,
   },
-});
+  }),
+);

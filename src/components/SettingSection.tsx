@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, type } from '../theme';
+import { spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 
 // A titled block of settings with a hairline under the title (wireframe 9).
 export function SettingSection({ title, children }: { title: string; children: ReactNode }) {
+  const styles = useStyles();
   return (
     <View style={styles.section}>
       <View style={styles.head}>
@@ -15,7 +17,8 @@ export function SettingSection({ title, children }: { title: string; children: R
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   section: {
     gap: spacing.lg,
     marginTop: spacing.lg,
@@ -31,4 +34,5 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: colors.hairline,
   },
-});
+  }),
+);

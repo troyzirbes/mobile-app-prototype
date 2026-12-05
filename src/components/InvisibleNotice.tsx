@@ -1,10 +1,13 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, radii, spacing, type } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 // Shown in place of Home and every search style while you're Invisible:
 // nobody can find you, and finding is off for you too.
 export function InvisibleNotice() {
+  const { type } = useTheme();
+  const styles = useStyles();
   const userName = useAppStore((state) => state.userName);
   const toggleIncognito = useAppStore((state) => state.toggleIncognito);
   const goTo = useAppStore((state) => state.goTo);
@@ -24,7 +27,8 @@ export function InvisibleNotice() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   wrap: {
     flex: 1,
     padding: spacing.lg,
@@ -45,7 +49,7 @@ const styles = StyleSheet.create({
   },
   primaryText: {
     fontFamily: fonts.bodyBold,
-    color: colors.parchment,
+    color: colors.onAccent,
   },
   secondary: {
     borderWidth: 1,
@@ -59,4 +63,5 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bodyBold,
     color: colors.ink,
   },
-});
+  }),
+);

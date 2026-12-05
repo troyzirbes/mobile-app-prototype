@@ -59,7 +59,7 @@ type Actions = {
   addEnergy: (delta: number) => void;
   simulateIncomingLike: () => void;
   resetDemo: () => void;
-  setAccessibility: (patch: Partial<Pick<DemoData, 'displaySize' | 'reduceMotion'>>) => void;
+  setAccessibility: (patch: Partial<Pick<DemoData, 'displaySize' | 'reduceMotion' | 'colorMode'>>) => void;
   goTo: (screen: AppScreen, likesTab?: LikesTab) => void;
   openPerson: (profileId: string) => void;
   closePerson: () => void;
@@ -180,9 +180,9 @@ export const useAppStore = create<AppState>()(
       },
       // Reset keeps accessibility choices: they're about the person, not the demo.
       resetDemo: () => {
-        const { displaySize, reduceMotion } = get();
+        const { displaySize, reduceMotion, colorMode } = get();
         void useAppStore.persist.clearStorage();
-        set({ ...createInitialDemo(), displaySize, reduceMotion, statusMessage: 'Demo state restored.' });
+        set({ ...createInitialDemo(), displaySize, reduceMotion, colorMode, statusMessage: 'Demo state restored.' });
       },
       setAccessibility: (patch) => set(patch),
     }),
@@ -230,6 +230,7 @@ export const useAppStore = create<AppState>()(
         guildRequest: state.guildRequest,
         displaySize: state.displaySize,
         reduceMotion: state.reduceMotion,
+        colorMode: state.colorMode,
         statusPlace: state.statusPlace,
         statusLandmark: state.statusLandmark,
       }),

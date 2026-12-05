@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { VoiceNotes } from './VoiceNotes';
 
 type Props = {
@@ -35,6 +36,8 @@ export function ProfileDetailsPanel({
   onCoOp,
   onChallenge,
 }: Props) {
+  const { type } = useTheme();
+  const styles = useStyles();
   const first = profile.name.split(' ')[0] ?? profile.name;
   const facts = [
     profile.responseRate,
@@ -105,10 +108,11 @@ export function ProfileDetailsPanel({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   panel: {
     flexDirection: 'row',
-    backgroundColor: colors.ink,
+    backgroundColor: colors.inverse,
     borderTopLeftRadius: 2,
     borderBottomLeftRadius: 2,
     borderLeftWidth: 1,
@@ -153,12 +157,12 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontFamily: fonts.bodyMedium,
-    color: colors.parchment,
+    color: colors.onInverse,
     fontSize: 13,
   },
   soft: {
     fontFamily: fonts.body,
-    color: 'rgba(254, 250, 240, 0.72)',
+    color: colors.onInverseSoft,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -171,13 +175,13 @@ const styles = StyleSheet.create({
     fontFamily: fonts.display,
     fontSize: 24,
     lineHeight: 30,
-    color: colors.parchment,
+    color: colors.onInverse,
   },
   headline: {
     fontFamily: fonts.displayItalic,
     fontSize: 17,
     lineHeight: 25,
-    color: colors.parchment,
+    color: colors.onInverse,
   },
   fact: {
     flexDirection: 'row',
@@ -191,7 +195,7 @@ const styles = StyleSheet.create({
   factText: {
     flex: 1,
     fontFamily: fonts.body,
-    color: colors.parchment,
+    color: colors.onInverse,
     fontSize: 14,
     lineHeight: 20,
   },
@@ -204,6 +208,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: fonts.bodyBold,
-    color: colors.parchment,
+    color: colors.onInverse,
   },
-});
+  }),
+);

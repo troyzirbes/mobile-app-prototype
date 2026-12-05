@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { MatchResult } from '../store/matchmaker';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { Avatar } from './Avatar';
 
 type Props = {
@@ -13,6 +14,8 @@ type Props = {
 
 // "Find your guild": the five people who best fit what you typed, each with the reasons why.
 export function GuildList({ request, result, isHidden, onOpen, onClear }: Props) {
+  const { colors, type } = useTheme();
+  const styles = useStyles();
   return (
     <View style={styles.wrap}>
       <View style={styles.header}>
@@ -70,7 +73,8 @@ export function GuildList({ request, result, isHidden, onOpen, onClear }: Props)
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   wrap: {
     gap: spacing.sm,
     marginTop: spacing.md,
@@ -144,4 +148,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.inkSoft,
   },
-});
+  }),
+);

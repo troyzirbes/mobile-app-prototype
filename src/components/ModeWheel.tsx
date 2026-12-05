@@ -3,7 +3,8 @@ import { PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { searchTrackMeta } from '../navigation/tracks';
 import type { SearchTrack } from '../types/demo';
-import { colors, spacing, type } from '../theme';
+import { spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { useAppStore } from '../store/useAppStore';
 import { SketchFrame } from './SketchFrame';
 import { WheelIcon } from './WheelIcon';
@@ -24,6 +25,8 @@ type Props = {
 };
 
 export function ModeWheel({ index, onChange, onOpen }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const count = searchTrackMeta.length;
   const current = searchTrackMeta[index] ?? searchTrackMeta[0];
   const angleRef = useRef(0);
@@ -187,7 +190,8 @@ export function ModeWheel({ index, onChange, onOpen }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ type }) =>
+  StyleSheet.create({
   fitBox: {
     alignSelf: 'stretch',
     alignItems: 'center',
@@ -232,4 +236,5 @@ const styles = StyleSheet.create({
   iconSlot: {
     zIndex: 2,
   },
-});
+  }),
+);

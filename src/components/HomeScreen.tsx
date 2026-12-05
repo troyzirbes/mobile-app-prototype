@@ -5,13 +5,15 @@ import { demoUser } from '../data/mockData';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { findYourGuild } from '../store/matchmaker';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing } from '../theme';
+import { spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 import { GuildList } from './GuildList';
 import { ModeWheel } from './ModeWheel';
 import { ScreenHeading } from './ScreenHeading';
 import { SketchField } from './SketchField';
 
 export function HomeScreen() {
+  const styles = useStyles();
   const data = useAppStore();
   const [index, setIndex] = useState(0);
   const [draft, setDraft] = useState(data.guildRequest);
@@ -56,7 +58,8 @@ export function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
   },
@@ -70,4 +73,5 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     textAlign: 'center',
   },
-});
+  }),
+);

@@ -1,10 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { maxEnergy, nextRegenLabel } from '../store/energy';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing, type } from '../theme';
+import { spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 // The portfolio's top status strip, used here as the player's HUD: who you are, and your charisma.
 export function StatusStrip() {
+  const { type } = useTheme();
+  const styles = useStyles();
   const energyTokens = useAppStore((state) => state.energyTokens);
   const isPaidMember = useAppStore((state) => state.isPaidMember);
   const lastRegenTimestamp = useAppStore((state) => state.lastRegenTimestamp);
@@ -34,7 +37,8 @@ export function StatusStrip() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   strip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -44,7 +48,7 @@ const styles = StyleSheet.create({
     rowGap: 2,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
-    backgroundColor: 'rgba(227, 245, 255, 0.85)',
+    backgroundColor: colors.bar,
     borderBottomWidth: 1,
     borderBottomColor: colors.hairline,
   },
@@ -70,4 +74,5 @@ const styles = StyleSheet.create({
   energy: {
     color: colors.gold,
   },
-});
+  }),
+);

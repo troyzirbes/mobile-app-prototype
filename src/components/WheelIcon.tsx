@@ -1,6 +1,6 @@
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import type { SearchTrack } from '../types/demo';
-import { colors } from '../theme';
+import { useTheme } from '../useTheme';
 
 type Props = {
   track: SearchTrack;
@@ -55,7 +55,10 @@ export function sparklePath(cx: number, cy: number, r: number): string {
 }
 
 // Emblems for the five search styles: gem, linked rings, quest flag, compass, and map pin.
-export function WheelIcon({ track, size = 52, color = colors.sapphireDeep, accent = colors.goldLight, variant }: Props) {
+export function WheelIcon({ track, size = 52, color: givenColor, accent: givenAccent, variant }: Props) {
+  const { colors } = useTheme();
+  const color = givenColor ?? colors.sapphireDeep;
+  const accent = givenAccent ?? colors.goldLight;
   if ((variant ?? (size >= 32 ? 'constellation' : 'emblem')) === 'constellation') {
     const figure = figures[track];
     return (

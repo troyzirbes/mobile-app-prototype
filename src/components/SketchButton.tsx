@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, radii, spacing, type } from '../theme';
+import { radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 type Props = {
   label: string;
@@ -11,7 +12,10 @@ type Props = {
 };
 
 // Primary actions are solid sapphire; buttons given a light fill render as quiet outlined ones.
-export function SketchButton({ label, onPress, fill = colors.sapphire, textColor, block = false }: Props) {
+export function SketchButton({ label, onPress, fill: givenFill, textColor, block = false }: Props) {
+  const { colors, type } = useTheme();
+  const fill = givenFill ?? colors.sapphire;
+  const styles = useStyles();
   const quiet = fill === colors.card || fill === colors.white || fill === colors.parchment;
   return (
     <Pressable
@@ -24,14 +28,15 @@ export function SketchButton({ label, onPress, fill = colors.sapphire, textColor
         pressed ? styles.pressed : null,
       ]}
     >
-      <Text style={[type.button, styles.label, { color: textColor ?? (quiet ? colors.ink : colors.parchment) }]}>
+      <Text style={[type.button, styles.label, { color: textColor ?? (quiet ? colors.ink : colors.onAccent) }]}>
         {label}
       </Text>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   base: {
     alignSelf: 'flex-start',
     minHeight: 44,
@@ -54,4 +59,5 @@ const styles = StyleSheet.create({
   label: {
     textAlign: 'center',
   },
-});
+  }),
+);

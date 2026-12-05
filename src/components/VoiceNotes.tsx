@@ -1,6 +1,7 @@
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { AudioPrompt } from '../types/demo';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 
 type Props = {
   prompts: AudioPrompt[];
@@ -16,6 +17,7 @@ function playLocal(url: string) {
 }
 
 export function VoiceNotes({ prompts, onHeard }: Props) {
+  const styles = useStyles();
   return (
     <View style={styles.list}>
       {prompts.map((prompt) => (
@@ -37,7 +39,8 @@ export function VoiceNotes({ prompts, onHeard }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   list: {
     gap: spacing.sm,
   },
@@ -61,4 +64,5 @@ const styles = StyleSheet.create({
     color: colors.ink,
     fontSize: 14,
   },
-});
+  }),
+);

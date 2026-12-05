@@ -15,6 +15,7 @@ import { filterProfilesForTrack, isMutualMatch } from './matching';
 
 // Accessibility: Display size zooms the whole app; Reduce motion turns off sliding and gliding.
 export type DisplaySize = 'default' | 'larger' | 'largest';
+export type ColorChoice = 'standard' | 'contrast' | 'dark';
 export const displayScale: Record<DisplaySize, number> = { default: 1, larger: 1.15, largest: 1.3 };
 
 export type DemoData = {
@@ -61,6 +62,7 @@ export type DemoData = {
   guildRequest: string;
   displaySize: DisplaySize;
   reduceMotion: boolean;
+  colorMode: ColorChoice;
   statusPlace: StatusPlace;
   statusLandmark: string | null;
 };
@@ -128,6 +130,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     guildRequest: '',
     displaySize: 'default',
     reduceMotion: false,
+    colorMode: 'standard',
     statusPlace: 'approx',
     statusLandmark: null,
   };

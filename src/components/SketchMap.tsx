@@ -4,7 +4,8 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { avenues, landmarks, park, river, streets, WORLD, yourSpot, type Landmark } from '../data/cityMap';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, spacing } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { Avatar } from './Avatar';
 
 export type MapPerson = {
@@ -68,6 +69,8 @@ function centeredOn(x: number, y: number, s: number, size: Size): View2D {
 // An illustrated neighborhood you can drag and zoom. People appear as soft circles (their
 // approximate area), with their portrait pinned in the middle.
 export function SketchMap({ people, selectedId, onSelect, yourStatus, yourLandmark, showYou }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
   const [view, setView] = useState<View2D>({ tx: 0, ty: 0, s: 1 });
   const sizeRef = useRef<Size>(size);
@@ -255,7 +258,8 @@ export function SketchMap({ people, selectedId, onSelect, yourStatus, yourLandma
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   surface: {
     flex: 1,
     overflow: 'hidden',
@@ -333,7 +337,7 @@ const styles = StyleSheet.create({
   yourStatusText: {
     fontFamily: fonts.bodyMedium,
     fontSize: 11,
-    color: colors.parchment,
+    color: colors.onAccent,
   },
   controls: {
     position: 'absolute',
@@ -365,4 +369,5 @@ const styles = StyleSheet.create({
     borderColor: colors.sapphire,
     backgroundColor: colors.parchment,
   },
-});
+  }),
+);

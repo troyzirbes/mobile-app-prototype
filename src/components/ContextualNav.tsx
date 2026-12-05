@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { contextualNav, type NavItem } from '../navigation/contextualNav';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, spacing } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 import type { SearchTrack } from '../types/demo';
 import { NavIcon, type NavIconName } from './NavIcon';
 
@@ -25,6 +26,7 @@ function iconFor(item: NavItem): NavIconName | SearchTrack {
 }
 
 export function ContextualNav() {
+  const styles = useStyles();
   const screen = useAppStore((state) => state.activeScreen);
   const likesTab = useAppStore((state) => state.activeLikesTab);
   const goTo = useAppStore((state) => state.goTo);
@@ -58,7 +60,8 @@ export function ContextualNav() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   bar: {
     flexDirection: 'row',
     borderTopWidth: 1,
@@ -95,4 +98,5 @@ const styles = StyleSheet.create({
   labelOn: {
     color: colors.ink,
   },
-});
+  }),
+);

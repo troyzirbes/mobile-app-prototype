@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing, type } from '../theme';
+import { spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { DrawerToggle } from './DrawerToggle';
 import { SketchButton } from './SketchButton';
 
@@ -13,6 +14,8 @@ const controls = [
 ] as const;
 
 export function DemoControlPanel() {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const energyTokens = useAppStore((state) => state.energyTokens);
   const screen = useAppStore((state) => state.activeScreen);
   const likesTab = useAppStore((state) => state.activeLikesTab);
@@ -47,7 +50,8 @@ export function DemoControlPanel() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   panel: {
     borderTopWidth: 1,
     borderTopColor: colors.hairline,
@@ -67,4 +71,5 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: spacing.sm,
   },
-});
+  }),
+);

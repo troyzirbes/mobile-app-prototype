@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
-import { colors } from '../theme';
+import { useTheme } from '../useTheme';
 
 const GRID = 56;
 
@@ -13,6 +13,7 @@ function seeded(index: number): number {
 
 // The portfolio's page wash: a sky-to-parchment gradient, a faint drafting grid, and scattered gold stars.
 export function CelestialBackdrop() {
+  const { colors } = useTheme();
   const [size, setSize] = useState({ width: 0, height: 0 });
   const onLayout = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;

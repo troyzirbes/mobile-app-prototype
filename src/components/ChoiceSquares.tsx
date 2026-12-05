@@ -1,5 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, spacing } from '../theme';
+import { fonts, spacing } from '../theme';
+import type { ThemeColors } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 const CHIP_W = 112;
 const CHIP_H = 40;
@@ -17,6 +19,8 @@ type Props = {
 type Item = { key: string; label: string | null };
 
 export function ChoiceSquares({ options, selected, onToggle, emptySlots = 0, tones, maxSelected }: Props) {
+  const styles = useStyles();
+  const { colors } = useTheme();
   const items: Item[] = [
     ...options.map((label) => ({ key: label, label })),
     ...Array.from({ length: emptySlots }, (_, index) => ({ key: `empty-${index}`, label: null })),
@@ -33,8 +37,8 @@ export function ChoiceSquares({ options, selected, onToggle, emptySlots = 0, ton
       contentContainerStyle={styles.railContent}
     >
       <View style={styles.stack}>
-        <View style={[styles.row, styles.rowTop]}>{renderChips(top, selected, onToggle, tones, maxSelected)}</View>
-        <View style={styles.row}>{renderChips(bottom, selected, onToggle, tones, maxSelected)}</View>
+        <View style={[styles.row, styles.rowTop]}>{renderChips(top, selected, onToggle, tones, maxSelected, styles, colors)}</View>
+        <View style={styles.row}>{renderChips(bottom, selected, onToggle, tones, maxSelected, styles, colors)}</View>
       </View>
     </ScrollView>
   );
@@ -46,6 +50,8 @@ function renderChips(
   onToggle: (value: string) => void,
   tones: string[] | undefined,
   maxSelected: number | undefined,
+  styles: ReturnType<typeof useStyles>,
+  colors: ThemeColors,
 ) {
   const full = maxSelected !== undefined && selected.length >= maxSelected;
   return items.map((item) => {
@@ -57,7 +63,7 @@ function renderChips(
     const on = rank >= 0;
     const locked = full && !on;
     const background = on ? (tones?.[rank] ?? colors.sapphire) : colors.parchment;
-    const text = !on || background === colors.goldLight ? colors.ink : colors.parchment;
+    const text = !on || background === colors.goldLight ? colors.ink : colors.onAccent;
     return (
       <Pressable
         key={item.key}
@@ -79,7 +85,8 @@ function renderChips(
   });
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   rail: {
     height: CHIP_H * 2 + spacing.sm,
     marginHorizontal: -spacing.lg,
@@ -114,9 +121,10 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onAccent,
     fontSize: 13,
     lineHeight: 16,
     textAlign: 'center',
   },
-});
+  }),
+);

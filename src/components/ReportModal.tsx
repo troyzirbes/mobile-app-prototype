@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, radii, spacing, type } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 type Props = {
   name: string | null;
@@ -12,6 +13,8 @@ const reasons = ['Fake or misleading profile', 'Rude or unsafe', 'Spam or a scam
 
 // Report & Block: say why, then remove them. In this demo nothing leaves the device.
 export function ReportModal({ name, onClose, onConfirm }: Props) {
+  const { type } = useTheme();
+  const styles = useStyles();
   const [reason, setReason] = useState<string | null>(null);
   if (!name) {
     return null;
@@ -67,7 +70,8 @@ export function ReportModal({ name, onClose, onConfirm }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   backdrop: {
     flex: 1,
     backgroundColor: colors.scrim,
@@ -141,6 +145,7 @@ const styles = StyleSheet.create({
   },
   primaryText: {
     fontFamily: fonts.bodyBold,
-    color: colors.parchment,
+    color: colors.onAccent,
   },
-});
+  }),
+);

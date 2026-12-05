@@ -3,7 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { discoverProfiles } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { ConnectIntent, MockProfile } from '../types/demo';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { ScreenHeading } from './ScreenHeading';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
@@ -22,6 +23,8 @@ const rules = [
 ];
 
 export function AdventureScreen() {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const data = useAppStore();
   const [phase, setPhase] = useState<'rules' | 'prompt' | 'decision'>('rules');
   const [round, setRound] = useState(0);
@@ -145,7 +148,8 @@ export function AdventureScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
   },
@@ -241,7 +245,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onAccent,
   },
   secondary: {
     borderWidth: 1,
@@ -263,6 +267,7 @@ const styles = StyleSheet.create({
   },
   dangerText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onAccent,
   },
-});
+  }),
+);

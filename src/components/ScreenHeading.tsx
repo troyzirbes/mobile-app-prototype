@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, type } from '../theme';
+import { spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 import { InfoBubble } from './InfoBubble';
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
 };
 
 export function ScreenHeading({ title, detail, mark, onTitleInset }: Props) {
+  const styles = useStyles();
   const [open, setOpen] = useState(false);
   const [inset, setInset] = useState(0);
   const wrapRef = useRef<View>(null);
@@ -49,7 +51,8 @@ export function ScreenHeading({ title, detail, mark, onTitleInset }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   wrap: {
     gap: spacing.sm,
   },
@@ -83,4 +86,5 @@ const styles = StyleSheet.create({
   detailStart: {
     textAlign: 'left',
   },
-});
+  }),
+);

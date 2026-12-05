@@ -1,8 +1,10 @@
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 
 export function AppInfoScreen() {
+  const styles = useStyles();
   const goTo = useAppStore((state) => state.goTo);
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -23,7 +25,8 @@ export function AppInfoScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
   },
@@ -43,13 +46,14 @@ const styles = StyleSheet.create({
   },
   button: {
     alignSelf: 'flex-start',
-    backgroundColor: colors.ink,
+    backgroundColor: colors.inverse,
     borderRadius: radii.button,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
   },
   buttonText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onInverse,
   },
-});
+  }),
+);

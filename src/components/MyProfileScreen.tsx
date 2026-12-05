@@ -3,7 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { demoUser } from '../data/mockData';
 import { likesReceivedOnDay } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { AccessibilityChoices } from './AccessibilityChoices';
 import { Avatar } from './Avatar';
 import { ChoiceSquares } from './ChoiceSquares';
@@ -19,6 +20,8 @@ const onOff = [
 // Wireframe 9: your profile up top, then Safety & Security in the wireframe's groups.
 // Every setting is a labeled choice with one line that says what the current pick means.
 export function MyProfileScreen() {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const data = useAppStore();
   const [interests, setInterests] = useState<string[]>([...demoUser.interests]);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -231,7 +234,8 @@ export function MyProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
   },
@@ -347,7 +351,7 @@ const styles = StyleSheet.create({
   },
   dangerText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onAccent,
   },
   cancel: {
     alignItems: 'center',
@@ -356,4 +360,5 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     borderRadius: radii.button,
   },
-});
+  }),
+);

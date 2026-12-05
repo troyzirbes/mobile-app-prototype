@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { Avatar } from './Avatar';
 import { DrawerToggle } from './DrawerToggle';
 import { InfoBubble } from './InfoBubble';
@@ -16,6 +17,8 @@ type Props = {
 // Wireframe 7c: Limited-Timers (people in town for a Limited Time) aren't on the map.
 // They sit in this drawer, for the dates they're here.
 export function LimitedTimersDrawer({ limitedTimers, isHidden, hasDates, onSelect }: Props) {
+  const { colors, type } = useTheme();
+  const styles = useStyles();
   const [open, setOpen] = useState(false);
   const [info, setInfo] = useState(false);
   return (
@@ -64,13 +67,14 @@ export function LimitedTimersDrawer({ limitedTimers, isHidden, hasDates, onSelec
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   drawer: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(254, 250, 240, 0.96)',
+    backgroundColor: colors.glass,
     borderTopWidth: 1,
     borderTopColor: colors.hairline,
     paddingHorizontal: spacing.lg,
@@ -105,4 +109,5 @@ const styles = StyleSheet.create({
     fontSize: 8,
     color: colors.gold,
   },
-});
+  }),
+);

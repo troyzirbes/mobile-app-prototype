@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { Avatar } from './Avatar';
 import { ChatsView } from './ChatsView';
 import { CoOpModal } from './CoOpModal';
@@ -17,6 +18,8 @@ const speedQuestions = [
 const neverStatements = ['Skipped a reservation', 'Danced in a kitchen', 'Left a show early'];
 
 export function LikesHubScreen() {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const data = useAppStore();
   const [coOpFor, setCoOpFor] = useState<MockProfile | null>(null);
   const [speedFor, setSpeedFor] = useState<string | null>(null);
@@ -186,7 +189,8 @@ export function LikesHubScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   frame: {
     flex: 1,
     minHeight: 0,
@@ -257,7 +261,7 @@ const styles = StyleSheet.create({
   },
   primaryText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onAccent,
   },
   secondary: {
     borderWidth: 1,
@@ -276,4 +280,5 @@ const styles = StyleSheet.create({
     borderRadius: radii.stamp,
     padding: spacing.md,
   },
-});
+  }),
+);

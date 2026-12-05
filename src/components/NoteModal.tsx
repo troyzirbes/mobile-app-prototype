@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ENERGY_NOTE } from '../store/energy';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, radii, spacing } from '../theme';
+import { fonts, radii, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 
 type Props = {
   name: string | null;
@@ -11,6 +12,8 @@ type Props = {
 };
 
 export function NoteModal({ name, onClose, onSend }: Props) {
+  const { colors } = useTheme();
+  const styles = useStyles();
   const [note, setNote] = useState('');
   const exploringFirst = useAppStore((state) => state.likePlusExploration);
   if (!name) {
@@ -56,7 +59,8 @@ export function NoteModal({ name, onClose, onSend }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   backdrop: {
     flex: 1,
     backgroundColor: colors.scrim,
@@ -112,6 +116,7 @@ const styles = StyleSheet.create({
   },
   primaryText: {
     fontFamily: fonts.bodyBold,
-    color: colors.white,
+    color: colors.onAccent,
   },
-});
+  }),
+);

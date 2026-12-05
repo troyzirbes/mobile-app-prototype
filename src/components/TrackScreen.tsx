@@ -5,7 +5,8 @@ import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { profileStyles } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile, SearchTrack, StyleCategory } from '../types/demo';
-import { colors, fonts, spacing } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { ChoiceSquares } from './ChoiceSquares';
 import { DrawerToggle } from './DrawerToggle';
 import { OverlapMap } from './OverlapMap';
@@ -14,7 +15,6 @@ import { SketchField } from './SketchField';
 import { WheelIcon } from './WheelIcon';
 
 const MAX_CIRCLES = 3;
-const circleTones = [colors.sapphire, colors.goldLight, colors.twilightInk];
 
 const styleChips: StyleCategory[] = ['Athletic', 'Alternative', 'Minimalist', 'High-Fashion', 'Outdoorsy'];
 const interestChips = ['climbing', 'cooking', 'live music', 'night markets', 'museums'];
@@ -34,6 +34,9 @@ function matchesTag(profile: MockProfile, tag: string, track: SearchTrack): bool
 }
 
 export function TrackScreen() {
+  const styles = useStyles();
+  const { colors } = useTheme();
+  const circleTones = [colors.sapphire, colors.goldLight, colors.twilightInk];
   const data = useAppStore();
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [promptOpen, setPromptOpen] = useState(true);
@@ -145,7 +148,8 @@ export function TrackScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
   },
@@ -159,4 +163,5 @@ const styles = StyleSheet.create({
     color: colors.muted,
     lineHeight: 20,
   },
-});
+  }),
+);

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { displayScale } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
-import { colors, spacing, type } from '../theme';
+import { spacing } from '../theme';
+import { makeStyles } from '../useTheme';
 import { AdventureScreen } from './AdventureScreen';
 import { AppInfoScreen } from './AppInfoScreen';
 import { CelestialBackdrop } from './CelestialBackdrop';
@@ -19,6 +20,7 @@ import { StatusStrip } from './StatusStrip';
 import { TrackScreen } from './TrackScreen';
 
 export function AppShell() {
+  const styles = useStyles();
   const screen = useAppStore((state) => state.activeScreen);
   const viewingProfileId = useAppStore((state) => state.viewingProfileId);
   const statusMessage = useAppStore((state) => state.statusMessage);
@@ -126,7 +128,8 @@ export function AppShell() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, type }) =>
+  StyleSheet.create({
   frame: {
     flex: 1,
     minHeight: 0,
@@ -149,7 +152,7 @@ const styles = StyleSheet.create({
   notice: {
     marginHorizontal: spacing.lg,
     marginTop: spacing.sm,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.inverse,
     borderLeftWidth: 3,
     borderLeftColor: colors.goldLight,
     paddingHorizontal: spacing.md,
@@ -157,7 +160,7 @@ const styles = StyleSheet.create({
   },
   noticeText: {
     ...type.body,
-    color: colors.parchment,
+    color: colors.onInverse,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -165,4 +168,5 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 0,
   },
-});
+  }),
+);

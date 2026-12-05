@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, fonts } from '../theme';
+import { fonts } from '../theme';
+import { makeStyles } from '../useTheme';
 
 type Props = {
   open: boolean;
@@ -7,6 +8,7 @@ type Props = {
 };
 
 export function InfoBubble({ open, onPress }: Props) {
+  const styles = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -21,7 +23,8 @@ export function InfoBubble({ open, onPress }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   bubble: {
     width: 22,
     height: 22,
@@ -42,6 +45,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   letterOpen: {
-    color: colors.parchment,
+    color: colors.onAccent,
   },
-});
+  }),
+);

@@ -3,7 +3,8 @@ import { useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { portraits } from '../data/portraits';
 import type { MockProfile } from '../types/demo';
-import { colors, fonts, spacing, type } from '../theme';
+import { fonts, spacing } from '../theme';
+import { makeStyles, useTheme } from '../useTheme';
 import { PixelSprite, spriteFor } from './PixelSprite';
 
 type Props = {
@@ -21,6 +22,8 @@ const shots = [
 ];
 
 export function ProfilePhotos({ profile, hidden, width, height }: Props) {
+  const { colors, type } = useTheme();
+  const styles = useStyles();
   const pager = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
   const portrait = portraits[profile.id];
@@ -90,7 +93,8 @@ export function ProfilePhotos({ profile, hidden, width, height }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) =>
+  StyleSheet.create({
   frame: {
     overflow: 'hidden',
     backgroundColor: colors.twilight,
@@ -141,9 +145,10 @@ const styles = StyleSheet.create({
     fontFamily: fonts.display,
     fontSize: 30,
     lineHeight: 36,
-    color: colors.parchment,
+    color: colors.onInverse,
   },
   style: {
     color: colors.goldLight,
   },
-});
+  }),
+);

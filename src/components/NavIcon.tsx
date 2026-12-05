@@ -1,6 +1,6 @@
 import Svg, { Circle, Path } from 'react-native-svg';
 import type { SearchTrack } from '../types/demo';
-import { colors } from '../theme';
+import { useTheme } from '../useTheme';
 import { sparklePath, WheelIcon } from './WheelIcon';
 
 export type NavIconName =
@@ -28,6 +28,7 @@ const heart =
 
 // Bottom-bar icons: gold line art, and sapphire with a gold glow when selected.
 export function NavIcon({ name, selected, size = 22, tint }: Props) {
+  const { colors } = useTheme();
   const color = tint ?? (selected ? colors.sapphire : colors.gold);
   const fill = selected ? colors.goldLight : 'none';
   if (name === 'Aesthetic' || name === 'Commonalities' || name === 'Activities' || name === 'Adventure' || name === 'Location') {

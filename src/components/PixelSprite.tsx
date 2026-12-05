@@ -1,4 +1,5 @@
 import Svg, { Rect } from 'react-native-svg';
+// Pixel art is artwork: it keeps its standard colors in every color mode.
 import { colors } from '../theme';
 
 // Original 16×16 pixel-art party members, drawn for Spark's RPG look.
