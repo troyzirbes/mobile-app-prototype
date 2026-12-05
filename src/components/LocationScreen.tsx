@@ -1,267 +1,270 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { approximateArea, landmarks, milesFrom } from '../data/cityMap';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
-import { colors, fonts, radii, spacing } from '../theme';
-import { Avatar } from './Avatar';
+import type { MockProfile } from '../types/demo';
+import { colors, fonts, spacing, type } from '../theme';
 import { DrawerToggle } from './DrawerToggle';
+import { ExplorersDrawer } from './ExplorersDrawer';
+import { activityChips, commonalityChips, LocationFilterPanel } from './LocationFilterPanel';
+import { LocationStatusPanel } from './LocationStatusPanel';
+import { MapQuickView } from './MapQuickView';
 import { ScreenHeading } from './ScreenHeading';
+import { SketchMap, type MapPerson } from './SketchMap';
+import { WheelIcon } from './WheelIcon';
 
-const datePresets = [
-  { label: 'Oct 17–20', startDate: '2026-10-17', endDate: '2026-10-20' },
-  { label: 'Nov 2–9', startDate: '2026-11-02', endDate: '2026-11-09' },
-  { label: 'May 2027', startDate: '2027-05-01', endDate: '2027-05-12' },
-];
+function matchesFilters(profile: MockProfile, selected: string[], statusQuery: string): boolean {
+  const chipFit =
+    selected.length === 0 ||
+    selected.some((chip) => {
+      if (commonalityChips.includes(chip)) {
+        return profile.interests.includes(chip);
+      }
+      const activity = activityChips.find((item) => item.label === chip);
+      const bounty = profile.bounty.toLowerCase();
+      return activity ? activity.words.some((word) => bounty.includes(word)) : false;
+    });
+  const query = statusQuery.trim().toLowerCase();
+  const statusFit = query.length === 0 || (profile.vibe ?? '').toLowerCase().includes(query);
+  return chipFit && statusFit;
+}
 
+// Wireframes 7a–7c: a map you can drag and zoom, people as soft circles, a quick view on tap,
+// and the full profile one tap further (it opens over this screen, so the map stays as you left it).
 export function LocationScreen() {
   const data = useAppStore();
   const [panel, setPanel] = useState<'none' | 'status' | 'filters'>('none');
-  const [draft, setDraft] = useState(data.locationStatus);
-  const locals = discoverProfiles({ ...data, activeTrack: 'Commonalities' }).filter((profile) => !profile.isExplorer);
-  const travelers = discoverProfiles({ ...data, activeTrack: 'Location' });
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const picks = data.trackPicks.Location ?? { selected: [], typed: '' };
+  const hidden = (profileId: string) => !photosRevealed(data, profileId);
+
+  const locals = discoverProfiles({ ...data, activeTrack: 'Commonalities' }).filter((profile) =>
+    matchesFilters(profile, picks.selected, picks.typed),
+  );
+  const explorers = data.locationLocalOnly
+    ? []
+    : discoverProfiles({ ...data, activeTrack: 'Location' }).filter((profile) => matchesFilters(profile, picks.selected, picks.typed));
+
+  const people: MapPerson[] = locals.map((profile) => ({
+    profile,
+    ...approximateArea(profile.id),
+    hidden: hidden(profile.id),
+    status: profile.vibe ?? null,
+  }));
+
+  const selectedLocal = people.find((person) => person.profile.id === selectedId);
+  const selectedExplorer = explorers.find((profile) => profile.id === selectedId);
+  const selected = selectedLocal?.profile ?? selectedExplorer ?? null;
+  const distance = selectedLocal
+    ? `About ${milesFrom(selectedLocal)} mi away`
+    : selectedExplorer
+      ? `Visiting ${selectedExplorer.explorerDates ?? 'soon'}`
+      : '';
+
+  const yourLandmark = data.statusPlace === 'landmark' ? (landmarks.find((item) => item.id === data.statusLandmark) ?? null) : null;
+  const filterCount = picks.selected.length + (picks.typed.trim() ? 1 : 0) + (data.locationLocalOnly ? 1 : 0);
+
+  const togglePick = (chip: string) => {
+    const next = picks.selected.includes(chip) ? picks.selected.filter((item) => item !== chip) : [...picks.selected, chip];
+    data.setTrackPicks('Location', { selected: next });
+  };
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <ScreenHeading
-        title={`Looking for now or later, ${data.userName}?`}
-        detail="Residents stay on the map. Visitors appear only in the explorer row, and only inside a date window."
-      />
-      {data.locationStatus ? <Text style={styles.status}>{data.locationStatus}</Text> : null}
-      <View style={styles.actions}>
-        <DrawerToggle
-          label="Add a status"
-          open={panel === 'status'}
-          onPress={() => setPanel(panel === 'status' ? 'none' : 'status')}
+    <View style={styles.screen}>
+      <View style={styles.top}>
+        <ScreenHeading
+          title={`Looking for now or later,\n${data.userName}?`}
+          detail="Drag and pinch to explore. Circles are approximate areas, never exact spots. Visitors stay in the Explorers drawer."
+          mark={<WheelIcon track="Location" size={32} />}
         />
-        <DrawerToggle
-          label="Filters"
-          open={panel === 'filters'}
-          onPress={() => setPanel(panel === 'filters' ? 'none' : 'filters')}
-        />
-      </View>
-      {panel === 'status' ? (
-        <View style={styles.card}>
-          <Pressable accessibilityRole="button" onPress={() => data.setSafety({ locationEnabled: false })}>
-            <Text style={styles.item}>No location</Text>
+        {data.locationStatus ? (
+          <Pressable accessibilityRole="button" accessibilityLabel="Edit your status" onPress={() => setPanel('status')} style={styles.status}>
+            <Text style={styles.statusText} numberOfLines={1}>
+              ✦ {data.locationStatus}
+              {yourLandmark ? ` · ${yourLandmark.name}` : ''}
+            </Text>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => data.setSafety({ locationEnabled: true })}>
-            <Text style={styles.item}>Current approximate location</Text>
-          </Pressable>
-          <TextInput
-            value={draft}
-            onChangeText={setDraft}
-            placeholder="Coffee at 5th street bakery?"
-            placeholderTextColor={colors.muted}
-            style={styles.input}
+        ) : null}
+        <View style={styles.actions}>
+          <DrawerToggle
+            label={data.locationStatus ? 'Edit status' : 'Add a status'}
+            open={panel === 'status'}
+            onPress={() => setPanel(panel === 'status' ? 'none' : 'status')}
           />
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              data.setLocationStatus(draft.trim());
+          <DrawerToggle
+            label={filterCount > 0 ? `Filters · ${filterCount}` : 'Filters'}
+            open={panel === 'filters'}
+            onPress={() => setPanel(panel === 'filters' ? 'none' : 'filters')}
+          />
+        </View>
+      </View>
+
+      <View style={styles.mapArea}>
+        {data.locationEnabled ? (
+          <>
+            <SketchMap
+              people={people}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+              yourStatus={data.statusPlace === 'none' ? null : data.locationStatus || null}
+              yourLandmark={yourLandmark}
+              showYou
+            />
+            {people.length === 0 ? (
+              <View style={styles.empty}>
+                <Text style={styles.emptyText}>No one nearby matches these filters.</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => data.setTrackPicks('Location', { selected: [], typed: '' })}
+                >
+                  <Text style={styles.emptyLink}>Clear filters</Text>
+                </Pressable>
+              </View>
+            ) : null}
+            {selected ? (
+              <MapQuickView
+                profile={selected}
+                hidden={hidden(selected.id)}
+                status={selected.vibe ?? null}
+                distance={distance}
+                onClose={() => setSelectedId(null)}
+                onLike={() => {
+                  if (data.sendLike(selected.id, null)) {
+                    setSelectedId(null);
+                  }
+                }}
+                onOpen={() => data.openPerson(selected.id)}
+              />
+            ) : data.locationLocalOnly ? null : (
+              <ExplorersDrawer
+                explorers={explorers}
+                isHidden={hidden}
+                hasDates={data.explorerDateRange !== null}
+                onSelect={setSelectedId}
+              />
+            )}
+          </>
+        ) : (
+          <View style={styles.off}>
+            <Text style={type.heading}>Your location is off</Text>
+            <Text style={type.bodySoft}>While it's off, nobody sees you on the map, and the map stays hidden for you too.</Text>
+            <Pressable accessibilityRole="button" onPress={() => data.setSafety({ locationEnabled: true })} style={styles.offButton}>
+              <Text style={styles.offButtonText}>Turn location on</Text>
+            </Pressable>
+          </View>
+        )}
+
+        {panel === 'status' ? (
+          <LocationStatusPanel
+            status={data.locationStatus}
+            place={data.statusPlace}
+            landmark={data.statusLandmark}
+            onClose={() => setPanel('none')}
+            onSubmit={(status, place, landmark) => {
+              data.setLocationStatus(status);
+              data.setStatusPlace(place, landmark);
               setPanel('none');
             }}
-            style={styles.button}
-          >
-            <Text style={styles.buttonText}>Submit</Text>
-          </Pressable>
-        </View>
-      ) : null}
-      {panel === 'filters' ? (
-        <View style={styles.card}>
-          <Pressable accessibilityRole="button" onPress={() => data.setLocationLocalOnly(!data.locationLocalOnly)}>
-            <Text style={styles.item}>{data.locationLocalOnly ? 'Local only is on' : 'Local and exploring'}</Text>
-          </Pressable>
-          <Text style={styles.help}>Visitor dates</Text>
-          <View style={styles.row}>
-            {datePresets.map((preset) => (
-              <Pressable
-                key={preset.label}
-                accessibilityRole="button"
-                onPress={() => data.setExplorerDateRange({ startDate: preset.startDate, endDate: preset.endDate })}
-                style={styles.chip}
-              >
-                <Text style={styles.chipText}>{preset.label}</Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
-      ) : null}
-      <View style={styles.map}>
-        {data.locationEnabled ? (
-          locals.slice(0, 4).map((profile, index) => (
-            <Pressable
-              key={profile.id}
-              accessibilityRole="button"
-              onPress={() => data.openPerson(profile.id)}
-              style={[styles.pin, { left: 24 + (index % 2) * 140, top: 24 + Math.floor(index / 2) * 90 }]}
-            >
-              <Avatar
-                name={profile.name}
-                profileId={profile.id}
-                color={profile.photos[0] ?? colors.pass}
-                hidden={!photosRevealed(data, profile.id)}
-                size={44}
-              />
-              <Text style={styles.pinName}>{profile.name.split(' ')[0]}</Text>
-            </Pressable>
-          ))
-        ) : (
-          <Text style={styles.help}>No location</Text>
-        )}
+          />
+        ) : null}
+        {panel === 'filters' ? (
+          <LocationFilterPanel
+            localOnly={data.locationLocalOnly}
+            selected={picks.selected}
+            statusQuery={picks.typed}
+            dateStart={data.explorerDateRange?.startDate ?? null}
+            onLocalOnly={data.setLocationLocalOnly}
+            onToggle={togglePick}
+            onStatusQuery={(typed) => data.setTrackPicks('Location', { typed })}
+            onDates={data.setExplorerDateRange}
+            onClear={() => {
+              data.setTrackPicks('Location', { selected: [], typed: '' });
+              data.setLocationLocalOnly(false);
+            }}
+            onClose={() => setPanel('none')}
+          />
+        ) : null}
       </View>
-      {data.locationLocalOnly ? null : (
-        <View style={styles.card}>
-          <Text style={styles.heading}>Explorers</Text>
-          <Text style={styles.help}>Not local residents. They show up only for the dates they are here.</Text>
-          {travelers.length === 0 ? (
-            <Text style={styles.help}>Pick a date window that overlaps a visit.</Text>
-          ) : (
-            <View style={styles.row}>
-              {travelers.map((profile) => (
-                <Pressable key={profile.id} accessibilityRole="button" onPress={() => data.openPerson(profile.id)} style={styles.explorer}>
-                  <Avatar
-                    name={profile.name}
-                    profileId={profile.id}
-                    color={profile.photos[0] ?? colors.pass}
-                    hidden={!photosRevealed(data, profile.id)}
-                    size={52}
-                  />
-                  <Text style={styles.pinName}>{profile.name.split(' ')[0]}</Text>
-                  <Text style={styles.help}>{profile.explorerDates}</Text>
-                </Pressable>
-              ))}
-            </View>
-          )}
-        </View>
-      )}
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-  },
-  content: {
-    padding: spacing.lg,
-    gap: spacing.md,
-    paddingBottom: spacing.xxl,
+    minHeight: 0,
   },
   top: {
-    flexDirection: 'row',
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.sm,
     gap: spacing.sm,
-    alignItems: 'flex-start',
-  },
-  prompt: {
-    fontFamily: fonts.display,
-    flex: 1,
-    color: colors.ink,
-    fontSize: 22,
-    lineHeight: 28,
-  },
-  info: {
-    fontFamily: fonts.bodyBold,
-    width: 22,
-    height: 22,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    borderColor: colors.muted,
-    color: colors.muted,
-    textAlign: 'center',
-    overflow: 'hidden',
-  },
-  help: {
-    fontFamily: fonts.body,
-    color: colors.muted,
-    lineHeight: 20,
   },
   status: {
-    fontFamily: fonts.bodyBold,
+    alignSelf: 'flex-start',
+    maxWidth: '100%',
+    borderWidth: 1,
+    borderColor: colors.goldCore,
+    backgroundColor: colors.parchment,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 6,
+    borderRadius: 2,
+  },
+  statusText: {
+    fontFamily: fonts.bodyMedium,
     color: colors.ink,
+    fontSize: 13,
   },
   actions: {
     flexDirection: 'row',
-    gap: spacing.lg,
+    gap: spacing.xl,
   },
-  link: {
-    fontFamily: fonts.bodyBold,
-    color: colors.coralDeep,
+  mapArea: {
+    flex: 1,
+    minHeight: 0,
+    borderTopWidth: 1,
+    borderTopColor: colors.hairline,
   },
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    borderColor: colors.line,
-    padding: spacing.lg,
-    gap: spacing.sm,
-  },
-  item: {
-    fontFamily: fonts.bodyBold,
-    color: colors.ink,
-  },
-  input: {
-    fontFamily: fonts.body,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radii.stamp,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    color: colors.ink,
-    fontSize: 16,
-    lineHeight: 22,
-    userSelect: 'text',
-  },
-  button: {
-    alignSelf: 'flex-start',
-    backgroundColor: colors.likeStamp,
-    borderRadius: radii.button,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-  },
-  buttonText: {
-    fontFamily: fonts.bodyBold,
-    color: colors.white,
-  },
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  chip: {
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radii.chip,
+  empty: {
+    position: 'absolute',
+    top: spacing.md,
+    left: spacing.md,
+    right: 64,
+    backgroundColor: colors.ink,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-  },
-  chipText: {
-    fontFamily: fonts.bodyBold,
-    color: colors.ink,
-  },
-  map: {
-    height: 220,
-    borderRadius: radii.card,
-    backgroundColor: colors.chip,
-    borderWidth: 1,
-    borderColor: colors.border,
-    overflow: 'hidden',
-  },
-  pin: {
-    position: 'absolute',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    width: 72,
+    gap: spacing.sm,
   },
-  pinName: {
+  emptyText: {
+    fontFamily: fonts.body,
+    color: colors.parchment,
+    fontSize: 13,
+    flexShrink: 1,
+  },
+  emptyLink: {
     fontFamily: fonts.bodyBold,
-    color: colors.ink,
-    fontSize: 12,
+    color: colors.goldLight,
+    fontSize: 13,
   },
-  heading: {
+  off: {
+    flex: 1,
+    padding: spacing.xl,
+    gap: spacing.md,
+    justifyContent: 'center',
+  },
+  offButton: {
+    alignSelf: 'flex-start',
+    backgroundColor: colors.sapphire,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    borderRadius: 2,
+  },
+  offButtonText: {
     fontFamily: fonts.bodyBold,
-    color: colors.ink,
-  },
-  explorer: {
-    width: 88,
-    alignItems: 'center',
+    color: colors.parchment,
   },
 });

@@ -25,6 +25,7 @@ import {
   spendEnergy,
   withRegen,
   type DemoData,
+  type StatusPlace,
   type TrackPicks,
 } from './demoState';
 
@@ -75,6 +76,7 @@ type Actions = {
   setLocationLocalOnly: (locationLocalOnly: boolean) => void;
   setUserName: (userName: string) => void;
   setTrackPicks: (track: SearchTrack, patch: Partial<TrackPicks>) => void;
+  setStatusPlace: (statusPlace: StatusPlace, statusLandmark: string | null) => void;
 };
 
 export type AppState = DemoData & Actions;
@@ -174,6 +176,7 @@ export const useAppStore = create<AppState>()(
       setLocationStatus: (locationStatus) => set({ locationStatus, statusMessage: locationStatus ? 'Status saved on this device.' : 'Status cleared.' }),
       setLocationLocalOnly: (locationLocalOnly) => set({ locationLocalOnly }),
       setUserName: (userName) => set({ userName: userName.trim() }),
+      setStatusPlace: (statusPlace, statusLandmark) => set({ statusPlace, statusLandmark }),
       setTrackPicks: (track, patch) => {
         const current = get().trackPicks[track] ?? { selected: [], typed: '' };
         set({ trackPicks: { ...get().trackPicks, [track]: { ...current, ...patch } } });
@@ -226,6 +229,8 @@ export const useAppStore = create<AppState>()(
         connectionIntents: state.connectionIntents,
         userName: state.userName,
         trackPicks: state.trackPicks,
+        statusPlace: state.statusPlace,
+        statusLandmark: state.statusLandmark,
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {

@@ -55,7 +55,11 @@ export type DemoData = {
   connectionIntents: Record<string, ConnectIntent>;
   userName: string;
   trackPicks: Partial<Record<SearchTrack, TrackPicks>>;
+  statusPlace: StatusPlace;
+  statusLandmark: string | null;
 };
+
+export type StatusPlace = 'none' | 'approx' | 'landmark';
 
 export type TrackPicks = {
   selected: string[];
@@ -121,6 +125,8 @@ export function createInitialDemo(now = Date.now()): DemoData {
     connectionIntents: {},
     userName: '',
     trackPicks: {},
+    statusPlace: 'approx',
+    statusLandmark: null,
   };
 }
 

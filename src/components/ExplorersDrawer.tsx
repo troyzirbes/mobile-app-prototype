@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { MockProfile } from '../types/demo';
+import { colors, fonts, spacing, type } from '../theme';
+import { Avatar } from './Avatar';
+import { DrawerToggle } from './DrawerToggle';
+import { InfoBubble } from './InfoBubble';
+
+type Props = {
+  explorers: MockProfile[];
+  isHidden: (profileId: string) => boolean;
+  hasDates: boolean;
+  onSelect: (profileId: string) => void;
+};
+
+// Wireframe 7c: visitors aren't on the map. They sit in this drawer, for the dates they're here.
+export function ExplorersDrawer({ explorers, isHidden, hasDates, onSelect }: Props) {
+  const [open, setOpen] = useState(false);
+  const [info, setInfo] = useState(false);
+  return (
+    <View style={styles.drawer}>
+      <View style={styles.header}>
+        <DrawerToggle label={`Explorers · ${explorers.length}`} open={open} onPress={() => setOpen(!open)} />
+        <InfoBubble open={info} onPress={() => setInfo(!info)} />
+      </View>
+      {info ? (
+        <Text style={styles.note}>Not local residents. They show up only for the dates they're here, and never on the map.</Text>
+      ) : null}
+      {open ? (
+        explorers.length === 0 ? (
+          <Text style={styles.note}>
+            {hasDates ? 'No one is visiting during those dates.' : 'Pick explorer dates in Filters to see who is visiting.'}
+          </Text>
+        ) : (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.grid}>
+            {explorers.map((profile) => (
+              <Pressable
+                key={profile.id}
+                accessibilityRole="button"
+                accessibilityLabel={`${profile.name}, visiting ${profile.explorerDates ?? ''}. Quick view`}
+                onPress={() => onSelect(profile.id)}
+                style={styles.person}
+              >
+                <Avatar
+                  name={profile.name}
+                  profileId={profile.id}
+                  color={profile.photos[0] ?? colors.pass}
+                  hidden={isHidden(profile.id)}
+                  size={52}
+                />
+                <Text style={styles.name} numberOfLines={1}>
+                  {profile.name.split(' ')[0]}
+                </Text>
+                <Text style={[type.label, styles.dates]} numberOfLines={1}>
+                  {profile.explorerDates}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  drawer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(254, 250, 240, 0.96)',
+    borderTopWidth: 1,
+    borderTopColor: colors.hairline,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    gap: spacing.sm,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  note: {
+    ...type.bodySoft,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  grid: {
+    gap: spacing.md,
+    paddingBottom: spacing.xs,
+  },
+  person: {
+    width: 64,
+    alignItems: 'center',
+    gap: 2,
+  },
+  name: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 12,
+    color: colors.ink,
+  },
+  dates: {
+    fontSize: 8,
+    color: colors.gold,
+  },
+});

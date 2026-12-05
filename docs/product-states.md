@@ -74,3 +74,9 @@ Blind audition keeps photos as a placeholder until a voice note or co-op for tha
 A profile opens on top of the screen it was found on. Like, intro, skip, report and block, and the close button all return to that screen exactly as it was left, with the same traits picked and the same panels open. Only the Home action goes to Home.
 
 Each search style remembers its own picked traits and typed text, even after switching to another style and back, or reloading. Reset State clears them.
+
+## Location map
+
+An illustrated, invented neighborhood (no live map, nothing leaves the device). Drag to pan; pinch, scroll, or use + and − to zoom; the ring button centers on you. People appear as soft circles around an approximate area, never an exact spot. Gold circles mean they've posted a status; status tags appear once you zoom in. Tapping someone opens a quick view (distance, things in common, status, Like · 1, Full profile). The full profile opens over the map, so closing it returns to the same zoom, position, and quick view.
+
+Add a status takes a short line and where to show it: no location, your approximate area, or a landmark. Filters (remembered): local only or local and exploring, commonalities, activities (matched to date bounties), statuses relating to a word, and explorer dates. Visitors never appear on the map; they sit in the Explorers drawer for the dates they're here.
