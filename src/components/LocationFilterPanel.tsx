@@ -79,11 +79,11 @@ export function LocationFilterPanel({
           <Switch
             value={!localOnly}
             onValueChange={(value) => onLocalOnly(!value)}
-            accessibilityLabel="Include visiting explorers"
+            accessibilityLabel="Include Limited-Timers"
             trackColor={{ false: colors.border, true: colors.sapphire }}
             thumbColor={colors.parchment}
           />
-          <Text style={[styles.switchLabel, localOnly ? null : styles.switchActive]}>Local and Exploring</Text>
+          <Text style={[styles.switchLabel, localOnly ? null : styles.switchActive]}>Local and Limited-Timers</Text>
         </View>
 
         <Text style={[type.label, styles.gold]}>Commonalities</Text>
@@ -104,7 +104,7 @@ export function LocationFilterPanel({
 
         {localOnly ? null : (
           <>
-            <Text style={[type.label, styles.gold]}>Explorer dates</Text>
+            <Text style={[type.label, styles.gold]}>Limited Time dates</Text>
             <View style={styles.chips}>
               {datePresets.map((preset) => {
                 const on = dateStart === preset.startDate;

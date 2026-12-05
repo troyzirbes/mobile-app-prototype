@@ -7,37 +7,38 @@ import { DrawerToggle } from './DrawerToggle';
 import { InfoBubble } from './InfoBubble';
 
 type Props = {
-  explorers: MockProfile[];
+  limitedTimers: MockProfile[];
   isHidden: (profileId: string) => boolean;
   hasDates: boolean;
   onSelect: (profileId: string) => void;
 };
 
-// Wireframe 7c: visitors aren't on the map. They sit in this drawer, for the dates they're here.
-export function ExplorersDrawer({ explorers, isHidden, hasDates, onSelect }: Props) {
+// Wireframe 7c: Limited-Timers (people in town for a Limited Time) aren't on the map.
+// They sit in this drawer, for the dates they're here.
+export function LimitedTimersDrawer({ limitedTimers, isHidden, hasDates, onSelect }: Props) {
   const [open, setOpen] = useState(false);
   const [info, setInfo] = useState(false);
   return (
     <View style={styles.drawer}>
       <View style={styles.header}>
-        <DrawerToggle label={`Explorers · ${explorers.length}`} open={open} onPress={() => setOpen(!open)} />
+        <DrawerToggle label={`Limited-Timers · ${limitedTimers.length}`} open={open} onPress={() => setOpen(!open)} />
         <InfoBubble open={info} onPress={() => setInfo(!info)} />
       </View>
       {info ? (
-        <Text style={styles.note}>Not local residents. They show up only for the dates they're here, and never on the map.</Text>
+        <Text style={styles.note}>In town for a Limited Time, not local residents. They show up only for the dates they're here, and never on the map.</Text>
       ) : null}
       {open ? (
-        explorers.length === 0 ? (
+        limitedTimers.length === 0 ? (
           <Text style={styles.note}>
-            {hasDates ? 'No one is visiting during those dates.' : 'Pick explorer dates in Filters to see who is visiting.'}
+            {hasDates ? 'No Limited-Timers during those dates.' : 'Pick Limited Time dates in Filters to see who is in town.'}
           </Text>
         ) : (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.grid}>
-            {explorers.map((profile) => (
+            {limitedTimers.map((profile) => (
               <Pressable
                 key={profile.id}
                 accessibilityRole="button"
-                accessibilityLabel={`${profile.name}, visiting ${profile.explorerDates ?? ''}. Quick view`}
+                accessibilityLabel={`${profile.name}, Limited Time ${profile.explorerDates ?? ''}. Quick view`}
                 onPress={() => onSelect(profile.id)}
                 style={styles.person}
               >

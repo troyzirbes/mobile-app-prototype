@@ -6,8 +6,8 @@ import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
 import { colors, fonts, spacing, type } from '../theme';
 import { DrawerToggle } from './DrawerToggle';
-import { ExplorersDrawer } from './ExplorersDrawer';
 import { activityChips, commonalityChips, LocationFilterPanel } from './LocationFilterPanel';
+import { LimitedTimersDrawer } from './LimitedTimersDrawer';
 import { LocationStatusPanel } from './LocationStatusPanel';
 import { MapQuickView } from './MapQuickView';
 import { ScreenHeading } from './ScreenHeading';
@@ -59,7 +59,7 @@ export function LocationScreen() {
   const distance = selectedLocal
     ? `About ${milesFrom(selectedLocal)} mi away`
     : selectedExplorer
-      ? `Visiting ${selectedExplorer.explorerDates ?? 'soon'}`
+      ? `Limited Time · ${selectedExplorer.explorerDates ?? 'soon'}`
       : '';
 
   const yourLandmark = data.statusPlace === 'landmark' ? (landmarks.find((item) => item.id === data.statusLandmark) ?? null) : null;
@@ -75,7 +75,7 @@ export function LocationScreen() {
       <View style={styles.top}>
         <ScreenHeading
           title={`Looking for now or later,\n${data.userName}?`}
-          detail="Drag and pinch to explore. Circles are approximate areas, never exact spots. Visitors stay in the Explorers drawer."
+          detail="Drag and pinch to explore. Circles are approximate areas, never exact spots. Limited-Timers stay in their own drawer."
           mark={<WheelIcon track="Location" size={32} />}
         />
         {data.locationStatus ? (
@@ -137,8 +137,8 @@ export function LocationScreen() {
                 onOpen={() => data.openPerson(selected.id)}
               />
             ) : data.locationLocalOnly ? null : (
-              <ExplorersDrawer
-                explorers={explorers}
+              <LimitedTimersDrawer
+                limitedTimers={explorers}
                 isHidden={hidden}
                 hasDates={data.explorerDateRange !== null}
                 onSelect={setSelectedId}

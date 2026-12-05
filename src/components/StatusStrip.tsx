@@ -3,7 +3,7 @@ import { maxEnergy, nextRegenLabel } from '../store/energy';
 import { useAppStore } from '../store/useAppStore';
 import { colors, spacing, type } from '../theme';
 
-// The portfolio's top status strip, used here as the explorer's HUD: who you are, and your charisma.
+// The portfolio's top status strip, used here as the player's HUD: who you are, and your charisma.
 export function StatusStrip() {
   const energyTokens = useAppStore((state) => state.energyTokens);
   const isPaidMember = useAppStore((state) => state.isPaidMember);

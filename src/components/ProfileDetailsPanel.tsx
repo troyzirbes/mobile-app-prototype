@@ -41,7 +41,7 @@ export function ProfileDetailsPanel({
     `${profile.styleCategory} style`,
     profile.vibe ? `Vibe · ${profile.vibe}` : null,
     profile.bounty ? `Date bounty · ${profile.bounty}` : null,
-    profile.isExplorer ? `Visiting ${profile.explorerDates ?? 'soon'}. Not a local resident.` : null,
+    profile.isExplorer ? `Limited Time · ${profile.explorerDates ?? 'soon'}. Not a local resident.` : null,
   ].filter((fact): fact is string => fact !== null);
 
   return (

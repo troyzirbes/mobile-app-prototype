@@ -30,7 +30,7 @@ export const searchTrackMeta: TrackMeta[] = [
   {
     id: 'Location',
     line: 'Now or later',
-    detail: 'People who live here stay separate from visitors with travel dates.',
+    detail: 'People who live here stay separate from Limited-Timers, who are in town for a Limited Time.',
   },
 ];
 

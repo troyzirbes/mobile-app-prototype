@@ -42,7 +42,7 @@ export function ProfileSummary({
       {overlap !== null ? <Text style={styles.overlap}>{overlap}% lifestyle overlap</Text> : null}
       {showBounty ? <Text style={styles.bounty}>Date bounty · {profile.bounty}</Text> : null}
       {profile.isExplorer && profile.explorerDates ? (
-        <Text style={styles.explorer}>Visiting {profile.explorerDates}. Not a local resident.</Text>
+        <Text style={styles.explorer}>Limited Time · {profile.explorerDates}. Not a local resident.</Text>
       ) : null}
       {mystery ? (
         <Text style={styles.bio}>Their name stays hidden until you reveal this wildcard.</Text>
