@@ -8,6 +8,7 @@ import {
   discoverProfiles,
   reciprocateLike,
   sendLike,
+  simulateIncomingLike,
 } from './demoState.ts';
 import { DAY_MS, ENERGY_LIKE, ENERGY_NOTE } from './energy.ts';
 
@@ -132,5 +133,26 @@ describe('invisible', () => {
     const result = sendLike(base, target.id, null, now);
     assert.equal(result.ok, false);
     assert.equal(result.data.energyTokens, base.energyTokens);
+  });
+});
+
+describe('pacing', () => {
+  it('caps the likes you receive in a day, not the ones you send', () => {
+    const base = { ...createInitialDemo(now), maxDailyLikes: 1, incomingLikes: [] };
+    const first = simulateIncomingLike(base, now);
+    assert.equal(first.ok, true);
+    const second = simulateIncomingLike(first.data, now + 1);
+    assert.equal(second.ok, false);
+    assert.equal(second.data.incomingLikes.length, 1);
+    const tomorrow = simulateIncomingLike(first.data, now + DAY_MS);
+    assert.equal(tomorrow.ok, true);
+
+    const people = discoverProfiles({ ...base, activeTrack: 'Commonalities' }).slice(0, 2);
+    let data = { ...base, energyTokens: 10 };
+    for (const person of people) {
+      const step = sendLike(data, person.id, null, now);
+      assert.equal(step.ok, true);
+      data = step.data;
+    }
   });
 });

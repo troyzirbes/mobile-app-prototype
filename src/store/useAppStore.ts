@@ -151,7 +151,7 @@ export const useAppStore = create<AppState>()(
       },
       closeChat: (chatId) => set(closeChat(get(), chatId)),
       addEnergy: (delta) => set(adjustEnergy(get(), delta, Date.now())),
-      simulateIncomingLike: () => set(apply(simulateIncomingLike(get()))),
+      simulateIncomingLike: () => set(apply(simulateIncomingLike(get(), Date.now()))),
       goTo: (screen, likesTab) =>
         set({
           activeScreen: screen,
@@ -209,8 +209,8 @@ export const useAppStore = create<AppState>()(
         viewingProfileId: state.viewingProfileId,
         blockedIds: state.blockedIds,
         skippedUntil: state.skippedUntil,
-        likesSentDay: state.likesSentDay,
-        likesSentCount: state.likesSentCount,
+        likesReceivedDay: state.likesReceivedDay,
+        likesReceivedCount: state.likesReceivedCount,
         maxDailyLikes: state.maxDailyLikes,
         adventureEnabled: state.adventureEnabled,
         locationEnabled: state.locationEnabled,

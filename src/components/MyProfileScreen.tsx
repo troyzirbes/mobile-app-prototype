@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { demoUser } from '../data/mockData';
+import { likesReceivedOnDay } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import { colors, fonts, radii, spacing } from '../theme';
 import { Avatar } from './Avatar';
@@ -112,11 +113,11 @@ export function MyProfileScreen() {
 
         <SettingGroup title="Pacing">
           <View style={styles.block}>
-            <Text style={styles.itemLabel}>Max daily likes</Text>
+            <Text style={styles.itemLabel}>Likes you can receive a day</Text>
             <View style={styles.stepper}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Fewer daily likes"
+                accessibilityLabel="Fewer likes a day"
                 onPress={() => data.setSafety({ maxDailyLikes: Math.max(1, data.maxDailyLikes - 1) })}
                 style={styles.step}
               >
@@ -125,7 +126,7 @@ export function MyProfileScreen() {
               <Text style={styles.count}>{data.maxDailyLikes}</Text>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="More daily likes"
+                accessibilityLabel="More likes a day"
                 onPress={() => data.setSafety({ maxDailyLikes: Math.min(20, data.maxDailyLikes + 1) })}
                 style={styles.step}
               >
@@ -133,7 +134,8 @@ export function MyProfileScreen() {
               </Pressable>
             </View>
             <Text style={styles.description}>
-              You can send up to {data.maxDailyLikes} {data.maxDailyLikes === 1 ? 'like' : 'likes'} a day, so each one means something.
+              Up to {data.maxDailyLikes} {data.maxDailyLikes === 1 ? 'person' : 'people'} can like you each day. After that, new likes
+              wait until tomorrow so you're never swamped. {likesReceivedOnDay(data, Date.now())} so far today.
             </Text>
           </View>
         </SettingGroup>

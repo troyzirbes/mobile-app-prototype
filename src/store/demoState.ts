@@ -38,8 +38,9 @@ export type DemoData = {
   viewingProfileId: string | null;
   blockedIds: string[];
   skippedUntil: Record<string, number>;
-  likesSentDay: string;
-  likesSentCount: number;
+  // Pacing: how many people can like you in one day. Likes you send are limited only by charisma.
+  likesReceivedDay: string;
+  likesReceivedCount: number;
   maxDailyLikes: number;
   adventureEnabled: boolean;
   locationEnabled: boolean;
@@ -103,8 +104,8 @@ export function createInitialDemo(now = Date.now()): DemoData {
     viewingProfileId: null,
     blockedIds: [],
     skippedUntil: {},
-    likesSentDay: '',
-    likesSentCount: 0,
+    likesReceivedDay: '',
+    likesReceivedCount: 0,
     maxDailyLikes: 10,
     adventureEnabled: true,
     locationEnabled: true,
@@ -171,8 +172,8 @@ function dayKey(now: number): string {
   return new Date(now).toISOString().slice(0, 10);
 }
 
-function likesSentOnDay(data: DemoData, now: number): number {
-  return data.likesSentDay === dayKey(now) ? data.likesSentCount : 0;
+export function likesReceivedOnDay(data: DemoData, now: number): number {
+  return data.likesReceivedDay === dayKey(now) ? data.likesReceivedCount : 0;
 }
 
 // Where a new mutual interest lands: Exploring first, or straight into a chat with Direct contact.
@@ -187,9 +188,6 @@ export function sendLike(data: DemoData, profileId: string, note: string | null,
   if (data.isIncognito) {
     return { data, ok: false, message: "You're invisible, so finding and liking are off. Become visible on My Profile." };
   }
-  if (likesSentOnDay(data, now) >= data.maxDailyLikes) {
-    return { data, ok: false, message: `The daily like cap is ${data.maxDailyLikes}.` };
-  }
   const spent = spendEnergy(data, note ? ENERGY_NOTE : ENERGY_LIKE, now);
   if (!spent.ok) {
     return spent;
@@ -202,11 +200,7 @@ export function sendLike(data: DemoData, profileId: string, note: string | null,
   const joined = connect({ ...spent.data, ...cleared }, profile, now);
   const first = profile.name.split(' ')[0] ?? profile.name;
   return {
-    data: {
-      ...joined.data,
-      likesSentDay: dayKey(now),
-      likesSentCount: likesSentOnDay(spent.data, now) + 1,
-    },
+    data: joined.data,
     ok: true,
     message:
       joined.place === 'chat'
@@ -461,7 +455,14 @@ export function connectWithIntent(data: DemoData, profileId: string, intent: Con
   };
 }
 
-export function simulateIncomingLike(data: DemoData): Step {
+export function simulateIncomingLike(data: DemoData, now: number): Step {
+  if (likesReceivedOnDay(data, now) >= data.maxDailyLikes) {
+    return {
+      data,
+      ok: false,
+      message: `Pacing: you've had ${data.maxDailyLikes} likes today, so new ones wait until tomorrow.`,
+    };
+  }
   const busy = new Set([
     ...data.incomingLikes.map((profile) => profile.id),
     ...data.learningStageQueue.map((profile) => profile.id),
@@ -474,7 +475,12 @@ export function simulateIncomingLike(data: DemoData): Step {
     return { data, ok: false, message: 'No local profiles are left to like you.' };
   }
   return {
-    data: { ...data, incomingLikes: [...data.incomingLikes, profile] },
+    data: {
+      ...data,
+      incomingLikes: [...data.incomingLikes, profile],
+      likesReceivedDay: dayKey(now),
+      likesReceivedCount: likesReceivedOnDay(data, now) + 1,
+    },
     ok: true,
     message: data.likePlusExploration
       ? `${profile.name} liked you. Liking them back opens Exploring, not a chat.`
