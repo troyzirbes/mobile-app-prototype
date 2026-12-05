@@ -5,7 +5,6 @@ import { useAppStore } from '../store/useAppStore';
 import { fonts, spacing } from '../theme';
 import { makeStyles, useTheme } from '../useTheme';
 import { AccessibilityChoices } from './AccessibilityChoices';
-import { SettingChoice } from './SettingChoice';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
 
@@ -69,8 +68,6 @@ export function IntroScreen() {
   const goTo = useAppStore((state) => state.goTo);
   const savedName = useAppStore((state) => state.userName);
   const setUserName = useAppStore((state) => state.setUserName);
-  const locationEnabled = useAppStore((state) => state.locationEnabled);
-  const setSafety = useAppStore((state) => state.setSafety);
   const [name, setName] = useState(savedName);
   const [showError, setShowError] = useState(false);
   const missing = name.trim().length === 0;
@@ -93,22 +90,7 @@ export function IntroScreen() {
       <View style={styles.comfort}>
         <Text style={[type.label, styles.gold]}>Comfort & safety first</Text>
         <Text style={type.bodySoft}>Set these before anything else. You can change them any time on My Profile.</Text>
-        <AccessibilityChoices />
-        <SettingChoice
-          label="Location"
-          options={[
-            { label: 'Off', value: false },
-            { label: 'On', value: true },
-          ]}
-          value={locationEnabled}
-          onChange={(next) => setSafety({ locationEnabled: next })}
-          description={
-            locationEnabled
-              ? 'You show on the map as an approximate area, never an exact spot.'
-              : 'Nobody sees you on the map, and the map stays hidden for you too.'
-          }
-        />
-        <Text style={type.bodySoft}>Speed Running, the Invisibility Potion, and Pacing are on My Profile too.</Text>
+        <AccessibilityChoices showMotion={false} />
       </View>
       <SketchFrame fill={colors.card} gilded style={styles.stretch}>
         <Text style={[type.label, styles.listLabel]}>What it supports</Text>

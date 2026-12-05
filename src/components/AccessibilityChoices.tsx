@@ -15,7 +15,8 @@ const colorLine: Record<ColorChoice, string> = {
 };
 
 // Display size, Color, and Reduce motion. Shown first on the intro and on My Profile.
-export function AccessibilityChoices() {
+// The intro shows only display size and color; My Profile shows everything.
+export function AccessibilityChoices({ showMotion = true }: { showMotion?: boolean }) {
   const displaySize = useAppStore((state) => state.displaySize);
   const reduceMotion = useAppStore((state) => state.reduceMotion);
   const colorMode = useAppStore((state) => state.colorMode);
@@ -44,6 +45,7 @@ export function AccessibilityChoices() {
         onChange={(next) => setAccessibility({ colorMode: next })}
         description={colorLine[colorMode]}
       />
+      {showMotion ? (
       <SettingChoice
         label="Reduce motion"
         options={[
@@ -58,6 +60,7 @@ export function AccessibilityChoices() {
             : 'The explore wheel spins and profile panels slide.'
         }
       />
+      ) : null}
     </>
   );
 }
