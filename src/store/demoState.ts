@@ -200,6 +200,9 @@ export function sendLike(data: DemoData, profileId: string, note: string | null,
   if (data.accountPaused) {
     return { data, ok: false, message: 'Discovery is paused on this device.' };
   }
+  if (data.isIncognito) {
+    return { data, ok: false, message: "You're invisible, so finding and liking are off. Become visible on My Profile." };
+  }
   if (likesSentOnDay(data, now) >= data.maxDailyLikes) {
     return { data, ok: false, message: `The daily like cap is ${data.maxDailyLikes}.` };
   }
@@ -313,7 +316,7 @@ export function allowDM(data: DemoData, profileId: string, now: number): Step {
       data: { ...data, isIncognito: incognito },
       ok: false,
       message: data.attentionGate.autoToggleOnThreshold
-        ? 'The attention gate is full, so Incognito turned on. No chat opened.'
+        ? 'Your chat cap is full, so you went invisible. No chat opened.'
         : 'The attention gate is full. Close a chat before allowing another.',
     };
   }
@@ -532,7 +535,7 @@ export function fillAttentionGate(data: DemoData, now: number): Step {
     },
     ok: full,
     message: full
-      ? 'Attention gate is full. Incognito is on, and new chats stay closed.'
+      ? 'Your chat cap is full. You went invisible, and new chats stay closed.'
       : 'Added demo chats, but the gate is not full yet.',
   };
 }

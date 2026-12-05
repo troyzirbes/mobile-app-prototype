@@ -144,3 +144,14 @@ describe('after a like', () => {
     assert.ok(two.data.learningStageQueue.some((item) => item.id === second.id));
   });
 });
+
+describe('invisible', () => {
+  it('turns finding off: likes from discovery are refused', () => {
+    const base = { ...createInitialDemo(now), isIncognito: true };
+    const target = discoverProfiles({ ...base, activeTrack: 'Commonalities' })[0];
+    assert.ok(target);
+    const result = sendLike(base, target.id, null, now);
+    assert.equal(result.ok, false);
+    assert.equal(result.data.energyTokens, base.energyTokens);
+  });
+});

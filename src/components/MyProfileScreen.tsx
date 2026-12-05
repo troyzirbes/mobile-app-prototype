@@ -166,7 +166,7 @@ export function MyProfileScreen() {
             description={
               cap === 0
                 ? 'No limit on open chats.'
-                : `At most ${cap} open ${cap === 1 ? 'chat' : 'chats'}. When it's full, Incognito turns on until you close one.`
+                : `At most ${cap} open ${cap === 1 ? 'chat' : 'chats'}. When it's full, you go invisible to focus on the chats you have.`
             }
           />
         </SettingGroup>
@@ -184,8 +184,11 @@ export function MyProfileScreen() {
             }
           />
           <SettingChoice
-            label="Incognito"
-            options={onOff}
+            label="Visibility"
+            options={[
+              { label: 'Visible', value: false },
+              { label: 'Invisible', value: true },
+            ]}
             value={data.isIncognito}
             onChange={(isIncognito) => {
               if (isIncognito !== data.isIncognito) {
@@ -194,8 +197,8 @@ export function MyProfileScreen() {
             }}
             description={
               data.isIncognito
-                ? "People aren't shown your profile. You can still browse and reply."
-                : 'People can come across your profile while they search.'
+                ? "Nobody can find you, and you can't search for anyone. Likes, Exploring, and chats you already have still work."
+                : 'People can find you, and you can search for them.'
             }
           />
         </SettingGroup>

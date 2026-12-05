@@ -12,7 +12,7 @@ Launch, and **Reset State**, open **Demo Intro**. The intro asks for a name, whi
 | Incoming likes | Jordan Hale and Andre Brooks, on Interested. Reciprocate costs 0. |
 | Exploring | Empty. |
 | Connections | Empty. |
-| Attention gate | On, cap of 2. A full cap turns Incognito on. |
+| Attention gate | On, cap of 2. A full cap turns Invisible on. |
 | Daily likes | Cap of 10 for likes you send. |
 
 ## Navigation
@@ -58,9 +58,9 @@ On someone else's profile: Like · 1, Intro · 3, Skip 30 days, Block, voice not
 
 "After a like" is one choice, not two switches: **Exploring first** (default) puts both people in Exploring and chat waits for Allow; **Direct contact** opens a chat right away when the chat cap has room. Code: `likePlusExploration` (true = Exploring first).
 
-My Profile follows wireframe 9: **Profile** (photos, interests, details, voice intro), **Safety & Security** in groups (Mode opt-in: Adventure, Location · Like fatigue: max daily likes · Comfort: after a like, chat cap · Privacy: Speed Running, Incognito), then **Account** (Discovery active or paused; Delete asks you to tap twice). Each setting shows its options side by side and one line explaining the current choice.
+My Profile follows wireframe 9: **Profile** (photos, interests, details, voice intro), **Safety & Security** in groups (Mode opt-in: Adventure, Location · Like fatigue: max daily likes · Comfort: after a like, chat cap · Privacy: Speed Running, Visibility), then **Account** (Discovery active or paused; Delete asks you to tap twice). Each setting shows its options side by side and one line explaining the current choice.
 
-On My Profile: bio, a voice intro saved locally, Adventure, Location, the daily like cap, the after-a-like choice (Exploring first or Direct contact), Speed Running, Incognito, and the chat cap. Pause stops new likes. Delete clears the device and returns to the intro.
+On My Profile: bio, a voice intro saved locally, Adventure, Location, the daily like cap, the after-a-like choice (Exploring first or Direct contact), Speed Running, Visibility, and the chat cap. Pause stops new likes. Delete clears the device and returns to the intro.
 
 Speed Running (called blind audition until Dec 5, 2026; `blindAudition` in the code) keeps photos as a placeholder until a voice note or co-op for that person is finished.
 
@@ -69,7 +69,7 @@ Speed Running (called blind audition until Dec 5, 2026; `blindAudition` in the c
 | Action | It waits when |
 | --- | --- |
 | Like or intro | Charisma is below the cost, discovery is paused, or the daily like cap is used up. |
-| Allow | They are not in Exploring, or the chat cap is full. A full cap with auto Incognito turns Incognito on and does not open the chat. |
+| Allow | They are not in Exploring, or the chat cap is full. A full cap turns Invisible on and does not open the chat. |
 | Challenge | One was started in the last 24 hours. |
 | Location Limited-Timers | No date window overlaps their trip. |
 
@@ -93,3 +93,7 @@ The text box under the mode wheel ("Or find your guild") turns a plain-language 
 - When nothing in the request matches, the guild fills with the people who share the most interests with you, labeled that way.
 - Locals only. Liked, skipped, blocked, busy people drop out, and the guild refills.
 - The request is saved (`guildRequest`), so after opening, liking, or closing a profile you land back on the same guild. Clear empties it; Reset State clears it too.
+
+## Invisible
+
+Invisible (called Incognito until Dec 5, 2026; `isIncognito` in the code) works both ways: nobody can find you, and you can't find anyone. Home and all five search styles show "You're invisible" with **Become visible** and a link to Likes & Connections. Sending a like or intro note is refused. Reciprocating, Exploring, Allow, and existing chats still work. A full chat cap turns Invisible on.

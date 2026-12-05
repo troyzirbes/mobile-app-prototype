@@ -9,6 +9,7 @@ import { ContextualNav } from './ContextualNav';
 import { DemoControlPanel } from './DemoControlPanel';
 import { HomeScreen } from './HomeScreen';
 import { IntroScreen } from './IntroScreen';
+import { InvisibleNotice } from './InvisibleNotice';
 import { LikesHubScreen } from './LikesHubScreen';
 import { LocationScreen } from './LocationScreen';
 import { MyProfileScreen } from './MyProfileScreen';
@@ -21,6 +22,7 @@ export function AppShell() {
   const viewingProfileId = useAppStore((state) => state.viewingProfileId);
   const statusMessage = useAppStore((state) => state.statusMessage);
   const userName = useAppStore((state) => state.userName);
+  const invisible = useAppStore((state) => state.isIncognito);
 
   // The demo needs a name first: without one, always go back to the intro.
   useEffect(() => {
@@ -51,8 +53,12 @@ export function AppShell() {
 
   // The screen you came from stays mounted under an open profile, so closing, liking,
   // or skipping returns you to it exactly as you left it (picked traits, scroll, panels).
+  // Invisible (isIncognito in code) turns finding off: Home and every search style.
+  const finding = screen !== 'Intro' && screen !== 'Profile' && screen !== 'LikesHub' && screen !== 'AppInfo';
   const body = screen === 'Intro' ? (
     <IntroScreen />
+  ) : invisible && finding ? (
+    <InvisibleNotice />
   ) : screen === 'Home' ? (
     <HomeScreen />
   ) : screen === 'Adventure' ? (

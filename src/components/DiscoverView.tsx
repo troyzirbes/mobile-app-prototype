@@ -44,7 +44,7 @@ export function DiscoverView() {
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.lead}>
         {data.isIncognito
-          ? 'Incognito is on. People are not being shown a live profile of you.'
+          ? 'You are invisible. Nobody can find you, and finding is off for you.'
           : `${data.userName}, ${demoUser.age}. Paid demo, charisma returns every 30 minutes.`}
       </Text>
       <View style={styles.chips}>

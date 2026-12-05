@@ -18,7 +18,7 @@ export function StatusStrip() {
       <View style={styles.side}>
         <View style={[styles.dot, isIncognito ? styles.dotHidden : null]} />
         <Text style={type.label} numberOfLines={1}>
-          {isIncognito ? `${userName} · Incognito` : userName}
+          {isIncognito ? `${userName} · Invisible` : userName}
         </Text>
       </View>
       <View style={styles.side} accessibilityLabel={`${energyTokens} of ${cap} charisma. ${regen}.`}>
