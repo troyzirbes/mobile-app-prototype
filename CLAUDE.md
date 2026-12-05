@@ -1,0 +1,66 @@
+# Spark: dating app prototype
+
+Troy's dating app prototype for a product case study in his portfolio. This repo is public on purpose: it shows the thinking (wireframes, sketches, decisions) next to the code.
+
+Troy is a product manager learning to code. Follow the teaching rules in his global `~/.claude/CLAUDE.md`.
+
+## What the app is
+
+A local, on-device demo. No login, server, database, SMS, payments, photo upload, or live map: these are out of scope. You play as "Alex" with paid features unlocked.
+
+- **Energy**: liking costs energy, so attention is scarce (the project's working name was "scarcity dating"). Current numbers: 80 of 100 to start, like = 10, like with intro note = 30, one token back every 30 minutes.
+- **Five search styles** (tracks): Aesthetic, Commonalities, Activities, Adventure, Location.
+- **Relationship states**: Stranger → Interested → Exploring → Connection. Exploring comes before chat; Allow opens a chat, Disallow returns both people to strangers. Chat cap of 2.
+- **Trust features**: blind audition (photos hidden until a voice note or co-op), challenge authenticity, incognito.
+
+**Source of truth for product rules:** `docs/product-states.md` and `src/store/demoState.ts`. If README text or an unused component disagrees, those two win; flag the disagreement to Troy.
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `App.tsx`, `src/components/AppShell.tsx` | App entry; AppShell decides which screen shows |
+| `src/components/` | Screens and UI pieces |
+| `src/store/` | App state (Zustand, saved with AsyncStorage) |
+| `src/data/` | Sample profiles and portraits; all adults, 21+ |
+| `src/navigation/` | Search tracks and the contextual bottom bar |
+| `src/copy.ts`, `src/sketch.ts` | On-screen text; hand-drawn "sketch" styling |
+| `design/wireframes/` | The 10 wireframe screens (01 Intro … 10 Likes & Connections) |
+| `design/dating-app.excalidraw` | Editable source of the wireframes (open at excalidraw.com) |
+| `design/dummy-profiles/`, `design/reference/` | Profile art and reference images |
+| `docs/cursor-handoff.md` | What Cursor knew when the project moved to Claude (Dec 5, 2026) |
+| `archive/` | Earlier experiments, kept for the case-study story |
+
+When building or changing a screen, look at the matching wireframe in `design/wireframes/` first.
+
+## Open product decisions (Troy decides)
+
+- **Energy model**: Spark uses 10 / 30. The September experiment (`archive/2026-09-energy-card/`) used Like 1, Peer Challenge 2, Intro Note 3. Unresolved which is final.
+- Where the case study itself lives (not in this repo yet).
+
+## Known cleanup
+
+- README says energy returns every minute; code and product-states say 30 minutes.
+- Leftover "Learning Stage" wording (renamed Exploring), incl. `learningStageQueue` and `simulateIncomingLike`; unused `LikesView` still charges 10 to reciprocate (real flow charges 0).
+- Unused code still in the tree: the swipe deck (`SwipeDeck`, `SwipeCard`, `CardDeck`, `src/swipe.ts`), the Unsplash discovery deck, photos in `assets/profiles/`, and the DiceBear dependency (live portraits are JPGs in `assets/portraits/`).
+
+## Working rules
+
+- Stack: Expo SDK 57, React Native, TypeScript (strict), Zustand, AsyncStorage. No Expo Router: screens switch inside `AppShell`.
+- Expo changes every SDK release: check https://docs.expo.dev/versions/v57.0.0/ (or https://docs.expo.dev/llms.txt) before using an Expo or React Native API, rather than relying on memory.
+- Add packages with `npx expo install <package>` so versions match the SDK.
+- TypeScript: no `any`, no non-null assertions, no ts-ignore. Function components, one per file, named exports (`App.tsx` stays default).
+- Styles via `StyleSheet.create`, reusing existing colors and spacing.
+- Keep everything on the device: no network calls for people, likes, voice notes, or chats.
+
+## Commands
+
+```bash
+npm install         # install packages
+npm run web         # run in the browser
+npm start           # Expo dev server for phone (Expo Go) or simulator
+npm test            # 33 tests: energy, matching, demo state, navigation
+npm run typecheck   # TypeScript check
+```
+
+Before calling any change done: run `npm test` and `npm run typecheck`, then open the app (`npm run web`) and click through the changed flow and the screens around it, including empty and edge states.
