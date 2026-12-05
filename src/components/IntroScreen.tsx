@@ -25,7 +25,7 @@ export function IntroScreen() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.kicker}>Demo Intro</Text>
       <SketchFrame fill={colors.card} seed={2} style={styles.stretch}>
-        <Text style={styles.title}>Demo dating app to compliment case study</Text>
+        <Text style={styles.title}>Demo dating app to complement case study</Text>
         <Text style={styles.body}>
           {demoUser.name} is already on this phone. Paid features are unlocked. There is no account to create.
         </Text>
