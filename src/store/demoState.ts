@@ -31,7 +31,7 @@ export type DemoData = {
   randomSalt: number;
   lastChallengeIssuedTimestamp: number | null;
   incomingLikes: MockProfile[];
-  learningStageQueue: MockProfile[];
+  exploringQueue: MockProfile[];
   activeChats: ActiveChat[];
   verifiedUntil: Record<string, number>;
   revealedIds: string[];
@@ -109,7 +109,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     randomSalt: 1,
     lastChallengeIssuedTimestamp: null,
     incomingLikes: profilesByIds(seededIncomingIds),
-    learningStageQueue: profilesByIds(seededExploring.map((item) => item.id)),
+    exploringQueue: profilesByIds(seededExploring.map((item) => item.id)),
     activeChats: seededConnections.flatMap((item) => {
       const profile = getProfileById(item.id);
       return profile
@@ -208,11 +208,11 @@ function withoutExploration(data: DemoData, profileId: string): Record<string, E
 
 function withoutProfile(data: DemoData, profileId: string): Pick<
   DemoData,
-  'incomingLikes' | 'learningStageQueue'
+  'incomingLikes' | 'exploringQueue'
 > {
   return {
     incomingLikes: data.incomingLikes.filter((profile) => profile.id !== profileId),
-    learningStageQueue: data.learningStageQueue.filter((profile) => profile.id !== profileId),
+    exploringQueue: data.exploringQueue.filter((profile) => profile.id !== profileId),
   };
 }
 
@@ -241,7 +241,7 @@ function connect(
   return {
     data: {
       ...data,
-      learningStageQueue: [...data.learningStageQueue, profile],
+      exploringQueue: [...data.exploringQueue, profile],
       explorations: {
         ...data.explorations,
         [profile.id]: theyAsked ? { ...freshExploration, activity, proposedBy: 'them' } : freshExploration,
@@ -316,14 +316,14 @@ export function passIncoming(data: DemoData, profileId: string): Step {
 }
 
 export function disallowDM(data: DemoData, profileId: string): Step {
-  const profile = data.learningStageQueue.find((item) => item.id === profileId);
+  const profile = data.exploringQueue.find((item) => item.id === profileId);
   if (!profile) {
     return { data, ok: false, message: 'They are not in Exploring.' };
   }
   return {
     data: {
       ...data,
-      learningStageQueue: data.learningStageQueue.filter((item) => item.id !== profileId),
+      exploringQueue: data.exploringQueue.filter((item) => item.id !== profileId),
       connectionIntents: Object.fromEntries(
         Object.entries(data.connectionIntents).filter(([id]) => id !== profileId),
       ),
@@ -351,14 +351,14 @@ function openChat(profile: MockProfile, userName: string, now: number): ActiveCh
 }
 
 export function allowDM(data: DemoData, profileId: string, now: number): Step {
-  const profile = data.learningStageQueue.find((item) => item.id === profileId);
+  const profile = data.exploringQueue.find((item) => item.id === profileId);
   if (!profile) {
     return { data, ok: false, message: 'They are not in Exploring.' };
   }
   return {
     data: {
       ...data,
-      learningStageQueue: data.learningStageQueue.filter((item) => item.id !== profileId),
+      exploringQueue: data.exploringQueue.filter((item) => item.id !== profileId),
       activeChats: [...data.activeChats, openChat(profile, data.userName, now)],
       explorations: withoutExploration(data, profileId),
     },
@@ -458,7 +458,7 @@ export function photosRevealed(data: DemoData, profileId: string): boolean {
 export function discoverProfiles(data: DemoData, now = Date.now()): MockProfile[] {
   const busy = [
     ...data.incomingLikes.map((profile) => profile.id),
-    ...data.learningStageQueue.map((profile) => profile.id),
+    ...data.exploringQueue.map((profile) => profile.id),
     ...data.activeChats.map((chat) => chat.profile.id),
     ...data.blockedIds,
   ];
@@ -493,7 +493,7 @@ export function blockProfile(data: DemoData, profileId: string): Step {
       ...data,
       blockedIds: data.blockedIds.includes(profileId) ? data.blockedIds : [...data.blockedIds, profileId],
       incomingLikes: data.incomingLikes.filter((item) => item.id !== profileId),
-      learningStageQueue: data.learningStageQueue.filter((item) => item.id !== profileId),
+      exploringQueue: data.exploringQueue.filter((item) => item.id !== profileId),
       activeChats: data.activeChats.filter((chat) => chat.profile.id !== profileId),
       explorations: withoutExploration(data, profileId),
       viewingProfileId: null,
@@ -508,14 +508,14 @@ export function connectWithIntent(data: DemoData, profileId: string, intent: Con
   if (!profile) {
     return { data, ok: false, message: 'That profile is not in the local deck.' };
   }
-  const already = data.learningStageQueue.some((item) => item.id === profileId);
+  const already = data.exploringQueue.some((item) => item.id === profileId);
   return {
     data: {
       ...data,
       ...withoutProfile(data, profileId),
-      learningStageQueue: already
-        ? data.learningStageQueue
-        : [...data.learningStageQueue.filter((item) => item.id !== profileId), profile],
+      exploringQueue: already
+        ? data.exploringQueue
+        : [...data.exploringQueue.filter((item) => item.id !== profileId), profile],
       connectionIntents: { ...data.connectionIntents, [profileId]: intent },
       explorations: { ...data.explorations, [profileId]: data.explorations[profileId] ?? freshExploration },
       activeScreen: 'LikesHub',
@@ -537,7 +537,7 @@ export function simulateIncomingLike(data: DemoData, now: number): Step {
   }
   const busy = new Set([
     ...data.incomingLikes.map((profile) => profile.id),
-    ...data.learningStageQueue.map((profile) => profile.id),
+    ...data.exploringQueue.map((profile) => profile.id),
     ...data.activeChats.map((chat) => chat.profile.id),
   ]);
   const profile = mockProfiles.find(
@@ -589,11 +589,11 @@ export function isYourTurn(data: DemoData, profileId: string): boolean {
 }
 
 export function yourTurnIds(data: DemoData): string[] {
-  return data.learningStageQueue.filter((profile) => isYourTurn(data, profile.id)).map((profile) => profile.id);
+  return data.exploringQueue.filter((profile) => isYourTurn(data, profile.id)).map((profile) => profile.id);
 }
 
 export function finishRound(data: DemoData, profileId: string, activity: ExploreActivity): DemoData {
-  if (!data.learningStageQueue.some((item) => item.id === profileId)) {
+  if (!data.exploringQueue.some((item) => item.id === profileId)) {
     return data;
   }
   const exploration = explorationFor(data, profileId);
@@ -619,7 +619,7 @@ export function connectFromExploring(data: DemoData, profileId: string, intent: 
   if (!opened.ok) {
     return opened;
   }
-  const profile = data.learningStageQueue.find((item) => item.id === profileId);
+  const profile = data.exploringQueue.find((item) => item.id === profileId);
   const first = profile?.name.split(' ')[0] ?? 'them';
   return {
     data: { ...opened.data, connectionIntents: { ...opened.data.connectionIntents, [profileId]: intent } },
@@ -670,7 +670,7 @@ export function hubNews(data: DemoData): HubNews {
   return {
     newLikes: data.incomingLikes.filter((profile) => !seen || !seen.likes.includes(profile.id)),
     waitingLikes: data.incomingLikes.length,
-    turns: data.learningStageQueue.filter((profile) => turnSet.has(profile.id)),
+    turns: data.exploringQueue.filter((profile) => turnSet.has(profile.id)),
     newTurns: current.turns.filter((id) => !seen || !seen.turns.includes(id)).length,
     replies,
     newReplies: current.messages.filter((id) => !seen || !seen.messages.includes(id)).length,

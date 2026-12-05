@@ -22,7 +22,7 @@ export function ExploringList({ onOpen }: Props) {
   const styles = useStyles();
   const data = useAppStore();
   const [filter, setFilter] = useState<Filter>('Everyone');
-  const people = data.learningStageQueue.filter((person) => filter === 'Everyone' || Boolean(person.vibe));
+  const people = data.exploringQueue.filter((person) => filter === 'Everyone' || Boolean(person.vibe));
   const yourTurn = people.filter((person) => isYourTurn(data, person.id));
   const startable = people.filter((person) => !isYourTurn(data, person.id));
 
@@ -71,7 +71,7 @@ export function ExploringList({ onOpen }: Props) {
         </View>
       ) : null}
       <FilterRow options={filters} value={filter} onChange={setFilter} />
-      {data.learningStageQueue.length === 0 ? (
+      {data.exploringQueue.length === 0 ? (
         <Text style={styles.empty}>
           Nobody's here yet. Say Yeah to someone in Interested, or like someone from a search style.
         </Text>

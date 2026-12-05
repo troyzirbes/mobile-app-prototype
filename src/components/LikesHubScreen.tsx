@@ -24,7 +24,7 @@ type Explore =
 export function LikesHubScreen() {
   const styles = useStyles();
   const tab = useAppStore((state) => state.activeLikesTab);
-  const queue = useAppStore((state) => state.learningStageQueue);
+  const queue = useAppStore((state) => state.exploringQueue);
   const chats = useAppStore((state) => state.activeChats);
   const [explore, setExplore] = useState<Explore | null>(null);
   const [chatId, setChatId] = useState<string | null>(null);

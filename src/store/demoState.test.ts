@@ -36,7 +36,7 @@ describe('first download', () => {
       initial.incomingLikes.map((profile) => profile.id),
       seededIncomingIds,
     );
-    assert.equal(initial.learningStageQueue.length, 3);
+    assert.equal(initial.exploringQueue.length, 3);
     assert.deepEqual(initial.activeChats.map((chat) => chat.profile.id), ['sam-ellis']);
     assert.equal(isYourTurn(initial, 'theo-park'), true);
     assert.equal(isYourTurn(initial, 'jonah-reed'), false);
@@ -45,8 +45,8 @@ describe('first download', () => {
   });
 });
 
-describe('learning stage', () => {
-  it('moves a reciprocated like into learning and keeps messaging closed', () => {
+describe('exploring', () => {
+  it('moves a reciprocated like into Exploring and keeps messaging closed', () => {
     const initial = createInitialDemo(now);
     const incoming = initial.incomingLikes[0];
     assert.ok(incoming);
@@ -54,7 +54,7 @@ describe('learning stage', () => {
     assert.equal(step.ok, true);
     assert.equal(step.data.energyTokens, initial.energyTokens);
     assert.equal(step.data.activeChats.length, initial.activeChats.length);
-    assert.ok(step.data.learningStageQueue.some((profile) => profile.id === incoming.id));
+    assert.ok(step.data.exploringQueue.some((profile) => profile.id === incoming.id));
     // They liked you first, so they've already proposed an activity: it's your turn.
     assert.equal(isYourTurn(step.data, incoming.id), true);
     assert.equal(
@@ -69,18 +69,18 @@ describe('learning stage', () => {
     assert.equal(step.ok, true);
     assert.equal(step.data.energyTokens, initial.energyTokens - ENERGY_NOTE);
     assert.equal(step.data.activeChats.length, initial.activeChats.length);
-    assert.equal(step.data.learningStageQueue.some((profile) => profile.id === 'noa-kealoha'), true);
+    assert.equal(step.data.exploringQueue.some((profile) => profile.id === 'noa-kealoha'), true);
     // You reached out, so it's on you to start something.
     assert.equal(isYourTurn(step.data, 'noa-kealoha'), false);
   });
 
-  it('allows a chat only from the learning stage', () => {
+  it('allows a chat only from Exploring', () => {
     const initial = createInitialDemo(now);
     const liked = reciprocateLike(initial, 'jordan-hale', now);
     const opened = allowDM(liked.data, 'jordan-hale', now);
     assert.equal(opened.ok, true);
     assert.equal(opened.data.activeChats.length, initial.activeChats.length + 1);
-    assert.equal(opened.data.learningStageQueue.length, initial.learningStageQueue.length);
+    assert.equal(opened.data.exploringQueue.length, initial.exploringQueue.length);
   });
 
   it('disallow resets two people to strangers', () => {
@@ -88,7 +88,7 @@ describe('learning stage', () => {
     const liked = reciprocateLike(initial, 'andre-brooks', now);
     const cleared = disallowDM(liked.data, 'andre-brooks');
     assert.equal(cleared.ok, true);
-    assert.equal(cleared.data.learningStageQueue.length, initial.learningStageQueue.length);
+    assert.equal(cleared.data.exploringQueue.length, initial.exploringQueue.length);
     assert.equal(cleared.data.activeChats.length, initial.activeChats.length);
     assert.equal(cleared.data.explorations['andre-brooks'], undefined);
   });
@@ -160,18 +160,18 @@ describe('after a like', () => {
     const target = discoverProfiles({ ...base, activeTrack: 'Commonalities' })[0];
     assert.ok(target);
     const exploring = sendLike({ ...base, likePlusExploration: true }, target.id, null, now);
-    assert.ok(exploring.data.learningStageQueue.some((item) => item.id === target.id));
+    assert.ok(exploring.data.exploringQueue.some((item) => item.id === target.id));
     assert.equal(exploring.data.activeChats.length, base.activeChats.length);
 
     const direct = sendLike({ ...base, likePlusExploration: false }, target.id, null, now);
     assert.ok(direct.data.activeChats.some((chat) => chat.profile.id === target.id));
-    assert.ok(!direct.data.learningStageQueue.some((item) => item.id === target.id));
+    assert.ok(!direct.data.exploringQueue.some((item) => item.id === target.id));
   });
 
   it('Allow always opens a chat: there is no chat cap', () => {
     const base = createInitialDemo(now);
     const people = discoverProfiles({ ...base, activeTrack: 'Commonalities' }).slice(0, 4);
-    let data = { ...base, learningStageQueue: people };
+    let data = { ...base, exploringQueue: people };
     for (const person of people) {
       const step = allowDM(data, person.id, now);
       assert.equal(step.ok, true);

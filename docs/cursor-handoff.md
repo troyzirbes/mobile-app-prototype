@@ -64,6 +64,7 @@ The September experiment (`scarcity-dating-demo/dating-app-demo` on Cursor's ser
   - `.cursorrules` described the unused swipe deck and Unsplash discovery cards.
   - DiceBear still a dependency; live portraits are JPGs in `assets/portraits/`.
   - First swipe deck, Unsplash discovery deck, and photos in `assets/profiles/` are unused.
+  - Resolved Dec 5, 2026: Learning Stage leftovers renamed, `LikesView` deleted, and both decks moved to `archive/`.
   - 33 tests reported passing on PRs #7 and #8 (re-run by Claude on Dec 5: pass).
 
 ## 7. Continuing

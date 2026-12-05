@@ -17,4 +17,4 @@ npm install
 npm run web
 ```
 
-`npm start` opens the Expo dev server for a device or simulator. `npm test` checks the swipe rules, matching, and charisma rules. `npm run typecheck` runs the TypeScript compiler.
+`npm start` opens the Expo dev server for a device or simulator. `npm test` checks charisma, matching, Find your guild, Exploring, and navigation. `npm run typecheck` runs the TypeScript compiler.

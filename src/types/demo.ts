@@ -83,7 +83,7 @@ export type ActiveChat = {
 export type VibeStatus = {
   text: string;
   expiresAt: number;
-  audience: 'off' | 'learning';
+  audience: 'off' | 'exploring';
 };
 
 

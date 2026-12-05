@@ -203,6 +203,16 @@ export const useAppStore = create<AppState>()(
     {
       name: STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
+      // Version 1 (Dec 5, 2026): "learningStageQueue" became "exploringQueue". Older saved demos carry over.
+      version: 1,
+      migrate: (persisted, version) => {
+        const saved: Record<string, unknown> = typeof persisted === 'object' && persisted !== null ? { ...persisted } : {};
+        if (version < 1 && 'learningStageQueue' in saved) {
+          saved.exploringQueue = saved.learningStageQueue;
+          delete saved.learningStageQueue;
+        }
+        return saved as Partial<AppState> as AppState;
+      },
       partialize: (state) => ({
         energyTokens: state.energyTokens,
         lastRegenTimestamp: state.lastRegenTimestamp,
@@ -214,7 +224,7 @@ export const useAppStore = create<AppState>()(
         randomSalt: state.randomSalt,
         lastChallengeIssuedTimestamp: state.lastChallengeIssuedTimestamp,
         incomingLikes: state.incomingLikes,
-        learningStageQueue: state.learningStageQueue,
+        exploringQueue: state.exploringQueue,
         activeChats: state.activeChats,
         verifiedUntil: state.verifiedUntil,
         revealedIds: state.revealedIds,

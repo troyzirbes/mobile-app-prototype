@@ -26,12 +26,11 @@ A local, on-device demo. No login, server, database, SMS, payments, photo upload
 | `src/store/` | App state (Zustand, saved with AsyncStorage) |
 | `src/data/` | Sample profiles and portraits; all adults, 21+ |
 | `src/navigation/` | Search tracks and the contextual bottom bar |
-| `src/copy.ts`, `src/sketch.ts` | On-screen text; hand-drawn "sketch" styling |
 | `design/wireframes/` | The 10 wireframe screens (01 Intro … 10 Likes & Connections) |
 | `design/dating-app.excalidraw` | Editable source of the wireframes (open at excalidraw.com) |
 | `design/dummy-profiles/`, `design/reference/` | Profile art and reference images |
 | `docs/cursor-handoff.md` | What Cursor knew when the project moved to Claude (Dec 5, 2026) |
-| `archive/` | Earlier experiments, kept for the case-study story |
+| `archive/` | Earlier experiments (energy card, swipe deck, discovery deck), kept for the case-study story; not type-checked |
 
 When building or changing a screen, look at the matching wireframe in `design/wireframes/` first.
 
@@ -41,8 +40,7 @@ When building or changing a screen, look at the matching wireframe in `design/wi
 
 ## Known cleanup
 
-- Leftover "Learning Stage" wording (renamed Exploring), incl. `learningStageQueue` and `simulateIncomingLike`; unused `LikesView` still charges 10 to reciprocate (real flow charges 0).
-- Unused code still in the tree: the swipe deck (`SwipeDeck`, `SwipeCard`, `CardDeck`, `src/swipe.ts`), the Unsplash discovery deck, and photos in `assets/profiles/` (live portraits are JPGs in `assets/portraits/`; anyone without one gets an original pixel-art sprite from `PixelSprite`).
+Nothing open. Cleared Dec 5, 2026: Learning Stage leftovers renamed to Exploring (the store field is now `exploringQueue`; saved demos migrate), superseded screens deleted, and the swipe and discovery decks (with the `assets/profiles/` photos) moved to `archive/`. Live portraits are JPGs in `assets/portraits/`; anyone without one gets an original pixel-art sprite from `PixelSprite`.
 
 ## Working rules
 
@@ -63,7 +61,7 @@ When building or changing a screen, look at the matching wireframe in `design/wi
 npm install         # install packages
 npm run web         # run in the browser
 npm start           # Expo dev server for phone (Expo Go) or simulator
-npm test            # 48 tests: charisma, matching, guild, demo state, exploring, navigation
+npm test            # 38 tests: charisma, matching, guild, demo state, exploring, navigation, search layout
 npm run typecheck   # TypeScript check
 ```
 
