@@ -9,9 +9,11 @@ Launch, and **Reset State**, open **Demo Intro**. The intro asks for a name, whi
 | | |
 | --- | --- |
 | Charisma | 8 of 10. One token returns every 30 minutes. |
-| Incoming likes | Jordan Hale and Andre Brooks, on Interested. Reciprocate costs 0. |
-| Exploring | Empty. |
-| Connections | Empty. |
+| Incoming likes | Jordan, Andre, Adrian, and Nico, on Interested. Yeah costs 0. |
+| Exploring | Theo and Miles (each proposed an activity, so it's your turn) and Jonah (start something). |
+| Connections | Sam, connected for Dates, with an unanswered message. |
+
+The seed is kept small on purpose: anyone liking you, in Exploring, or connected is out of the search styles, and every overlap region needs someone left in it.
 | Pacing | Off (opt-in). When on, up to 10 people can like you a day; more wait until tomorrow. Likes you send are limited only by charisma. |
 
 ## Navigation
@@ -21,9 +23,11 @@ The bottom bar changes with the screen. The section you are already in is left o
 | Screen | Bar |
 | --- | --- |
 | Intro | No contextual bar. The demo controls stay. |
-| Home, App Info | Profile, Likes & Connections, App Info |
+| Home, App Info | Profile, Likes & Connections (opens the hub), App Info |
 | Aesthetic, Commonalities, Activities, Adventure, Location | Home and the other four tracks |
-| My Profile, Likes & Connections | Home, Interested, Exploring, Connections |
+| My Profile, Likes & Connections | Home, Interested, Exploring, Connections, Profile |
+
+An icon glows gold when something is waiting there: likes on Interested, your turn on Exploring, an unanswered message on Connections. Likes & Connections on the Home bar glows if any of those do.
 
 Demo controls on every screen: +3 Charisma, −3 Charisma, Simulate Like, Reset State.
 
@@ -32,11 +36,33 @@ Demo controls on every screen: +3 Charisma, −3 Charisma, Simulate Like, Reset 
 | State | Meaning | How it starts | How it ends |
 | --- | --- | --- | --- |
 | Stranger | On a search track when age and identity match both ways. | Default. Also Disallow, Pass, or Skip. | Like, Like + intro, or an incoming like. |
-| Interested | They liked you. | First open seeds two. Simulate Like adds another local match. | Reciprocate moves them to Exploring and spends 0 charisma. Pass removes them. |
-| Exploring | Both people opted in. Messaging is closed. | A like or a like back while "After a like" is Exploring first, or an Adventure intent. | Allow opens a chat. Disallow returns to strangers. |
-| Connection | Messages are open. | Allow. | Close removes the chat. |
+| Interested | They liked you. | First open seeds four. Simulate Like adds another local match. | Yeah (reciprocate) moves them to Exploring and spends 0 charisma; they arrive having proposed an activity. Nope removes them. |
+| Exploring | Both people opted in. Messaging is closed. | A like or a like back while "After a like" is Exploring first, or an Adventure intent. | Connecting with an intent (Chat, Dates, IRL Friends) opens a chat. "Thanks, but not a fit right now" returns to strangers. |
+| Connection | Messages are open. | Connecting from Exploring. | End chat (tap twice) removes it. |
 
 A like from a search track costs 1. An intro note costs 3. Those are the only charisma spends for a relationship. Skip hides someone for 30 days. Block removes them on this device.
+
+## Likes & Connections (wireframe 10)
+
+| Screen | Wire | What it does |
+| --- | --- | --- |
+| Hub | 10a | "Welcome back, [name]. Here's what's buzzing:" One line each for Interested, Exploring, and Connections, saying what's new since your last visit. Each line opens that tab. |
+| Interested | 10ba | A grid of people who liked you, with Filters (Newest, Most in common, Free now). Tap a portrait to pick them, then Nope or Yeah. "See profile" opens them over the grid. |
+| Their profile | 10bb | The full profile, with Nope and Yeah in place of the usual actions. You return to the grid. |
+| Exploring | 10bc | "Your turn with" (they proposed something, or a round ended and you haven't decided) and "Start something with". Filters: Everyone, Online now. If After a like is Direct contact, a note says new likes skip Exploring. |
+| Let's explore | 10bd | Rules of engagement, then an activity to propose and Let's go! |
+| What do you think? | 10be | Propose another round, Thanks but not a fit, or connect with an intent. Something happen? holds Issue bot challenge (one a day) and Report & Block. |
+| Connections | 10c | Each connection with their intent, and chat, call, and note icons. Filters by intent. Call isn't in the demo and says so. The note is private and stays on the device. |
+
+Activities (all free, all on the device; the other person's answers are simulated):
+
+| Activity | How it plays |
+| --- | --- |
+| Speed Question Rounds | Only when they're online (they have a vibe set). Three questions, ten seconds each; running out counts as a pass. |
+| Read the Room | Four this-or-that rounds: pick yours, then guess theirs. Scores matches and right guesses. |
+| Never Have I Ever | Four statements: I have, or I haven't. |
+| Voice Q&A | Play one of their voice notes, then "record" an answer back (nothing is recorded). Reveals photos under Speed Running. |
+| Co-op Scene | The existing co-op scene. Reveals photos under Speed Running. |
 
 ## Search tracks
 

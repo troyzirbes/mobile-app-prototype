@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import type { AppScreen, ConnectIntent, DateRange, LikesTab, SearchTrack, StyleCategory, VibeStatus } from '../types/demo';
+import type { AppScreen, ConnectIntent, DateRange, ExploreActivity, LikesTab, SearchTrack, StyleCategory, VibeStatus } from '../types/demo';
 import {
   adjustEnergy,
   allowDM,
@@ -9,14 +9,18 @@ import {
   beginChallenge,
   blockProfile,
   closeChat,
+  connectFromExploring,
   connectWithIntent,
   createInitialDemo,
   disallowDM,
+  finishRound,
   grantVerified,
   markCoOpComplete,
+  markHubSeen,
   markVoiceHeard,
   passIncoming,
   reciprocateLike,
+  saveConnectionNote,
   sendLike,
   setPaidMember,
   simulateIncomingLike,
@@ -76,6 +80,11 @@ type Actions = {
   setTrackPicks: (track: SearchTrack, patch: Partial<TrackPicks>) => void;
   setGuildRequest: (request: string) => void;
   setStatusPlace: (statusPlace: StatusPlace, statusLandmark: string | null) => void;
+  finishRound: (profileId: string, activity: ExploreActivity) => void;
+  connectFromExploring: (profileId: string, intent: ConnectIntent) => void;
+  saveConnectionNote: (profileId: string, note: string) => void;
+  markHubSeen: () => void;
+  notify: (message: string) => void;
 };
 
 export type AppState = DemoData & Actions;
@@ -185,6 +194,11 @@ export const useAppStore = create<AppState>()(
         set({ ...createInitialDemo(), displaySize, reduceMotion, colorMode, statusMessage: 'Demo state restored.' });
       },
       setAccessibility: (patch) => set(patch),
+      finishRound: (profileId, activity) => set(finishRound(get(), profileId, activity)),
+      connectFromExploring: (profileId, intent) => set(apply(connectFromExploring(get(), profileId, intent, Date.now()))),
+      saveConnectionNote: (profileId, note) => set(saveConnectionNote(get(), profileId, note)),
+      markHubSeen: () => set(markHubSeen(get())),
+      notify: (statusMessage) => set({ statusMessage }),
     }),
     {
       name: STORAGE_KEY,
@@ -213,6 +227,9 @@ export const useAppStore = create<AppState>()(
         viewingProfileId: state.viewingProfileId,
         blockedIds: state.blockedIds,
         skippedUntil: state.skippedUntil,
+        explorations: state.explorations,
+        connectionNotes: state.connectionNotes,
+        hubSeen: state.hubSeen,
         pacingEnabled: state.pacingEnabled,
         likesReceivedDay: state.likesReceivedDay,
         likesReceivedCount: state.likesReceivedCount,

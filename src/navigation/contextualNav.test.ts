@@ -19,7 +19,7 @@ describe('contextualNav', () => {
   it('uses the likes bar on profile and the likes hub', () => {
     assert.deepEqual(
       contextualNav('LikesHub').map((item) => item.label),
-      ['Home', 'Interested', 'Exploring', 'Connections'],
+      ['Home', 'Interested', 'Exploring', 'Connections', 'Profile'],
     );
     assert.deepEqual(contextualNav('Profile'), contextualNav('LikesHub'));
   });

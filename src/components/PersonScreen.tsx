@@ -13,6 +13,7 @@ import { NoteModal } from './NoteModal';
 import { ProfileActionBar } from './ProfileActionBar';
 import { ProfileDetailsPanel } from './ProfileDetailsPanel';
 import { ProfilePhotos } from './ProfilePhotos';
+import { ReplyBar } from './ReplyBar';
 import { ReportModal } from './ReportModal';
 
 const TAB = 22;
@@ -38,6 +39,8 @@ export function PersonScreen() {
   const firstName = profile.name.split(' ')[0] ?? profile.name;
   const shared = profile.interests.filter((interest) => demoUser.interests.includes(interest));
   const hidden = !photosRevealed(data, profile.id);
+  // Opened from Interested (wireframe 10bb): they already liked you, so the choice is Nope or Yeah.
+  const incoming = data.incomingLikes.some((item) => item.id === profile.id);
   const verified = (data.verifiedUntil[profile.id] ?? 0) > Date.now();
   const panelWidth = Math.round(card.width * 0.88);
   const travel = Math.max(panelWidth - TAB, 1);
@@ -122,18 +125,32 @@ export function PersonScreen() {
           </Pressable>
         </View>
       </View>
-      <ProfileActionBar
-        firstName={firstName}
-        onHome={() => data.goTo('Home')}
-        onLike={() => {
-          if (data.sendLike(profile.id, null)) {
+      {incoming ? (
+        <ReplyBar
+          firstName={firstName}
+          onNope={() => {
+            data.passIncoming(profile.id);
             data.closePerson();
-          }
-        }}
-        onIntro={() => setNoteOpen(true)}
-        onSkip={() => data.skipProfile(profile.id)}
-        onReport={() => setReportOpen(true)}
-      />
+          }}
+          onYeah={() => {
+            data.reciprocateLike(profile.id);
+            data.closePerson();
+          }}
+        />
+      ) : (
+        <ProfileActionBar
+          firstName={firstName}
+          onHome={() => data.goTo('Home')}
+          onLike={() => {
+            if (data.sendLike(profile.id, null)) {
+              data.closePerson();
+            }
+          }}
+          onIntro={() => setNoteOpen(true)}
+          onSkip={() => data.skipProfile(profile.id)}
+          onReport={() => setReportOpen(true)}
+        />
+      )}
       <NoteModal
         name={noteOpen ? firstName : null}
         onClose={() => setNoteOpen(false)}

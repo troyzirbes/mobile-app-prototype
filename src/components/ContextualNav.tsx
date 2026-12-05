@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { contextualNav, type NavItem } from '../navigation/contextualNav';
+import { chatNeedsReply, yourTurnIds } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
@@ -30,7 +31,26 @@ export function ContextualNav() {
   const screen = useAppStore((state) => state.activeScreen);
   const likesTab = useAppStore((state) => state.activeLikesTab);
   const goTo = useAppStore((state) => state.goTo);
+  const likesWaiting = useAppStore((state) => state.incomingLikes.length > 0);
+  const turnWaiting = useAppStore((state) => yourTurnIds(state).length > 0);
+  const replyWaiting = useAppStore((state) => state.activeChats.some(chatNeedsReply));
   const items = contextualNav(screen);
+  // Wireframe 10a: an icon glows when there's something waiting for you there.
+  const glows = (item: NavItem): boolean => {
+    if (item.screen !== 'LikesHub') {
+      return false;
+    }
+    if (item.likesTab === 'Interested') {
+      return likesWaiting;
+    }
+    if (item.likesTab === 'Exploring') {
+      return turnWaiting;
+    }
+    if (item.likesTab === 'Connections') {
+      return replyWaiting;
+    }
+    return likesWaiting || turnWaiting || replyWaiting;
+  };
   if (items.length === 0) {
     return null;
   }
@@ -41,15 +61,17 @@ export function ContextualNav() {
           (item.screen === 'AppInfo' && screen === 'AppInfo') ||
           (item.screen === 'Profile' && screen === 'Profile') ||
           (item.likesTab !== undefined && screen === 'LikesHub' && item.likesTab === likesTab);
+        const glow = glows(item);
         return (
           <Pressable
             key={item.label}
             accessibilityRole="button"
+            accessibilityLabel={glow ? `${item.label}, something is waiting` : item.label}
             accessibilityState={{ selected }}
             onPress={() => goTo(item.screen, item.likesTab)}
             style={styles.item}
           >
-            <View style={[styles.iconWrap, selected && styles.iconOn]}>
+            <View style={[styles.iconWrap, glow && styles.iconGlow, selected && styles.iconOn]}>
               <NavIcon name={iconFor(item)} selected={selected} />
             </View>
             <Text style={[styles.label, selected && styles.labelOn]}>{item.label}</Text>
@@ -82,6 +104,16 @@ const useStyles = makeStyles(({ colors }) =>
     height: 32,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  iconGlow: {
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.goldCore,
+    backgroundColor: 'rgba(251, 201, 89, 0.18)',
+    shadowColor: colors.goldLight,
+    shadowOpacity: 0.9,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 0 },
   },
   iconOn: {
     borderRadius: 16,

@@ -1,5 +1,5 @@
 import { localTones } from '../audio/localTone';
-import type { DemoUser, MockProfile } from '../types/demo';
+import type { ConnectIntent, DemoUser, ExploreActivity, MockProfile } from '../types/demo';
 
 export const demoUser: DemoUser = {
   id: 'demo-user',
@@ -491,4 +491,17 @@ export function getProfileById(id: string): MockProfile | undefined {
   return mockProfiles.find((profile) => profile.id === id);
 }
 
-export const seededIncomingIds = ['jordan-hale', 'andre-brooks'];
+// Kept small so every search style still has people in each region.
+export const seededIncomingIds = ['jordan-hale', 'andre-brooks', 'adrian-cole', 'nico-alvarez'];
+
+// People already in Exploring when the demo starts. Theo and Miles have proposed something, so it's your turn.
+export const seededExploring: Array<{ id: string; activity: ExploreActivity | null }> = [
+  { id: 'theo-park', activity: 'guess' },
+  { id: 'miles-grant', activity: 'never' },
+  { id: 'jonah-reed', activity: null },
+];
+
+// Connections when the demo starts, with the intent you both picked and their last message.
+export const seededConnections: Array<{ id: string; intent: ConnectIntent; message: string }> = [
+  { id: 'sam-ellis', intent: 'Dates', message: 'Still up for the river walk on Thursday?' },
+];

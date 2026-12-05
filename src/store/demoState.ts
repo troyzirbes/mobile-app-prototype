@@ -1,9 +1,11 @@
-import { demoUser, getProfileById, mockProfiles, seededIncomingIds } from '../data/mockData';
+import { demoUser, getProfileById, mockProfiles, seededConnections, seededExploring, seededIncomingIds } from '../data/mockData';
 import type {
   ActiveChat,
   AppScreen,
   ConnectIntent,
   DateRange,
+  Exploration,
+  ExploreActivity,
   LikesTab,
   MockProfile,
   SearchTrack,
@@ -11,7 +13,7 @@ import type {
   VibeStatus,
 } from '../types/demo';
 import { applyRegen, DAY_MS, ENERGY_LIKE, ENERGY_NOTE, maxEnergy } from './energy';
-import { filterProfilesForTrack, isMutualMatch } from './matching';
+import { filterProfilesForTrack, hashString, isMutualMatch } from './matching';
 
 // Accessibility: Display size zooms the whole app; Reduce motion turns off sliding and gliding.
 export type DisplaySize = 'default' | 'larger' | 'largest';
@@ -65,7 +67,15 @@ export type DemoData = {
   colorMode: ColorChoice;
   statusPlace: StatusPlace;
   statusLandmark: string | null;
+  // Exploring: what each person and you are playing, and whose turn it is.
+  explorations: Record<string, Exploration>;
+  // Private notes you keep about a connection. Only you see them.
+  connectionNotes: Record<string, string>;
+  // What the hub had already told you about, so "Here's what's buzzing" shows only what's new.
+  hubSeen: HubSeen | null;
 };
+
+export type HubSeen = { likes: string[]; turns: string[]; messages: string[] };
 
 export type StatusPlace = 'none' | 'approx' | 'landmark';
 
@@ -99,8 +109,19 @@ export function createInitialDemo(now = Date.now()): DemoData {
     randomSalt: 1,
     lastChallengeIssuedTimestamp: null,
     incomingLikes: profilesByIds(seededIncomingIds),
-    learningStageQueue: [],
-    activeChats: [],
+    learningStageQueue: profilesByIds(seededExploring.map((item) => item.id)),
+    activeChats: seededConnections.flatMap((item) => {
+      const profile = getProfileById(item.id);
+      return profile
+        ? [
+            {
+              id: `chat-${profile.id}`,
+              profile,
+              messages: [{ id: `m-${profile.id}-seed`, from: 'them' as const, text: item.message, at: now }],
+            },
+          ]
+        : [];
+    }),
     verifiedUntil: {},
     revealedIds: [],
     blindAudition: false,
@@ -124,7 +145,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     voiceIntroSaved: false,
     locationStatus: '',
     locationLocalOnly: false,
-    connectionIntents: {},
+    connectionIntents: Object.fromEntries(seededConnections.map((item) => [item.id, item.intent])),
     userName: '',
     trackPicks: {},
     guildRequest: '',
@@ -133,6 +154,14 @@ export function createInitialDemo(now = Date.now()): DemoData {
     colorMode: 'standard',
     statusPlace: 'approx',
     statusLandmark: null,
+    explorations: Object.fromEntries(
+      seededExploring.map((item) => [
+        item.id,
+        { activity: item.activity, proposedBy: item.activity ? 'them' : null, rounds: 0, decide: false },
+      ]),
+    ),
+    connectionNotes: {},
+    hubSeen: null,
   };
 }
 
@@ -171,6 +200,12 @@ export function adjustEnergy(data: DemoData, delta: number, now: number): DemoDa
   };
 }
 
+const freshExploration: Exploration = { activity: null, proposedBy: null, rounds: 0, decide: false };
+
+function withoutExploration(data: DemoData, profileId: string): Record<string, Exploration> {
+  return Object.fromEntries(Object.entries(data.explorations).filter(([id]) => id !== profileId));
+}
+
 function withoutProfile(data: DemoData, profileId: string): Pick<
   DemoData,
   'incomingLikes' | 'learningStageQueue'
@@ -190,11 +225,30 @@ export function likesReceivedOnDay(data: DemoData, now: number): number {
 }
 
 // Where a new mutual interest lands: Exploring first, or straight into a chat with Direct contact.
-function connect(data: DemoData, profile: MockProfile, now: number): { data: DemoData; place: 'chat' | 'exploring' } {
+const theirOpeners: ExploreActivity[] = ['guess', 'never', 'voice'];
+
+// theyAsked: they liked you first, so when Exploring opens they've already proposed something.
+function connect(
+  data: DemoData,
+  profile: MockProfile,
+  now: number,
+  theyAsked = false,
+): { data: DemoData; place: 'chat' | 'exploring' } {
   if (!data.likePlusExploration) {
     return { data: { ...data, activeChats: [...data.activeChats, openChat(profile, data.userName, now)] }, place: 'chat' };
   }
-  return { data: { ...data, learningStageQueue: [...data.learningStageQueue, profile] }, place: 'exploring' };
+  const activity = theirOpeners[hashString(profile.id) % theirOpeners.length] ?? 'guess';
+  return {
+    data: {
+      ...data,
+      learningStageQueue: [...data.learningStageQueue, profile],
+      explorations: {
+        ...data.explorations,
+        [profile.id]: theyAsked ? { ...freshExploration, activity, proposedBy: 'them' } : freshExploration,
+      },
+    },
+    place: 'exploring',
+  };
 }
 
 export function sendLike(data: DemoData, profileId: string, note: string | null, now: number): Step {
@@ -234,6 +288,7 @@ export function reciprocateLike(data: DemoData, profileId: string, now: number):
     { ...refreshed, incomingLikes: refreshed.incomingLikes.filter((item) => item.id !== profileId) },
     profile,
     now,
+    true,
   );
   return {
     data: joined.data,
@@ -272,6 +327,7 @@ export function disallowDM(data: DemoData, profileId: string): Step {
       connectionIntents: Object.fromEntries(
         Object.entries(data.connectionIntents).filter(([id]) => id !== profileId),
       ),
+      explorations: withoutExploration(data, profileId),
     },
     ok: true,
     message: `You and ${profile.name} are strangers again.`,
@@ -304,6 +360,7 @@ export function allowDM(data: DemoData, profileId: string, now: number): Step {
       ...data,
       learningStageQueue: data.learningStageQueue.filter((item) => item.id !== profileId),
       activeChats: [...data.activeChats, openChat(profile, data.userName, now)],
+      explorations: withoutExploration(data, profileId),
     },
     ok: true,
     message: `Chat with ${profile.name} is open.`,
@@ -438,6 +495,7 @@ export function blockProfile(data: DemoData, profileId: string): Step {
       incomingLikes: data.incomingLikes.filter((item) => item.id !== profileId),
       learningStageQueue: data.learningStageQueue.filter((item) => item.id !== profileId),
       activeChats: data.activeChats.filter((chat) => chat.profile.id !== profileId),
+      explorations: withoutExploration(data, profileId),
       viewingProfileId: null,
     },
     ok: true,
@@ -459,6 +517,7 @@ export function connectWithIntent(data: DemoData, profileId: string, intent: Con
         ? data.learningStageQueue
         : [...data.learningStageQueue.filter((item) => item.id !== profileId), profile],
       connectionIntents: { ...data.connectionIntents, [profileId]: intent },
+      explorations: { ...data.explorations, [profileId]: data.explorations[profileId] ?? freshExploration },
       activeScreen: 'LikesHub',
       activeLikesTab: 'Exploring',
       viewingProfileId: null,
@@ -515,4 +574,109 @@ export function activeVibe(vibe: VibeStatus | null, now: number): VibeStatus | n
     return null;
   }
   return vibe;
+}
+
+// ---- Exploring (wireframes 10bc–10be) ----
+
+export function explorationFor(data: DemoData, profileId: string): Exploration {
+  return data.explorations[profileId] ?? freshExploration;
+}
+
+// It's your turn when they proposed something, or a round ended and you haven't said what you think.
+export function isYourTurn(data: DemoData, profileId: string): boolean {
+  const exploration = explorationFor(data, profileId);
+  return exploration.proposedBy === 'them' || exploration.decide;
+}
+
+export function yourTurnIds(data: DemoData): string[] {
+  return data.learningStageQueue.filter((profile) => isYourTurn(data, profile.id)).map((profile) => profile.id);
+}
+
+export function finishRound(data: DemoData, profileId: string, activity: ExploreActivity): DemoData {
+  if (!data.learningStageQueue.some((item) => item.id === profileId)) {
+    return data;
+  }
+  const exploration = explorationFor(data, profileId);
+  const next: DemoData = {
+    ...data,
+    explorations: {
+      ...data.explorations,
+      [profileId]: { activity, proposedBy: null, rounds: exploration.rounds + 1, decide: true },
+    },
+  };
+  if (activity === 'voice') {
+    return markVoiceHeard(next, profileId);
+  }
+  if (activity === 'coop') {
+    return markCoOpComplete(next, profileId);
+  }
+  return next;
+}
+
+// "Let's make a connection with intent": opens the chat and remembers why you're both there.
+export function connectFromExploring(data: DemoData, profileId: string, intent: ConnectIntent, now: number): Step {
+  const opened = allowDM(data, profileId, now);
+  if (!opened.ok) {
+    return opened;
+  }
+  const profile = data.learningStageQueue.find((item) => item.id === profileId);
+  const first = profile?.name.split(' ')[0] ?? 'them';
+  return {
+    data: { ...opened.data, connectionIntents: { ...opened.data.connectionIntents, [profileId]: intent } },
+    ok: true,
+    message: `You and ${first} are connected for ${intent}. Your chat is in Connections.`,
+  };
+}
+
+export function saveConnectionNote(data: DemoData, profileId: string, note: string): DemoData {
+  const trimmed = note.trim();
+  const rest = Object.fromEntries(Object.entries(data.connectionNotes).filter(([id]) => id !== profileId));
+  return { ...data, connectionNotes: trimmed ? { ...rest, [profileId]: trimmed } : rest };
+}
+
+// ---- The hub (wireframe 10a) ----
+
+// A chat is waiting on you when the last message is theirs.
+export function chatNeedsReply(chat: ActiveChat): boolean {
+  return chat.messages[chat.messages.length - 1]?.from === 'them';
+}
+
+function hubNow(data: DemoData): HubSeen {
+  return {
+    likes: data.incomingLikes.map((profile) => profile.id),
+    turns: yourTurnIds(data),
+    messages: data.activeChats.flatMap((chat) => {
+      const last = chat.messages[chat.messages.length - 1];
+      return last && last.from === 'them' ? [last.id] : [];
+    }),
+  };
+}
+
+export type HubNews = {
+  newLikes: MockProfile[];
+  waitingLikes: number;
+  turns: MockProfile[];
+  newTurns: number;
+  replies: ActiveChat[];
+  newReplies: number;
+};
+
+// What's buzzing: everything waiting on you, and how much of it is new since your last visit.
+export function hubNews(data: DemoData): HubNews {
+  const seen = data.hubSeen;
+  const current = hubNow(data);
+  const turnSet = new Set(current.turns);
+  const replies = data.activeChats.filter(chatNeedsReply);
+  return {
+    newLikes: data.incomingLikes.filter((profile) => !seen || !seen.likes.includes(profile.id)),
+    waitingLikes: data.incomingLikes.length,
+    turns: data.learningStageQueue.filter((profile) => turnSet.has(profile.id)),
+    newTurns: current.turns.filter((id) => !seen || !seen.turns.includes(id)).length,
+    replies,
+    newReplies: current.messages.filter((id) => !seen || !seen.messages.includes(id)).length,
+  };
+}
+
+export function markHubSeen(data: DemoData): DemoData {
+  return { ...data, hubSeen: hubNow(data) };
 }

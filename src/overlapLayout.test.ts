@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { demoUser, mockProfiles, seededIncomingIds } from './data/mockData.ts';
+import { demoUser, mockProfiles, seededConnections, seededExploring, seededIncomingIds } from './data/mockData.ts';
 import { MARKER, PORTRAIT, inRegion, layoutVenn, type CircleLayout, type Membership } from './overlapLayout.ts';
 import { isMutualMatch, profileStyles } from './store/matching.ts';
 import type { MockProfile } from './types/demo.ts';
@@ -97,8 +97,14 @@ describe('layoutVenn', () => {
   });
 
   it('places a person in every region for the doubled multi-select decks', () => {
+    // Anyone already liking you, in Exploring, or connected is out of the search decks.
+    const seededBusy = [
+      ...seededIncomingIds,
+      ...seededExploring.map((item) => item.id),
+      ...seededConnections.map((item) => item.id),
+    ];
     const deck = mockProfiles.filter(
-      (profile) => isMutualMatch(demoUser, profile) && !profile.isExplorer && !seededIncomingIds.includes(profile.id),
+      (profile) => isMutualMatch(demoUser, profile) && !profile.isExplorer && !seededBusy.includes(profile.id),
     );
     const selections: { tags: string[]; memberOf: (profile: MockProfile, tag: string) => boolean }[] = [
       {

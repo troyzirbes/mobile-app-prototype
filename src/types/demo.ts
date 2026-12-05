@@ -16,7 +16,19 @@ export type SearchTrack =
 
 export type AppScreen = 'Intro' | 'Home' | SearchTrack | 'Profile' | 'LikesHub' | 'AppInfo';
 
-export type LikesTab = 'Interested' | 'Exploring' | 'Connections';
+export type LikesTab = 'Buzz' | 'Interested' | 'Exploring' | 'Connections';
+
+// Exploring activities (wireframe 10bd). Speed rounds need you both online.
+export type ExploreActivity = 'speed' | 'guess' | 'never' | 'voice' | 'coop';
+
+export type Exploration = {
+  // The activity on the table: proposed by them (your turn) or the last one played.
+  activity: ExploreActivity | null;
+  proposedBy: 'you' | 'them' | null;
+  rounds: number;
+  // A round finished and you haven't said what you think yet (wireframe 10be).
+  decide: boolean;
+};
 
 export type ConnectIntent = 'Chat' | 'Dates' | 'IRL Friends';
 

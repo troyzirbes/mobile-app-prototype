@@ -16,7 +16,7 @@ export function contextualNav(screen: AppScreen): NavItem[] {
   if (screen === 'Home' || screen === 'AppInfo') {
     return [
       { label: 'Profile', screen: 'Profile' },
-      { label: 'Likes & Connections', screen: 'LikesHub', likesTab: 'Interested' },
+      { label: 'Likes & Connections', screen: 'LikesHub', likesTab: 'Buzz' },
       { label: 'App Info', screen: 'AppInfo' },
     ];
   }
@@ -26,6 +26,7 @@ export function contextualNav(screen: AppScreen): NavItem[] {
       { label: 'Interested', screen: 'LikesHub', likesTab: 'Interested' },
       { label: 'Exploring', screen: 'LikesHub', likesTab: 'Exploring' },
       { label: 'Connections', screen: 'LikesHub', likesTab: 'Connections' },
+      { label: 'Profile', screen: 'Profile' },
     ];
   }
   return [
