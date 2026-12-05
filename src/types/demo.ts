@@ -80,12 +80,6 @@ export type ActiveChat = {
   messages: ChatMessage[];
 };
 
-export type VibeStatus = {
-  text: string;
-  expiresAt: number;
-  audience: 'off' | 'exploring';
-};
-
 
 export type DateRange = {
   startDate: string | null;

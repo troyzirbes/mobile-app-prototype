@@ -10,7 +10,6 @@ import type {
   MockProfile,
   SearchTrack,
   StyleCategory,
-  VibeStatus,
 } from '../types/demo';
 import { applyRegen, DAY_MS, ENERGY_LIKE, ENERGY_NOTE, maxEnergy } from './energy';
 import { filterProfilesForTrack, hashString, isMutualMatch } from './matching';
@@ -38,7 +37,6 @@ export type DemoData = {
   blindAudition: boolean;
   voiceHeardIds: string[];
   coOpCompletedIds: string[];
-  vibe: VibeStatus | null;
   statusMessage: string | null;
   activeScreen: AppScreen;
   activeLikesTab: LikesTab;
@@ -127,7 +125,6 @@ export function createInitialDemo(now = Date.now()): DemoData {
     blindAudition: false,
     voiceHeardIds: [],
     coOpCompletedIds: [],
-    vibe: null,
     statusMessage: null,
     activeScreen: 'Intro',
     activeLikesTab: 'Interested',
@@ -569,12 +566,6 @@ export function setPaidMember(data: DemoData, isPaidMember: boolean, now: number
   };
 }
 
-export function activeVibe(vibe: VibeStatus | null, now: number): VibeStatus | null {
-  if (!vibe || vibe.audience === 'off' || vibe.expiresAt <= now) {
-    return null;
-  }
-  return vibe;
-}
 
 // ---- Exploring (wireframes 10bc–10be) ----
 

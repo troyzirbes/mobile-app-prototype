@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import type { AppScreen, ConnectIntent, DateRange, ExploreActivity, LikesTab, SearchTrack, StyleCategory, VibeStatus } from '../types/demo';
+import type { AppScreen, ConnectIntent, DateRange, ExploreActivity, LikesTab, SearchTrack, StyleCategory } from '../types/demo';
 import {
   adjustEnergy,
   allowDM,
@@ -54,8 +54,6 @@ type Actions = {
   setExplorerDateRange: (range: DateRange | null) => void;
   reshuffleRandom: () => void;
   setPaidMember: (isPaidMember: boolean) => void;
-  setVibe: (text: string, hours: number, audience: VibeStatus['audience']) => void;
-  clearVibe: () => void;
   clearStatus: () => void;
   sendChat: (chatId: string, text: string) => void;
   receiveNpcReply: (chatId: string) => void;
@@ -126,16 +124,6 @@ export const useAppStore = create<AppState>()(
       setExplorerDateRange: (explorerDateRange) => set({ explorerDateRange }),
       reshuffleRandom: () => set({ randomSalt: get().randomSalt + 1 }),
       setPaidMember: (isPaidMember) => set(setPaidMember(get(), isPaidMember, Date.now())),
-      setVibe: (text, hours, audience) =>
-        set({
-          vibe: {
-            text: text.trim(),
-            expiresAt: Date.now() + hours * 60 * 60 * 1000,
-            audience,
-          },
-          statusMessage: audience === 'off' ? 'Vibe saved, and the map is off.' : 'Vibe is visible to people in Exploring.',
-        }),
-      clearVibe: () => set({ vibe: null, statusMessage: 'Vibe cleared.' }),
       clearStatus: () => set({ statusMessage: null }),
       sendChat: (chatId, text) => {
         const trimmed = text.trim();
@@ -204,12 +192,16 @@ export const useAppStore = create<AppState>()(
       name: STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
       // Version 1 (Dec 5, 2026): "learningStageQueue" became "exploringQueue". Older saved demos carry over.
-      version: 1,
+      // Version 2 (Dec 5, 2026): your own "vibe" status was removed (no screen set it).
+      version: 2,
       migrate: (persisted, version) => {
         const saved: Record<string, unknown> = typeof persisted === 'object' && persisted !== null ? { ...persisted } : {};
         if (version < 1 && 'learningStageQueue' in saved) {
           saved.exploringQueue = saved.learningStageQueue;
           delete saved.learningStageQueue;
+        }
+        if (version < 2) {
+          delete saved.vibe;
         }
         return saved as Partial<AppState> as AppState;
       },
@@ -231,7 +223,6 @@ export const useAppStore = create<AppState>()(
         blindAudition: state.blindAudition,
         voiceHeardIds: state.voiceHeardIds,
         coOpCompletedIds: state.coOpCompletedIds,
-        vibe: state.vibe,
         activeScreen: state.activeScreen,
         activeLikesTab: state.activeLikesTab,
         viewingProfileId: state.viewingProfileId,

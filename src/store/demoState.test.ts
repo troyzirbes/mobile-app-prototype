@@ -41,7 +41,6 @@ describe('first download', () => {
     assert.equal(isYourTurn(initial, 'theo-park'), true);
     assert.equal(isYourTurn(initial, 'jonah-reed'), false);
     assert.equal(initial.lastChallengeIssuedTimestamp, null);
-    assert.equal(initial.vibe, null);
   });
 });
 
