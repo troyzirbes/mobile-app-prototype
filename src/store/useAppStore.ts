@@ -12,7 +12,6 @@ import {
   connectWithIntent,
   createInitialDemo,
   disallowDM,
-  fillAttentionGate,
   grantVerified,
   markCoOpComplete,
   markVoiceHeard,
@@ -50,7 +49,6 @@ type Actions = {
   setAestheticStyle: (style: StyleCategory | 'All') => void;
   setExplorerDateRange: (range: DateRange | null) => void;
   reshuffleRandom: () => void;
-  setAttentionGate: (patch: Partial<DemoData['attentionGate']>) => void;
   setPaidMember: (isPaidMember: boolean) => void;
   setVibe: (text: string, hours: number, audience: VibeStatus['audience']) => void;
   clearVibe: () => void;
@@ -60,7 +58,6 @@ type Actions = {
   closeChat: (chatId: string) => void;
   addEnergy: (delta: number) => void;
   simulateIncomingLike: () => void;
-  fillAttentionGate: () => void;
   resetDemo: () => void;
   goTo: (screen: AppScreen, likesTab?: LikesTab) => void;
   openPerson: (profileId: string) => void;
@@ -118,8 +115,6 @@ export const useAppStore = create<AppState>()(
       setAestheticStyle: (aestheticStyle) => set({ aestheticStyle }),
       setExplorerDateRange: (explorerDateRange) => set({ explorerDateRange }),
       reshuffleRandom: () => set({ randomSalt: get().randomSalt + 1 }),
-      setAttentionGate: (patch) =>
-        set({ attentionGate: { ...get().attentionGate, ...patch } }),
       setPaidMember: (isPaidMember) => set(setPaidMember(get(), isPaidMember, Date.now())),
       setVibe: (text, hours, audience) =>
         set({
@@ -157,7 +152,6 @@ export const useAppStore = create<AppState>()(
       closeChat: (chatId) => set(closeChat(get(), chatId)),
       addEnergy: (delta) => set(adjustEnergy(get(), delta, Date.now())),
       simulateIncomingLike: () => set(apply(simulateIncomingLike(get()))),
-      fillAttentionGate: () => set(apply(fillAttentionGate(get(), Date.now()))),
       goTo: (screen, likesTab) =>
         set({
           activeScreen: screen,
@@ -196,7 +190,6 @@ export const useAppStore = create<AppState>()(
         lastRegenTimestamp: state.lastRegenTimestamp,
         isPaidMember: state.isPaidMember,
         isIncognito: state.isIncognito,
-        attentionGate: state.attentionGate,
         activeTrack: state.activeTrack,
         aestheticStyle: state.aestheticStyle,
         explorerDateRange: state.explorerDateRange,

@@ -8,18 +8,12 @@ export function InvisibleNotice() {
   const userName = useAppStore((state) => state.userName);
   const toggleIncognito = useAppStore((state) => state.toggleIncognito);
   const goTo = useAppStore((state) => state.goTo);
-  const capFull = useAppStore(
-    (state) => state.attentionGate.enabled && state.activeChats.length >= state.attentionGate.maxActiveChats,
-  );
 
   return (
     <View style={styles.wrap}>
       <Text style={styles.title}>You're invisible, {userName}</Text>
       <Text style={type.body}>Nobody can find you, and finding is off for you too.</Text>
       <Text style={type.bodySoft}>Likes, Exploring, and the chats you already have still work.</Text>
-      {capFull ? (
-        <Text style={type.bodySoft}>Your chat cap is full, so you went invisible to focus on the chats you have.</Text>
-      ) : null}
       <Pressable accessibilityRole="button" onPress={toggleIncognito} style={styles.primary}>
         <Text style={styles.primaryText}>Become visible</Text>
       </Pressable>

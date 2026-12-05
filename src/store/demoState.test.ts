@@ -6,7 +6,6 @@ import {
   createInitialDemo,
   disallowDM,
   discoverProfiles,
-  fillAttentionGate,
   reciprocateLike,
   sendLike,
 } from './demoState.ts';
@@ -23,11 +22,6 @@ describe('first download', () => {
     assert.equal(initial.isIncognito, false);
     assert.equal(initial.blindAudition, false);
     assert.equal(initial.activeTrack, 'Commonalities');
-    assert.deepEqual(initial.attentionGate, {
-      enabled: true,
-      maxActiveChats: 2,
-      autoToggleOnThreshold: true,
-    });
     assert.deepEqual(
       initial.incomingLikes.map((profile) => profile.id),
       ['jordan-hale', 'andre-brooks'],
@@ -83,24 +77,7 @@ describe('learning stage', () => {
   });
 });
 
-describe('attention gate and challenges', () => {
-  it('fills the chat cap and turns incognito on', () => {
-    const initial = createInitialDemo(now);
-    const filled = fillAttentionGate(initial, now);
-    assert.equal(filled.data.activeChats.length, initial.attentionGate.maxActiveChats);
-    assert.equal(filled.data.isIncognito, true);
-    const blocked = allowDM(
-      {
-        ...filled.data,
-        learningStageQueue: initial.incomingLikes,
-      },
-      'jordan-hale',
-      now,
-    );
-    assert.equal(blocked.ok, false);
-    assert.equal(blocked.data.activeChats.length, filled.data.activeChats.length);
-  });
-
+describe('challenges', () => {
   it('refuses a second challenge inside 24 hours', () => {
     const initial = createInitialDemo(now);
     const first = beginChallenge(initial, 'sam-ellis', now);
@@ -133,15 +110,17 @@ describe('after a like', () => {
     assert.ok(!direct.data.learningStageQueue.some((item) => item.id === target.id));
   });
 
-  it('Direct contact falls back to Exploring when the chat cap is full', () => {
+  it('Allow always opens a chat: there is no chat cap', () => {
     const base = createInitialDemo(now);
-    const [first, second] = discoverProfiles({ ...base, activeTrack: 'Commonalities' });
-    assert.ok(first && second);
-    const full = { ...base, likePlusExploration: false, attentionGate: { ...base.attentionGate, enabled: true, maxActiveChats: 1 } };
-    const one = sendLike({ ...full, activeChats: [] }, first.id, null, now);
-    const two = sendLike(one.data, second.id, null, now + 1);
-    assert.equal(two.data.activeChats.length, 1);
-    assert.ok(two.data.learningStageQueue.some((item) => item.id === second.id));
+    const people = discoverProfiles({ ...base, activeTrack: 'Commonalities' }).slice(0, 4);
+    let data = { ...base, learningStageQueue: people };
+    for (const person of people) {
+      const step = allowDM(data, person.id, now);
+      assert.equal(step.ok, true);
+      data = step.data;
+    }
+    assert.equal(data.activeChats.length, base.activeChats.length + people.length);
+    assert.equal(data.isIncognito, false);
   });
 });
 

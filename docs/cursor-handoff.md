@@ -26,7 +26,7 @@ Written by Cursor when the project moved to Claude Code. Kept as a record. Light
 | Screens rebuilt to match the wireframe (PRs #4, #6), then a sketch (PR #7). | PRs say they follow the wireframe and sketch notes. |
 | Residents and visitors never share a track. | product-states.md. |
 | Exploring before chat; Allow opens chat; Disallow returns both to strangers. | Intro screen and product-states.md. |
-| Chat cap of 2; a full cap turns Incognito on. | product-states.md. Why 2: unknown. |
+| Chat cap of 2; a full cap turns Incognito on. | product-states.md. Why 2: unknown. Removed Dec 5, 2026: not Troy's idea. |
 | Blind audition hides photos until a voice note or co-op is done. | product-states.md. |
 | Voice notes are synthesized tones (`src/audio/localTone.ts`). | Why not recordings: unknown. |
 | Stack: Expo SDK 57, React Native, TypeScript, Zustand, AsyncStorage. | Unknown. |

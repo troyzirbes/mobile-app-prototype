@@ -12,7 +12,6 @@ Launch, and **Reset State**, open **Demo Intro**. The intro asks for a name, whi
 | Incoming likes | Jordan Hale and Andre Brooks, on Interested. Reciprocate costs 0. |
 | Exploring | Empty. |
 | Connections | Empty. |
-| Attention gate | On, cap of 2. A full cap turns Invisible on. |
 | Daily likes | Cap of 10 for likes you send. |
 
 ## Navigation
@@ -34,8 +33,8 @@ Demo controls on every screen: +3 Charisma, −3 Charisma, Simulate Like, Reset 
 | --- | --- | --- | --- |
 | Stranger | On a search track when age and identity match both ways. | Default. Also Disallow, Pass, or Skip. | Like, Like + intro, or an incoming like. |
 | Interested | They liked you. | First open seeds two. Simulate Like adds another local match. | Reciprocate moves them to Exploring and spends 0 charisma. Pass removes them. |
-| Exploring | Both people opted in. Messaging is closed. | A like or a like back while "After a like" is Exploring first (or with Direct contact when the chat cap is full), or an Adventure intent. | Allow opens a chat when the cap has room. Disallow returns to strangers. |
-| Connection | Messages are open. | Allow. | Close removes the chat and frees a cap slot. |
+| Exploring | Both people opted in. Messaging is closed. | A like or a like back while "After a like" is Exploring first, or an Adventure intent. | Allow opens a chat. Disallow returns to strangers. |
+| Connection | Messages are open. | Allow. | Close removes the chat. |
 
 A like from a search track costs 1. An intro note costs 3. Those are the only charisma spends for a relationship. Skip hides someone for 30 days. Block removes them on this device.
 
@@ -56,11 +55,11 @@ Age and identity have to fit both people. Residents and Limited-Timers never sha
 
 On someone else's profile: Like · 1, Intro · 3, Skip 30 days, Block, voice notes, co-op, and Challenge authenticity. A challenge can start once every 24 hours. Passing adds Recently Verified for 24 hours. Starting the challenge uses that day even if time runs out.
 
-"After a like" is one choice, not two switches: **Exploring first** (default) puts both people in Exploring and chat waits for Allow; **Direct contact** opens a chat right away when the chat cap has room. Code: `likePlusExploration` (true = Exploring first).
+"After a like" is one choice, not two switches: **Exploring first** (default) puts both people in Exploring and chat waits for Allow; **Direct contact** opens a chat right away. Code: `likePlusExploration` (true = Exploring first).
 
-My Profile follows wireframe 9: **Profile** (photos, interests, details, voice intro), **Safety & Security** in groups (Mode opt-in: Adventure, Location · Like fatigue: max daily likes · Comfort: after a like, chat cap · Privacy: Speed Running, Invisibility Potion), then **Account** (Delete asks you to tap twice). There is no separate pause: the Invisibility Potion covers it. Each setting shows its options side by side and one line explaining the current choice.
+My Profile follows wireframe 9: **Profile** (photos, interests, details, voice intro), **Safety & Security** in groups (Mode opt-in: Adventure, Location · Like fatigue: max daily likes · Comfort: after a like · Privacy: Speed Running, Invisibility Potion), then **Account** (Delete asks you to tap twice). There is no separate pause: the Invisibility Potion covers it. Each setting shows its options side by side and one line explaining the current choice.
 
-On My Profile: bio, a voice intro saved locally, Adventure, Location, the daily like cap, the after-a-like choice (Exploring first or Direct contact), Speed Running, the Invisibility Potion, and the chat cap. Delete clears the device and returns to the intro.
+On My Profile: bio, a voice intro saved locally, Adventure, Location, the daily like cap, the after-a-like choice (Exploring first or Direct contact), Speed Running, and the Invisibility Potion. Delete clears the device and returns to the intro.
 
 Speed Running (called blind audition until Dec 5, 2026; `blindAudition` in the code) keeps photos as a placeholder until a voice note or co-op for that person is finished.
 
@@ -69,7 +68,7 @@ Speed Running (called blind audition until Dec 5, 2026; `blindAudition` in the c
 | Action | It waits when |
 | --- | --- |
 | Like or intro | Charisma is below the cost, you're invisible, or the daily like cap is used up. |
-| Allow | They are not in Exploring, or the chat cap is full. A full cap turns Invisible on and does not open the chat. |
+| Allow | They are not in Exploring. |
 | Challenge | One was started in the last 24 hours. |
 | Location Limited-Timers | No date window overlaps their trip. |
 
@@ -96,4 +95,8 @@ The text box under the mode wheel ("Or find your guild") turns a plain-language 
 
 ## Invisibility Potion
 
-The Invisibility Potion (the setting; while it's on you're **Invisible**; called Incognito until Dec 5, 2026; `isIncognito` in the code) works both ways: nobody can find you, and you can't find anyone. Home and all five search styles show "You're invisible" with **Become visible** and a link to Likes & Connections. Sending a like or intro note is refused. Reciprocating, Exploring, Allow, and existing chats still work. A full chat cap turns Invisible on.
+The Invisibility Potion (the setting; while it's on you're **Invisible**; called Incognito until Dec 5, 2026; `isIncognito` in the code) works both ways: nobody can find you, and you can't find anyone. Home and all five search styles show "You're invisible" with **Become visible** and a link to Likes & Connections. Sending a like or intro note is refused. Reciprocating, Exploring, Allow, and existing chats still work.
+
+## Removed: chat cap
+
+The chat cap ("attention gate": at most 2 open chats, and a full cap turned you invisible) was removed on Dec 5, 2026. Cursor added it; it wasn't in Troy's wireframes or case studies.

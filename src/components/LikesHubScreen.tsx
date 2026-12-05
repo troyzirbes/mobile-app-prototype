@@ -35,7 +35,7 @@ export function LikesHubScreen() {
             : 'People who liked you. Reciprocate is free and, with Direct contact, opens a chat.'
           : tab === 'Exploring'
             ? 'You both opted in. Questions, a game, voice, or a co-op scene happen before Allow.'
-            : 'Chats you allowed. Close one to free a slot on the attention gate.'}
+            : 'Chats you allowed. Close one whenever you like.'}
       </Text>
       {tab === 'Connections' ? (
         <ChatsView />

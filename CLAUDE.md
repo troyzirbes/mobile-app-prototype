@@ -10,7 +10,7 @@ A local, on-device demo. No login, server, database, SMS, payments, photo upload
 
 - **Charisma**: liking costs charisma, so attention is scarce (the project's working name was "scarcity dating"). It was called energy until Dec 5, 2026; the code still names it `energy` (`energyTokens`, `ENERGY_LIKE`). Keep numbers low and easy to understand. Current: 8 of 10 to start, like = 1, intro note = 3, reciprocate and skip = 0, one token back every 30 minutes, daily like cap 10.
 - **Five search styles** (tracks): Aesthetic, Commonalities, Activities, Adventure, Location.
-- **Relationship states**: Stranger → Interested → Exploring → Connection. Exploring comes before chat; Allow opens a chat, Disallow returns both people to strangers. Chat cap of 2.
+- **Relationship states**: Stranger → Interested → Exploring → Connection. Exploring comes before chat; Allow opens a chat, Disallow returns both people to strangers. No chat cap (removed Dec 5, 2026: Cursor added it, it wasn't in Troy's design).
 - **Limited-Timers**: people in town for a **Limited Time** (the brand name for travel dates). They never appear on the map, only in the Limited-Timers drawer during their dates. Don't call them "Explorers" (another company's term); the code still uses `isExplorer` / `explorerDates`. The **Exploring** relationship stage keeps its name (Troy's call, Dec 5, 2026): it describes a relationship, not a location, so it doesn't overlap with travelers.
 - **Find your guild**: on Home, type who you hope to meet and get the five best-fitting locals with reasons (`src/store/matchmaker.ts`, on-device word matching).
 - **Trust features**: Speed Running (photos hidden until a voice note or co-op; was "blind audition", still `blindAudition` in the code), challenge authenticity, and the **Invisibility Potion** (makes you Invisible; was Incognito; still `isIncognito` in the code): nobody can find you and you can't use finding (Home, search styles, likes from discovery); Likes & Connections still work.
@@ -61,7 +61,7 @@ When building or changing a screen, look at the matching wireframe in `design/wi
 npm install         # install packages
 npm run web         # run in the browser
 npm start           # Expo dev server for phone (Expo Go) or simulator
-npm test            # 43 tests: charisma, matching, guild, demo state, navigation
+npm test            # 42 tests: charisma, matching, guild, demo state, navigation
 npm run typecheck   # TypeScript check
 ```
 

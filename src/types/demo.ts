@@ -74,11 +74,6 @@ export type VibeStatus = {
   audience: 'off' | 'learning';
 };
 
-export type AttentionGate = {
-  enabled: boolean;
-  maxActiveChats: number;
-  autoToggleOnThreshold: boolean;
-};
 
 export type DateRange = {
   startDate: string | null;

@@ -30,29 +30,6 @@ export function YouView() {
         </Pressable>
       </View>
       <View style={styles.card}>
-        <Text style={styles.label}>Attention gate</Text>
-        <Text style={styles.help}>
-          {data.attentionGate.enabled ? 'On' : 'Off'} · max {data.attentionGate.maxActiveChats} chats · auto Invisible{' '}
-          {data.attentionGate.autoToggleOnThreshold ? 'on' : 'off'}
-        </Text>
-        <View style={styles.row}>
-          <Pressable accessibilityRole="button" onPress={() => data.setAttentionGate({ enabled: !data.attentionGate.enabled })} style={styles.secondary}>
-            <Text style={styles.secondaryText}>{data.attentionGate.enabled ? 'Disable cap' : 'Enable cap'}</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() =>
-              data.setAttentionGate({
-                maxActiveChats: data.attentionGate.maxActiveChats === 2 ? 1 : 2,
-              })
-            }
-            style={styles.secondary}
-          >
-            <Text style={styles.secondaryText}>Cap {data.attentionGate.maxActiveChats === 2 ? 1 : 2}</Text>
-          </Pressable>
-        </View>
-      </View>
-      <View style={styles.card}>
         <Text style={styles.label}>Privacy</Text>
         <Pressable accessibilityRole="button" onPress={() => data.toggleIncognito()} style={styles.secondary}>
           <Text style={styles.secondaryText}>{data.isIncognito ? 'Invisible is on' : 'Invisible is off'}</Text>

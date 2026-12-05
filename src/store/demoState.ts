@@ -2,7 +2,6 @@ import { demoUser, getProfileById, mockProfiles, seededIncomingIds } from '../da
 import type {
   ActiveChat,
   AppScreen,
-  AttentionGate,
   ConnectIntent,
   DateRange,
   LikesTab,
@@ -19,7 +18,6 @@ export type DemoData = {
   lastRegenTimestamp: number;
   isPaidMember: boolean;
   isIncognito: boolean;
-  attentionGate: AttentionGate;
   activeTrack: SearchTrack;
   aestheticStyle: StyleCategory | 'All';
   explorerDateRange: DateRange | null;
@@ -85,11 +83,6 @@ export function createInitialDemo(now = Date.now()): DemoData {
     lastRegenTimestamp: now,
     isPaidMember: true,
     isIncognito: false,
-    attentionGate: {
-      enabled: true,
-      maxActiveChats: 2,
-      autoToggleOnThreshold: true,
-    },
     activeTrack: 'Commonalities',
     aestheticStyle: 'All',
     explorerDateRange: null,
@@ -182,13 +175,9 @@ function likesSentOnDay(data: DemoData, now: number): number {
   return data.likesSentDay === dayKey(now) ? data.likesSentCount : 0;
 }
 
-function chatCapFull(data: DemoData): boolean {
-  return data.attentionGate.enabled && data.activeChats.length >= data.attentionGate.maxActiveChats;
-}
-
 // Where a new mutual interest lands: Exploring first, or straight into a chat with Direct contact.
 function connect(data: DemoData, profile: MockProfile, now: number): { data: DemoData; place: 'chat' | 'exploring' } {
-  if (!data.likePlusExploration && !chatCapFull(data)) {
+  if (!data.likePlusExploration) {
     return { data: { ...data, activeChats: [...data.activeChats, openChat(profile, data.userName, now)] }, place: 'chat' };
   }
   return { data: { ...data, learningStageQueue: [...data.learningStageQueue, profile] }, place: 'exploring' };
@@ -222,11 +211,9 @@ export function sendLike(data: DemoData, profileId: string, note: string | null,
     message:
       joined.place === 'chat'
         ? `Direct contact: your chat with ${first} is open.`
-        : spent.data.likePlusExploration
-          ? note
-            ? `Note sent to ${profile.name}. They are in Exploring, not a chat.`
-            : `${profile.name} is in Exploring. Messaging stays closed until you allow it.`
-          : `Your chat cap is full, so ${profile.name} waits in Exploring.`,
+        : note
+          ? `Note sent to ${profile.name}. They are in Exploring, not a chat.`
+          : `${profile.name} is in Exploring. Messaging stays closed until you allow it.`,
   };
 }
 
@@ -304,16 +291,6 @@ export function allowDM(data: DemoData, profileId: string, now: number): Step {
   const profile = data.learningStageQueue.find((item) => item.id === profileId);
   if (!profile) {
     return { data, ok: false, message: 'They are not in Exploring.' };
-  }
-  if (chatCapFull(data)) {
-    const incognito = data.attentionGate.autoToggleOnThreshold ? true : data.isIncognito;
-    return {
-      data: { ...data, isIncognito: incognito },
-      ok: false,
-      message: data.attentionGate.autoToggleOnThreshold
-        ? 'Your chat cap is full, so you went invisible. No chat opened.'
-        : 'The attention gate is full. Close a chat before allowing another.',
-    };
   }
   return {
     data: {
@@ -502,36 +479,6 @@ export function simulateIncomingLike(data: DemoData): Step {
     message: data.likePlusExploration
       ? `${profile.name} liked you. Liking them back opens Exploring, not a chat.`
       : `${profile.name} liked you. With Direct contact, liking them back opens a chat.`,
-  };
-}
-
-export function fillAttentionGate(data: DemoData, now: number): Step {
-  const chats = [...data.activeChats];
-  const used = new Set(chats.map((chat) => chat.profile.id));
-  const candidates = mockProfiles.filter(
-    (profile) => isMutualMatch(demoUser, profile) && !profile.isExplorer && !used.has(profile.id),
-  );
-  for (const profile of candidates) {
-    if (chats.length >= data.attentionGate.maxActiveChats) {
-      break;
-    }
-    chats.push(openChat(profile, data.userName, now));
-    used.add(profile.id);
-  }
-  const full = chats.length >= data.attentionGate.maxActiveChats;
-  const incognito = data.attentionGate.autoToggleOnThreshold && full ? true : data.isIncognito;
-  return {
-    data: {
-      ...data,
-      activeChats: chats,
-      incomingLikes: data.incomingLikes.filter((profile) => !used.has(profile.id)),
-      learningStageQueue: data.learningStageQueue.filter((profile) => !used.has(profile.id)),
-      isIncognito: incognito,
-    },
-    ok: full,
-    message: full
-      ? 'Your chat cap is full. You went invisible, and new chats stay closed.'
-      : 'Added demo chats, but the gate is not full yet.',
   };
 }
 

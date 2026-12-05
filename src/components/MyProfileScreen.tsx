@@ -20,7 +20,6 @@ export function MyProfileScreen() {
   const data = useAppStore();
   const [interests, setInterests] = useState<string[]>([...demoUser.interests]);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const cap = data.attentionGate.enabled ? data.attentionGate.maxActiveChats : 0;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -151,22 +150,7 @@ export function MyProfileScreen() {
             description={
               data.likePlusExploration
                 ? 'You both land in Exploring. Messaging opens only when you Allow.'
-                : 'A like or a like back opens a chat right away, if your chat cap has room.'
-            }
-          />
-          <SettingChoice
-            label="Chat cap"
-            options={[
-              { label: 'Off', value: 0 },
-              { label: '1 chat', value: 1 },
-              { label: '2 chats', value: 2 },
-            ]}
-            value={cap}
-            onChange={(next) => data.setAttentionGate(next === 0 ? { enabled: false } : { enabled: true, maxActiveChats: next })}
-            description={
-              cap === 0
-                ? 'No limit on open chats.'
-                : `At most ${cap} open ${cap === 1 ? 'chat' : 'chats'}. When it's full, you go invisible to focus on the chats you have.`
+                : 'A like or a like back opens a chat right away.'
             }
           />
         </SettingGroup>

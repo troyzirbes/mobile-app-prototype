@@ -8,7 +8,7 @@ Charisma regenerates one token every 30 minutes. A like costs 1. A like with an 
 
 The wireframes, sketch source, and reference images behind the design are in [design/](design/). Earlier experiments are in [archive/](archive/).
 
-The demo controls along the bottom can add or spend charisma, inject a local like, fill the attention gate, or reset the saved state.
+The demo controls along the bottom can add or spend charisma, inject a local like, or reset the saved state.
 
 ## Run
 
