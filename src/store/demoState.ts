@@ -70,7 +70,7 @@ function profilesByIds(ids: string[]): MockProfile[] {
 
 export function createInitialDemo(now = Date.now()): DemoData {
   return {
-    energyTokens: 80,
+    energyTokens: 8,
     lastRegenTimestamp: now,
     isPaidMember: true,
     isIncognito: false,
@@ -101,7 +101,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     skippedUntil: {},
     likesSentDay: '',
     likesSentCount: 0,
-    maxDailyLikes: 18,
+    maxDailyLikes: 10,
     adventureEnabled: true,
     locationEnabled: true,
     likePlusExploration: true,

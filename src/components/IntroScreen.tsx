@@ -7,7 +7,7 @@ import { SketchFrame } from './SketchFrame';
 
 const included = [
   'Five ways to look: Aesthetic, Commonalities, Activities, Adventure, and Location.',
-  'A like you send costs 10 energy. A like with a note costs 30. A like you receive is free to reciprocate.',
+  'You hold up to 10 energy, and 1 comes back every 30 minutes. A like costs 1, an intro note costs 3, and liking someone back is free.',
   'Exploring comes before a chat: speed questions, a mini game, voice notes, and a co-op scene.',
   'Allow opens a conversation. Disallow sets you both back to strangers.',
   'A chat cap, blind audition, and a once-a-day authenticity check.',

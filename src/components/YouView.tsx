@@ -21,13 +21,13 @@ export function YouView() {
         <Text style={styles.label}>
           Energy {data.energyTokens} / {cap}
         </Text>
-        <Text style={styles.help}>Likes cost 10. A like with a note costs 30. One token returns each minute, paid or free.</Text>
+        <Text style={styles.help}>A like costs 1. An intro note costs 3. One token returns every 30 minutes.</Text>
         <Pressable
           accessibilityRole="button"
           onPress={() => data.setPaidMember(!data.isPaidMember)}
           style={styles.secondary}
         >
-          <Text style={styles.secondaryText}>{data.isPaidMember ? 'Switch to free cap (100)' : 'Switch to paid cap (100)'}</Text>
+          <Text style={styles.secondaryText}>{data.isPaidMember ? 'Switch to free cap (10)' : 'Switch to paid cap (10)'}</Text>
         </Pressable>
       </View>
       <View style={styles.card}>

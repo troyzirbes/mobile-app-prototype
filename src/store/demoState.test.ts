@@ -17,7 +17,7 @@ describe('first download', () => {
   it('lands on a paid demo with two likes and no chats', () => {
     const initial = createInitialDemo(now);
     assert.equal(initial.activeScreen, 'Intro');
-    assert.equal(initial.energyTokens, 80);
+    assert.equal(initial.energyTokens, 8);
     assert.equal(initial.isPaidMember, true);
     assert.equal(initial.isIncognito, false);
     assert.equal(initial.blindAudition, false);

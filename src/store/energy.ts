@@ -1,7 +1,7 @@
-export const ENERGY_LIKE = 10;
-export const ENERGY_NOTE = 30;
-export const FREE_ENERGY_MAX = 100;
-export const PAID_ENERGY_MAX = 100;
+export const ENERGY_LIKE = 1;
+export const ENERGY_NOTE = 3;
+export const FREE_ENERGY_MAX = 10;
+export const PAID_ENERGY_MAX = 10;
 export const REGEN_INTERVAL_MS = 30 * 60 * 1000;
 export const DAY_MS = 24 * 60 * 60 * 1000;
 

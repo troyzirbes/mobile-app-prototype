@@ -8,12 +8,12 @@ Launch, and **Reset State**, open **Demo Intro**. **Let's go!** continues to Hom
 
 | | |
 | --- | --- |
-| Energy | 80 of 100. One token returns every 30 minutes. |
+| Energy | 8 of 10. One token returns every 30 minutes. |
 | Incoming likes | Jordan Hale and Andre Brooks, on Interested. Reciprocate costs 0. |
 | Exploring | Empty. |
 | Connections | Empty. |
 | Attention gate | On, cap of 2. A full cap turns Incognito on. |
-| Daily likes | Cap of 18 for likes you send. |
+| Daily likes | Cap of 10 for likes you send. |
 
 ## Navigation
 
@@ -26,7 +26,7 @@ The bottom bar changes with the screen. The section you are already in is left o
 | Aesthetic, Commonalities, Activities, Adventure, Location | Home and the other four tracks |
 | My Profile, Likes & Connections | Home, Interested, Exploring, Connections |
 
-Demo controls on every screen: +20 Energy, −20 Energy, Simulate Like, Reset State.
+Demo controls on every screen: +3 Energy, −3 Energy, Simulate Like, Reset State.
 
 ## Relationship states
 
@@ -37,7 +37,7 @@ Demo controls on every screen: +20 Energy, −20 Energy, Simulate Like, Reset St
 | Exploring | Both people opted in. Messaging is closed. | Reciprocate, a search-track like while Like + Exploring is on, or an Adventure intent. | Allow opens a chat when the cap has room and direct contact is on. Disallow returns to strangers. |
 | Connection | Messages are open. | Allow. | Close removes the chat and frees a cap slot. |
 
-A like from a search track costs 10. An intro note costs 30. Those are the only energy spends for a relationship. Skip hides someone for 30 days. Block removes them on this device.
+A like from a search track costs 1. An intro note costs 3. Those are the only energy spends for a relationship. Skip hides someone for 30 days. Block removes them on this device.
 
 ## Search tracks
 
@@ -54,7 +54,7 @@ Age and identity have to fit both people. Residents and visitors never share a t
 
 ## Profile actions
 
-On someone else's profile: Like · 10, Intro · 30, Skip 30 days, Block, voice notes, co-op, and Challenge authenticity. A challenge can start once every 24 hours. Passing adds Recently Verified for 24 hours. Starting the challenge uses that day even if time runs out.
+On someone else's profile: Like · 1, Intro · 3, Skip 30 days, Block, voice notes, co-op, and Challenge authenticity. A challenge can start once every 24 hours. Passing adds Recently Verified for 24 hours. Starting the challenge uses that day even if time runs out.
 
 On My Profile: bio, a voice intro saved locally, Adventure, Location, the daily like cap, Like + Exploring, Direct contact, blind audition, Incognito, and the chat cap. Pause stops new likes. Delete clears the device and returns to the intro.
 

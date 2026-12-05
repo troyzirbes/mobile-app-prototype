@@ -6,8 +6,8 @@ import { DrawerToggle } from './DrawerToggle';
 import { SketchButton } from './SketchButton';
 
 const controls = [
-  { label: '+20 Energy', run: (store: ReturnType<typeof useAppStore.getState>) => store.addEnergy(20) },
-  { label: '−20 Energy', run: (store: ReturnType<typeof useAppStore.getState>) => store.addEnergy(-20) },
+  { label: '+3 Energy', run: (store: ReturnType<typeof useAppStore.getState>) => store.addEnergy(3) },
+  { label: '−3 Energy', run: (store: ReturnType<typeof useAppStore.getState>) => store.addEnergy(-3) },
   { label: 'Simulate Like', run: (store: ReturnType<typeof useAppStore.getState>) => store.simulateIncomingLike() },
   { label: 'Reset State', run: (store: ReturnType<typeof useAppStore.getState>) => store.resetDemo() },
 ] as const;

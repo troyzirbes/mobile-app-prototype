@@ -8,7 +8,7 @@ Troy is a product manager learning to code. Follow the teaching rules in his glo
 
 A local, on-device demo. No login, server, database, SMS, payments, photo upload, or live map: these are out of scope. You play as "Alex" with paid features unlocked.
 
-- **Energy**: liking costs energy, so attention is scarce (the project's working name was "scarcity dating"). Current numbers: 80 of 100 to start, like = 10, like with intro note = 30, one token back every 30 minutes.
+- **Energy**: liking costs energy, so attention is scarce (the project's working name was "scarcity dating"). Keep numbers low and easy to understand. Current: 8 of 10 to start, like = 1, intro note = 3, reciprocate and skip = 0, one token back every 30 minutes, daily like cap 10.
 - **Five search styles** (tracks): Aesthetic, Commonalities, Activities, Adventure, Location.
 - **Relationship states**: Stranger → Interested → Exploring → Connection. Exploring comes before chat; Allow opens a chat, Disallow returns both people to strangers. Chat cap of 2.
 - **Trust features**: blind audition (photos hidden until a voice note or co-op), challenge authenticity, incognito.
@@ -35,7 +35,6 @@ When building or changing a screen, look at the matching wireframe in `design/wi
 
 ## Open product decisions (Troy decides)
 
-- **Energy model**: Spark uses 10 / 30. The September experiment (`archive/2026-09-energy-card/`) used Like 1, Peer Challenge 2, Intro Note 3. Unresolved which is final.
 - Where the case study itself lives (not in this repo yet).
 
 ## Known cleanup

@@ -1,10 +1,10 @@
 # mobile-app-prototype
 
-Local dating demo for a product case study. The first screen is a demo intro. Let's go opens Home as Alex, with paid features unlocked, 80 of 100 energy, and two likes waiting. Search tracks, Exploring, and chats are generated on the device. Nothing is sent to a server.
+Local dating demo for a product case study. The first screen is a demo intro. Let's go opens Home as Alex, with paid features unlocked, 8 of 10 energy, and two likes waiting. Search tracks, Exploring, and chats are generated on the device. Nothing is sent to a server.
 
 Registration, login, and SMS are out of scope. States, actions, and the contextual bottom bar are written in [docs/product-states.md](docs/product-states.md). Reset State returns to the intro.
 
-Energy regenerates one token every 30 minutes. A like costs 10. A like with a note costs 30. Liking someone back is free and puts you both in Exploring. Allow opens a chat. Disallow sets you both back to strangers.
+Energy regenerates one token every 30 minutes. A like costs 1. A like with an intro note costs 3. Liking someone back is free and puts you both in Exploring. Allow opens a chat. Disallow sets you both back to strangers.
 
 The wireframes, sketch source, and reference images behind the design are in [design/](design/). Earlier experiments are in [archive/](archive/).
 

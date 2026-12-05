@@ -48,7 +48,7 @@ export function MyProfileScreen() {
         <Pressable accessibilityRole="button" onPress={() => data.setSafety({ maxDailyLikes: Math.max(1, data.maxDailyLikes - 1) })} style={styles.step}>
           <Text style={styles.secondaryText}>−</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => data.setSafety({ maxDailyLikes: Math.min(40, data.maxDailyLikes + 1) })} style={styles.step}>
+        <Pressable accessibilityRole="button" onPress={() => data.setSafety({ maxDailyLikes: Math.min(20, data.maxDailyLikes + 1) })} style={styles.step}>
           <Text style={styles.secondaryText}>+</Text>
         </Pressable>
       </View>
