@@ -110,3 +110,9 @@ describe('attention gate and challenges', () => {
     assert.equal(later.ok, true);
   });
 });
+
+describe('track picks', () => {
+  it('start empty for every search style', () => {
+    assert.deepEqual(createInitialDemo(0).trackPicks, {});
+  });
+});

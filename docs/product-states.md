@@ -72,3 +72,5 @@ Blind audition keeps photos as a placeholder until a voice note or co-op for tha
 ## Returning from a profile
 
 A profile opens on top of the screen it was found on. Like, intro, skip, report and block, and the close button all return to that screen exactly as it was left, with the same traits picked and the same panels open. Only the Home action goes to Home.
+
+Each search style remembers its own picked traits and typed text, even after switching to another style and back, or reloading. Reset State clears them.

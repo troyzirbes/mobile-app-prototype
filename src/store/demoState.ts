@@ -54,6 +54,12 @@ export type DemoData = {
   locationLocalOnly: boolean;
   connectionIntents: Record<string, ConnectIntent>;
   userName: string;
+  trackPicks: Partial<Record<SearchTrack, TrackPicks>>;
+};
+
+export type TrackPicks = {
+  selected: string[];
+  typed: string;
 };
 
 export type Step = {
@@ -114,6 +120,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     locationLocalOnly: false,
     connectionIntents: {},
     userName: '',
+    trackPicks: {},
   };
 }
 

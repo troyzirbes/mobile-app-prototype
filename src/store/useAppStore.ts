@@ -25,6 +25,7 @@ import {
   spendEnergy,
   withRegen,
   type DemoData,
+  type TrackPicks,
 } from './demoState';
 
 const STORAGE_KEY = 'spark-local-demo-v4';
@@ -73,6 +74,7 @@ type Actions = {
   setLocationStatus: (locationStatus: string) => void;
   setLocationLocalOnly: (locationLocalOnly: boolean) => void;
   setUserName: (userName: string) => void;
+  setTrackPicks: (track: SearchTrack, patch: Partial<TrackPicks>) => void;
 };
 
 export type AppState = DemoData & Actions;
@@ -172,6 +174,10 @@ export const useAppStore = create<AppState>()(
       setLocationStatus: (locationStatus) => set({ locationStatus, statusMessage: locationStatus ? 'Status saved on this device.' : 'Status cleared.' }),
       setLocationLocalOnly: (locationLocalOnly) => set({ locationLocalOnly }),
       setUserName: (userName) => set({ userName: userName.trim() }),
+      setTrackPicks: (track, patch) => {
+        const current = get().trackPicks[track] ?? { selected: [], typed: '' };
+        set({ trackPicks: { ...get().trackPicks, [track]: { ...current, ...patch } } });
+      },
       resetDemo: () => {
         set({ ...createInitialDemo(), statusMessage: 'Demo state restored.' });
         void useAppStore.persist.clearStorage();
@@ -219,6 +225,7 @@ export const useAppStore = create<AppState>()(
         locationLocalOnly: state.locationLocalOnly,
         connectionIntents: state.connectionIntents,
         userName: state.userName,
+        trackPicks: state.trackPicks,
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {

@@ -35,15 +35,26 @@ function matchesTag(profile: MockProfile, tag: string, track: SearchTrack): bool
 
 export function TrackScreen() {
   const data = useAppStore();
-  const [selected, setSelected] = useState<string[]>([]);
-  const [typed, setTyped] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [promptOpen, setPromptOpen] = useState(true);
   const [titleInset, setTitleInset] = useState(0);
   const track = data.activeScreen;
+  // Picks are remembered per search style, so switching styles and coming back keeps them.
+  const pickTrack = track === 'Aesthetic' || track === 'Commonalities' || track === 'Activities' ? track : null;
+  const picks = pickTrack ? data.trackPicks[pickTrack] : undefined;
+  const selected = picks?.selected ?? [];
+  const typed = picks?.typed ?? '';
+  const setSelected = (next: string[]) => {
+    if (pickTrack) {
+      data.setTrackPicks(pickTrack, { selected: next });
+    }
+  };
+  const setTyped = (next: string) => {
+    if (pickTrack) {
+      data.setTrackPicks(pickTrack, { typed: next });
+    }
+  };
   useEffect(() => {
-    setSelected([]);
-    setTyped('');
     setPromptOpen(true);
     setFiltersOpen(true);
   }, [track]);
