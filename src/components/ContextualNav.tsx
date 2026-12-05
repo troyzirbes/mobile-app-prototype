@@ -70,8 +70,8 @@ const styles = StyleSheet.create({
   label: {
     color: colors.inkSoft,
     fontFamily: fonts.mono,
-    fontSize: 9.5,
-    letterSpacing: 0.4,
+    fontSize: 9,
+    letterSpacing: 0,
     textTransform: 'uppercase',
     textAlign: 'center',
   },

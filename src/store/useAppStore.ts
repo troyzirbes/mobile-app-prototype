@@ -122,7 +122,7 @@ export const useAppStore = create<AppState>()(
             expiresAt: Date.now() + hours * 60 * 60 * 1000,
             audience,
           },
-          statusMessage: audience === 'off' ? 'Vibe saved, and the map is off.' : 'Vibe is visible to the Learning Stage.',
+          statusMessage: audience === 'off' ? 'Vibe saved, and the map is off.' : 'Vibe is visible to people in Exploring.',
         }),
       clearVibe: () => set({ vibe: null, statusMessage: 'Vibe cleared.' }),
       clearStatus: () => set({ statusMessage: null }),

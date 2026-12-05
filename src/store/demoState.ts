@@ -474,7 +474,7 @@ export function simulateIncomingLike(data: DemoData): Step {
   return {
     data: { ...data, incomingLikes: [...data.incomingLikes, profile] },
     ok: true,
-    message: `${profile.name} liked you. Reciprocating opens the Learning Stage, not a chat.`,
+    message: `${profile.name} liked you. Liking them back opens Exploring, not a chat.`,
   };
 }
 

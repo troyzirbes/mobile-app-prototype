@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { portraits } from '../data/portraits';
-import { colors } from '../theme';
+import { colors, fonts } from '../theme';
 
 type Props = {
   name: string;
@@ -26,7 +26,7 @@ export function Avatar({ name, color, hidden, size = 72, profileId }: Props) {
             {
               width: size,
               height: size,
-              borderRadius: size / 2,
+              borderRadius: 2,
               backgroundColor: color,
             },
           ]}
@@ -36,13 +36,13 @@ export function Avatar({ name, color, hidden, size = 72, profileId }: Props) {
       );
     }
     return (
-      <View style={[styles.frame, { width: size, height: size, borderRadius: size / 2 }]}>
+      <View style={[styles.frame, { width: size, height: size }]}>
         <SvgXml xml={xml} width={size} height={size} />
       </View>
     );
   }
   return (
-    <View style={[styles.frame, { width: size, height: size, borderRadius: size / 2 }]}>
+    <View style={[styles.frame, { width: size, height: size }]}>
       <Image source={portrait} style={{ width: size, height: size }} resizeMode="cover" />
     </View>
   );
@@ -52,13 +52,16 @@ const styles = StyleSheet.create({
   frame: {
     overflow: 'hidden',
     backgroundColor: colors.chip,
+    borderRadius: 2,
+    borderWidth: 1,
+    borderColor: colors.gold,
   },
   circle: {
     alignItems: 'center',
     justifyContent: 'center',
   },
   letter: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
 });

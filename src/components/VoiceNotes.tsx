@@ -1,6 +1,6 @@
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { AudioPrompt } from '../types/demo';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 
 type Props = {
   prompts: AudioPrompt[];
@@ -51,11 +51,12 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   play: {
+    fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
-    fontWeight: '800',
     fontSize: 13,
   },
   prompt: {
+    fontFamily: fonts.body,
     flex: 1,
     color: colors.ink,
     fontSize: 14,

@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { demoUser } from '../data/mockData';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 import { Avatar } from './Avatar';
 import { DrawerToggle } from './DrawerToggle';
 import { ScreenHeading } from './ScreenHeading';
@@ -154,38 +154,39 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   prompt: {
+    fontFamily: fonts.display,
     flex: 1,
     color: colors.ink,
     fontSize: 22,
-    fontWeight: '800',
     lineHeight: 28,
   },
   info: {
+    fontFamily: fonts.bodyBold,
     width: 22,
     height: 22,
-    borderRadius: 11,
+    borderRadius: radii.card,
     borderWidth: 1,
     borderColor: colors.muted,
     color: colors.muted,
     textAlign: 'center',
-    fontWeight: '800',
     overflow: 'hidden',
   },
   help: {
+    fontFamily: fonts.body,
     color: colors.muted,
     lineHeight: 20,
   },
   status: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '800',
   },
   actions: {
     flexDirection: 'row',
     gap: spacing.lg,
   },
   link: {
+    fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
-    fontWeight: '800',
   },
   card: {
     backgroundColor: colors.card,
@@ -196,10 +197,11 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   item: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   input: {
+    fontFamily: fonts.body,
     borderWidth: 1,
     borderColor: colors.line,
     borderRadius: radii.stamp,
@@ -218,8 +220,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   buttonText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
   row: {
     flexDirection: 'row',
@@ -234,15 +236,15 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   chipText: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   map: {
     height: 220,
     borderRadius: radii.card,
     backgroundColor: colors.chip,
-    borderWidth: 2,
-    borderColor: colors.ink,
+    borderWidth: 1,
+    borderColor: colors.border,
     overflow: 'hidden',
   },
   pin: {
@@ -251,13 +253,13 @@ const styles = StyleSheet.create({
     width: 72,
   },
   pinName: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
     fontSize: 12,
-    fontWeight: '700',
   },
   heading: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '800',
   },
   explorer: {
     width: 88,

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { demoUser } from '../data/mockData';
 import { useAppStore } from '../store/useAppStore';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing, type } from '../theme';
 import { Avatar } from './Avatar';
 import { ChoiceSquares } from './ChoiceSquares';
 
@@ -102,24 +102,26 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxl,
   },
   title: {
+    fontFamily: fonts.display,
     color: colors.ink,
     fontSize: 28,
-    fontWeight: '800',
   },
   lead: {
+    fontFamily: fonts.body,
     color: colors.muted,
     lineHeight: 20,
   },
   label: {
-    color: colors.ink,
-    fontWeight: '800',
-    marginTop: spacing.sm,
+    ...type.label,
+    color: colors.gold,
+    marginTop: spacing.md,
   },
   row: {
     flexDirection: 'row',
     gap: spacing.md,
   },
   input: {
+    fontFamily: fonts.body,
     minHeight: 96,
     borderWidth: 1,
     borderColor: colors.line,
@@ -140,8 +142,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
   secondaryText: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   stepper: {
     flexDirection: 'row',
@@ -151,7 +153,7 @@ const styles = StyleSheet.create({
   step: {
     width: 36,
     height: 36,
-    borderRadius: 18,
+    borderRadius: radii.card,
     borderWidth: 1,
     borderColor: colors.line,
     alignItems: 'center',
@@ -165,10 +167,11 @@ const styles = StyleSheet.create({
     padding: spacing.md,
   },
   dangerText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
   help: {
+    fontFamily: fonts.body,
     color: colors.muted,
     lineHeight: 20,
   },

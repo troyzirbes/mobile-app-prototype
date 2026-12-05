@@ -31,7 +31,7 @@ const stars: Array<[number, number, number]> = [
 
 function Constellation() {
   return (
-    <Svg width="100%" height={72} viewBox="0 0 280 72" preserveAspectRatio="xMidYMid meet" accessible={false}>
+    <Svg width="100%" height={72} viewBox="0 0 280 72" preserveAspectRatio="xMidYMid meet">
       {stars.slice(1).map(([x, y], index) => {
         const from = stars[index];
         return from ? (

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 
 const SEQUENCE = ['Palm', 'Two fingers', 'Wave'] as const;
 const LIMIT_SECONDS = 60;
@@ -102,15 +102,16 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   kicker: {
+    fontFamily: fonts.bodyBold,
     color: colors.muted,
-    fontWeight: '700',
   },
   title: {
+    fontFamily: fonts.display,
     color: colors.ink,
     fontSize: 24,
-    fontWeight: '800',
   },
   body: {
+    fontFamily: fonts.body,
     color: colors.ink,
     lineHeight: 21,
   },
@@ -124,19 +125,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   gestureText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
   hint: {
+    fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
-    fontWeight: '700',
   },
   close: {
     alignItems: 'center',
     padding: spacing.md,
   },
   closeText: {
+    fontFamily: fonts.bodyBold,
     color: colors.muted,
-    fontWeight: '700',
   },
 });

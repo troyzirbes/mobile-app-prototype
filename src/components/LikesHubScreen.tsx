@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 import { Avatar } from './Avatar';
 import { ChatsView } from './ChatsView';
 import { CoOpModal } from './CoOpModal';
@@ -193,6 +193,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   lead: {
+    fontFamily: fonts.body,
     color: colors.muted,
     lineHeight: 20,
     paddingHorizontal: spacing.lg,
@@ -228,15 +229,16 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   name: {
+    fontFamily: fonts.display,
     color: colors.ink,
-    fontWeight: '800',
     fontSize: 18,
   },
   rate: {
+    fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
-    fontWeight: '700',
   },
   body: {
+    fontFamily: fonts.body,
     color: colors.ink,
     lineHeight: 20,
   },
@@ -246,14 +248,14 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   primary: {
-    backgroundColor: colors.coral,
+    backgroundColor: colors.sapphire,
     borderRadius: radii.button,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
   primaryText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
   secondary: {
     borderWidth: 1,
@@ -263,8 +265,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   secondaryText: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   panel: {
     gap: spacing.sm,

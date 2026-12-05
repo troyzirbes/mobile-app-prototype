@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ENERGY_NOTE } from '../store/energy';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 
 type Props = {
   name: string | null;
@@ -19,7 +19,7 @@ export function NoteModal({ name, onClose, onSend }: Props) {
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
           <Text style={styles.title}>Note for {name}</Text>
-          <Text style={styles.body}>This costs {ENERGY_NOTE} energy. A reply still opens the Learning Stage, not a chat.</Text>
+          <Text style={styles.body}>This costs {ENERGY_NOTE} energy. A reply opens Exploring, not a chat.</Text>
           <TextInput
             value={note}
             onChangeText={setNote}
@@ -66,11 +66,12 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   title: {
+    fontFamily: fonts.display,
     color: colors.ink,
     fontSize: 22,
-    fontWeight: '800',
   },
   body: {
+    fontFamily: fonts.body,
     color: colors.muted,
     lineHeight: 20,
   },
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   secondaryText: {
-    fontWeight: '700',
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
   },
   primary: {
@@ -106,7 +107,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.coral,
   },
   primaryText: {
-    fontWeight: '800',
+    fontFamily: fonts.bodyBold,
     color: colors.white,
   },
 });

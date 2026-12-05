@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { MockProfile } from '../types/demo';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 import { Avatar } from './Avatar';
 import { VoiceNotes } from './VoiceNotes';
 
@@ -76,20 +76,22 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   name: {
+    fontFamily: fonts.display,
     color: colors.ink,
     fontSize: 22,
-    fontWeight: '800',
   },
   rate: {
+    fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
     fontSize: 13,
-    fontWeight: '700',
   },
   style: {
+    fontFamily: fonts.body,
     color: colors.muted,
     fontSize: 13,
   },
   verified: {
+    fontFamily: fonts.bodyBold,
     alignSelf: 'flex-start',
     marginTop: spacing.xs,
     backgroundColor: colors.likeStamp,
@@ -99,31 +101,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 2,
     fontSize: 12,
-    fontWeight: '800',
   },
   vibe: {
+    fontFamily: fonts.body,
     color: colors.ink,
     fontSize: 13,
     marginTop: spacing.xs,
   },
   overlap: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   bounty: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   explorer: {
+    fontFamily: fonts.bodyBold,
     color: colors.pass,
-    fontWeight: '700',
   },
   bio: {
+    fontFamily: fonts.body,
     color: colors.ink,
     fontSize: 15,
     lineHeight: 21,
   },
   hidden: {
+    fontFamily: fonts.body,
     color: colors.muted,
     fontSize: 13,
   },

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 
 export function ChatsView() {
   const chats = useAppStore((state) => state.activeChats);
@@ -16,7 +16,7 @@ export function ChatsView() {
     return (
       <ScrollView style={styles.thread} contentContainerStyle={styles.content}>
         <Text style={styles.lead}>
-          A chat opens when you tap Allow in the Learning Stage. The demo gate can also fill this list.
+          A chat opens when you tap Allow in Exploring. The demo gate can also fill this list.
         </Text>
         {chats.length === 0 ? <Text style={styles.empty}>No active chats.</Text> : null}
         {chats.map((chat) => (
@@ -91,6 +91,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   lead: {
+    fontFamily: fonts.body,
     color: colors.muted,
     lineHeight: 20,
   },
@@ -106,8 +107,8 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   name: {
+    fontFamily: fonts.display,
     color: colors.ink,
-    fontWeight: '800',
     fontSize: 18,
   },
   preview: {
@@ -124,8 +125,8 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
   },
   back: {
+    fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
-    fontWeight: '700',
   },
   messages: {
     padding: spacing.lg,
@@ -138,7 +139,7 @@ const styles = StyleSheet.create({
   },
   mine: {
     alignSelf: 'flex-end',
-    backgroundColor: colors.coral,
+    backgroundColor: colors.sapphire,
   },
   theirs: {
     alignSelf: 'flex-start',
@@ -174,7 +175,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   sendText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
 });

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { MockProfile } from '../types/demo';
 import { partnerChoice } from '../store/matching';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 
 const THINKING_MS = 2000;
 
@@ -127,13 +127,13 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   kicker: {
+    fontFamily: fonts.bodyBold,
     color: colors.muted,
-    fontWeight: '700',
   },
   question: {
+    fontFamily: fonts.display,
     color: colors.ink,
     fontSize: 22,
-    fontWeight: '800',
   },
   count: {
     color: colors.muted,
@@ -145,14 +145,14 @@ const styles = StyleSheet.create({
     padding: spacing.md,
   },
   optionSelected: {
-    borderColor: colors.ink,
+    borderColor: colors.border,
   },
   optionTheirs: {
     backgroundColor: colors.chip,
   },
   optionText: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   wait: {
     color: colors.muted,
@@ -172,8 +172,8 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   secondaryText: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   primary: {
     flex: 1,
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.coral,
   },
   primaryText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
 });

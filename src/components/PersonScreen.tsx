@@ -6,7 +6,7 @@ import { photosRevealed } from '../store/demoState';
 import { overlapScore } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 import { Avatar } from './Avatar';
 import { ChallengeModal } from './ChallengeModal';
 import { CoOpModal } from './CoOpModal';
@@ -63,12 +63,12 @@ export function PersonScreen() {
               data.closePerson();
             }
           }}
-          style={styles.action}
+          style={[styles.action, styles.primary]}
         >
-          <Text style={styles.actionText}>Like · {ENERGY_LIKE}</Text>
+          <Text style={[styles.actionText, styles.primaryText]}>✦ Like · {ENERGY_LIKE}</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => setNoteOpen(true)} style={styles.action}>
-          <Text style={styles.actionText}>Intro · {ENERGY_NOTE}</Text>
+        <Pressable accessibilityRole="button" onPress={() => setNoteOpen(true)} style={[styles.action, styles.primary]}>
+          <Text style={[styles.actionText, styles.primaryText]}>✦ Intro · {ENERGY_NOTE}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={() => data.skipProfile(profile.id)} style={styles.action}>
           <Text style={styles.actionText}>Skip 30 days</Text>
@@ -132,28 +132,29 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   close: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '800',
   },
   hero: {
     alignItems: 'center',
   },
   name: {
+    fontFamily: fonts.display,
     color: colors.ink,
     fontSize: 24,
-    fontWeight: '800',
   },
   rate: {
+    fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
-    fontWeight: '700',
   },
   body: {
+    fontFamily: fonts.body,
     color: colors.ink,
     lineHeight: 20,
   },
   verified: {
+    fontFamily: fonts.bodyBold,
     color: colors.likeStamp,
-    fontWeight: '800',
   },
   actions: {
     flexDirection: 'row',
@@ -161,27 +162,36 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   action: {
-    borderWidth: 2,
-    borderColor: colors.ink,
+    borderWidth: 1,
+    borderColor: colors.border,
     backgroundColor: colors.card,
     borderRadius: radii.button,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
+    minHeight: 40,
+    justifyContent: 'center',
+  },
+  primary: {
+    backgroundColor: colors.sapphire,
+    borderColor: colors.sapphire,
+  },
+  primaryText: {
+    color: colors.parchment,
   },
   actionText: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '800',
     fontSize: 12,
   },
   secondary: {
-    borderWidth: 2,
-    borderColor: colors.ink,
+    borderWidth: 1,
+    borderColor: colors.border,
     borderRadius: radii.button,
     alignItems: 'center',
     padding: spacing.md,
   },
   secondaryText: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
 });

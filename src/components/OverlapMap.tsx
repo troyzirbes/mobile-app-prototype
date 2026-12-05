@@ -5,7 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import Svg, { Circle } from 'react-native-svg';
 import { layoutVenn, PORTRAIT, type Membership } from '../overlapLayout';
 import type { MockProfile } from '../types/demo';
-import { colors, spacing } from '../theme';
+import { colors, fonts, spacing } from '../theme';
 import { Avatar } from './Avatar';
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
   onOpen: (profileId: string) => void;
 };
 
-const circleColors = [colors.info, colors.sun, colors.passStamp] as const;
+const circleColors = [colors.sapphire, colors.goldLight, colors.twilightInk] as const;
 const VIEW_CAP = 560;
 
 export function OverlapMap({ tags, profiles, matches, hidden, onOpen }: Props) {
@@ -95,10 +95,10 @@ export function OverlapMap({ tags, profiles, matches, hidden, onOpen }: Props) {
                     cy={circle.cy * fit}
                     r={circle.r * fit}
                     fill={circleColors[circle.index] ?? colors.info}
-                    fillOpacity={0.41}
-                    strokeOpacity={0.41}
+                    fillOpacity={0.16}
+                    strokeOpacity={0.7}
                     stroke={circleColors[circle.index] ?? colors.info}
-                    strokeWidth={3}
+                    strokeWidth={1.5}
                   />
                 ))}
               </Svg>
@@ -148,9 +148,9 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   name: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
     fontSize: 11,
-    fontWeight: '800',
     textAlign: 'center',
     textShadowColor: colors.ink,
     textShadowOffset: { width: 0, height: 1 },

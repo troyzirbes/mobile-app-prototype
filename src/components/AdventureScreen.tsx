@@ -4,7 +4,7 @@ import { demoUser } from '../data/mockData';
 import { discoverProfiles } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { ConnectIntent, MockProfile } from '../types/demo';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 import { ScreenHeading } from './ScreenHeading';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
@@ -167,24 +167,25 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   prompt: {
+    fontFamily: fonts.display,
     flex: 1,
     color: colors.ink,
     fontSize: 22,
-    fontWeight: '800',
     lineHeight: 28,
   },
   info: {
+    fontFamily: fonts.bodyBold,
     width: 22,
     height: 22,
-    borderRadius: 11,
+    borderRadius: radii.card,
     borderWidth: 1,
     borderColor: colors.muted,
     color: colors.muted,
     textAlign: 'center',
-    fontWeight: '800',
     overflow: 'hidden',
   },
   help: {
+    fontFamily: fonts.body,
     color: colors.muted,
     lineHeight: 20,
   },
@@ -197,23 +198,26 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   heading: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '800',
     fontSize: 16,
   },
   body: {
+    fontFamily: fonts.body,
     color: colors.ink,
     lineHeight: 20,
   },
   item: {
+    fontFamily: fonts.body,
     color: colors.ink,
     lineHeight: 20,
   },
   timer: {
+    fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
-    fontWeight: '700',
   },
   input: {
+    fontFamily: fonts.body,
     borderWidth: 1,
     borderColor: colors.line,
     borderRadius: radii.stamp,
@@ -237,8 +241,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
   buttonText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
   secondary: {
     borderWidth: 1,
@@ -249,8 +253,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
   },
   secondaryText: {
+    fontFamily: fonts.bodyBold,
     color: colors.ink,
-    fontWeight: '700',
   },
   danger: {
     backgroundColor: colors.passStamp,
@@ -259,7 +263,7 @@ const styles = StyleSheet.create({
     padding: spacing.md,
   },
   dangerText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
 });

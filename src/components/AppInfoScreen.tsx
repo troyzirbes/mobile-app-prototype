@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
-import { colors, radii, spacing } from '../theme';
+import { colors, fonts, radii, spacing } from '../theme';
 
 export function AppInfoScreen() {
   const goTo = useAppStore((state) => state.goTo);
@@ -32,11 +32,12 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   title: {
+    fontFamily: fonts.display,
     color: colors.ink,
     fontSize: 28,
-    fontWeight: '800',
   },
   body: {
+    fontFamily: fonts.body,
     color: colors.ink,
     lineHeight: 22,
   },
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
   buttonText: {
+    fontFamily: fonts.bodyBold,
     color: colors.white,
-    fontWeight: '800',
   },
 });

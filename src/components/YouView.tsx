@@ -76,7 +76,7 @@ export function YouView() {
         />
         <View style={styles.row}>
           <Pressable accessibilityRole="button" onPress={() => data.setVibe(vibeText, 2, 'learning')} style={styles.primary}>
-            <Text style={styles.primaryText}>2h · Learning Stage</Text>
+            <Text style={styles.primaryText}>2h · Exploring</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={() => data.setVibe(vibeText, 4, 'off')} style={styles.secondary}>
             <Text style={styles.secondaryText}>4h · map off</Text>
