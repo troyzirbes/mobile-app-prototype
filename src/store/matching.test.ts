@@ -14,18 +14,24 @@ describe('isMutualMatch', () => {
         'ben-okonkwo',
         'caleb-moss',
         'chris-lang',
+        'dev-malhotra',
         'elliot-ward',
         'felix-navarro',
+        'hiro-tanaka',
         'jonah-reed',
         'jordan-hale',
         'kai-mendes',
+        'luca-bianchi',
         'miles-grant',
         'nico-alvarez',
         'noa-kealoha',
         'omar-shah',
         'patrick-nguyen',
+        'rafael-ortiz',
         'sam-ellis',
+        'sean-murphy',
         'theo-park',
+        'tomas-lindqvist',
         'wesley-cho',
       ],
     );
@@ -54,7 +60,17 @@ describe('filterProfilesForTrack', () => {
       1,
       [],
     );
-    assert.deepEqual(away.map((profile) => profile.id), ['ben-okonkwo']);
+    assert.deepEqual(away.map((profile) => profile.id), ['ben-okonkwo', 'hiro-tanaka', 'sean-murphy']);
+    const october = filterProfilesForTrack(
+      mockProfiles,
+      demoUser,
+      'Location',
+      'All',
+      { startDate: '2026-10-17', endDate: '2026-10-20' },
+      1,
+      [],
+    );
+    assert.deepEqual(october.map((profile) => profile.id), ['rafael-ortiz', 'tomas-lindqvist']);
     const unset = filterProfilesForTrack(
       mockProfiles,
       demoUser,

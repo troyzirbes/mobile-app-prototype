@@ -17,4 +17,11 @@ export const portraits: Record<string, number> = {
   'patrick-nguyen': require('../../assets/portraits/miles.jpg'),
   'adrian-cole': require('../../assets/portraits/ben.jpg'),
   'kai-mendes': require('../../assets/portraits/noa.jpg'),
+  // Visitors reuse the existing portraits until they get their own.
+  'rafael-ortiz': require('../../assets/portraits/theo.jpg'),
+  'tomas-lindqvist': require('../../assets/portraits/chris.jpg'),
+  'dev-malhotra': require('../../assets/portraits/andre.jpg'),
+  'luca-bianchi': require('../../assets/portraits/noa.jpg'),
+  'hiro-tanaka': require('../../assets/portraits/sam.jpg'),
+  'sean-murphy': require('../../assets/portraits/miles.jpg'),
 };
