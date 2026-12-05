@@ -58,6 +58,8 @@ On someone else's profile: Like · 1, Intro · 3, Skip 30 days, Block, voice not
 
 "After a like" is one choice, not two switches: **Exploring first** (default) puts both people in Exploring and chat waits for Allow; **Direct contact** opens a chat right away when the chat cap has room. Code: `likePlusExploration` (true = Exploring first).
 
+My Profile follows wireframe 9: **Profile** (photos, interests, details, voice intro), **Safety & Security** in groups (Mode opt-in: Adventure, Location · Like fatigue: max daily likes · Comfort: after a like, chat cap · Privacy: Speed Running, Incognito), then **Account** (Discovery active or paused; Delete asks you to tap twice). Each setting shows its options side by side and one line explaining the current choice.
+
 On My Profile: bio, a voice intro saved locally, Adventure, Location, the daily like cap, the after-a-like choice (Exploring first or Direct contact), Speed Running, Incognito, and the chat cap. Pause stops new likes. Delete clears the device and returns to the intro.
 
 Speed Running (called blind audition until Dec 5, 2026; `blindAudition` in the code) keeps photos as a placeholder until a voice note or co-op for that person is finished.

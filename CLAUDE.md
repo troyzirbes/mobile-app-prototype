@@ -51,6 +51,7 @@ When building or changing a screen, look at the matching wireframe in `design/wi
 - Add packages with `npx expo install <package>` so versions match the SDK.
 - TypeScript: no `any`, no non-null assertions, no ts-ignore. Function components, one per file, named exports (`App.tsx` stays default).
 - Styles via `StyleSheet.create`, reusing existing colors and spacing.
+- **Settings pattern:** every setting is a labeled choice (`SettingChoice`: segmented options, never a button whose label flips) with one plain sentence under it saying what the current pick means. Settings that answer the same question are one choice, not two switches. Group them with `SettingSection` / `SettingGroup`, as on My Profile.
 - Keep everything on the device: no network calls for people, likes, voice notes, or chats.
 - **Return people to where they were.** After an action (like, intro, skip, block, close, a modal), the user lands back on the screen they came from in the same state: same traits picked, same panels open, same scroll. Profiles open as a layer over the current screen (`AppShell`) so it stays mounted; keep that pattern, and don't reset screen state on actions. Each search style also remembers its picked traits and typed text (`trackPicks` in the store), so switching styles and coming back keeps them. Reset State clears them.
 
