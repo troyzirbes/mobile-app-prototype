@@ -110,7 +110,7 @@ export function MyProfileScreen() {
           />
         </SettingGroup>
 
-        <SettingGroup title="Like fatigue">
+        <SettingGroup title="Pacing">
           <View style={styles.block}>
             <Text style={styles.itemLabel}>Max daily likes</Text>
             <View style={styles.stepper}>
