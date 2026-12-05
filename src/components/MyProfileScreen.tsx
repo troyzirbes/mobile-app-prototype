@@ -203,6 +203,10 @@ export function MyProfileScreen() {
         </SettingGroup>
       </SettingSection>
 
+      <SettingSection title="Accessibility">
+        <AccessibilityChoices />
+      </SettingSection>
+
       <SettingSection title="Account">
         <View style={styles.block}>
           <Pressable
@@ -225,10 +229,6 @@ export function MyProfileScreen() {
           ) : null}
           <Text style={styles.description}>Clears this device and returns to the intro. There is no account on a server.</Text>
         </View>
-      </SettingSection>
-
-      <SettingSection title="Accessibility">
-        <AccessibilityChoices />
       </SettingSection>
     </ScrollView>
   );
