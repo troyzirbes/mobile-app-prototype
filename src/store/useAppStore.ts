@@ -28,6 +28,7 @@ import {
   spendEnergy,
   withRegen,
   type DemoData,
+  type LocationStartView,
   type StatusPlace,
   type TrackPicks,
 } from './demoState';
@@ -74,6 +75,7 @@ type Actions = {
   saveVoiceIntro: () => void;
   setLocationStatus: (locationStatus: string) => void;
   setLocationLocalOnly: (locationLocalOnly: boolean) => void;
+  setLocationStartView: (locationStartView: LocationStartView) => void;
   setUserName: (userName: string) => void;
   setTrackPicks: (track: SearchTrack, patch: Partial<TrackPicks>) => void;
   setGuildRequest: (request: string) => void;
@@ -168,6 +170,7 @@ export const useAppStore = create<AppState>()(
       saveVoiceIntro: () => set({ voiceIntroSaved: true, statusMessage: 'Voice intro saved on this device.' }),
       setLocationStatus: (locationStatus) => set({ locationStatus, statusMessage: locationStatus ? 'Status saved on this device.' : 'Status cleared.' }),
       setLocationLocalOnly: (locationLocalOnly) => set({ locationLocalOnly }),
+      setLocationStartView: (locationStartView) => set({ locationStartView }),
       setUserName: (userName) => set({ userName: userName.trim() }),
       setStatusPlace: (statusPlace, statusLandmark) => set({ statusPlace, statusLandmark }),
       setGuildRequest: (guildRequest) => set({ guildRequest: guildRequest.trim() }),
@@ -242,6 +245,7 @@ export const useAppStore = create<AppState>()(
         voiceIntroSaved: state.voiceIntroSaved,
         locationStatus: state.locationStatus,
         locationLocalOnly: state.locationLocalOnly,
+        locationStartView: state.locationStartView,
         connectionIntents: state.connectionIntents,
         userName: state.userName,
         trackPicks: state.trackPicks,

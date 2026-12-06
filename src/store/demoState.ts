@@ -56,6 +56,8 @@ export type DemoData = {
   voiceIntroSaved: boolean;
   locationStatus: string;
   locationLocalOnly: boolean;
+  // Which part of Location opens first from Home: the map of locals, or the Limited-Timers drawer.
+  locationStartView: LocationStartView;
   connectionIntents: Record<string, ConnectIntent>;
   userName: string;
   trackPicks: Partial<Record<SearchTrack, TrackPicks>>;
@@ -76,6 +78,8 @@ export type DemoData = {
 export type HubSeen = { likes: string[]; turns: string[]; messages: string[] };
 
 export type StatusPlace = 'none' | 'approx' | 'landmark';
+
+export type LocationStartView = 'locals' | 'limitedTimers';
 
 export type TrackPicks = {
   selected: string[];
@@ -142,6 +146,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     voiceIntroSaved: false,
     locationStatus: '',
     locationLocalOnly: false,
+    locationStartView: 'locals',
     connectionIntents: Object.fromEntries(seededConnections.map((item) => [item.id, item.intent])),
     userName: '',
     trackPicks: {},

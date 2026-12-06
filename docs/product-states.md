@@ -110,9 +110,19 @@ An illustrated, invented neighborhood (no live map, nothing leaves the device). 
 
 Add a status takes a short line and where to show it: no location, your approximate area, or a landmark. Filters (remembered): local only or local and Limited-Timers, commonalities, activities (matched to date bounties), statuses relating to a word, and Limited Time dates. Limited-Timers never appear on the map; they sit in their own drawer for the dates they're here.
 
+## Home: astrolabe dial
+
+Home asks "Where should we look tonight?" and shows one focus card above a half astrolabe dial.
+
+- The dial holds the five search styles as numbered nodes (I Aesthetic, II Commonalities, III Activities, IV Adventure, V Location). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
+- The card shows the picked style's icon, number, name, one-line description, and "Enter [style] →", which opens that search style.
+- Home opens on the style you used last (`activeTrack`); picking one on the dial remembers it.
+- When Location is picked, the card offers Locals or Limited-Timers (`locationStartView`, remembered). Limited-Timers opens Location with the Limited-Timers drawer already expanded.
+- The earlier flat disc wheel is in `archive/2026-12-mode-wheel/`.
+
 ## Find your guild (Home)
 
-The text box under the mode wheel ("Or find your guild") turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
+The text box under the astrolabe dial ("Or find your guild") turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
 
 - Runs on the device with simple word matching (`src/store/matchmaker.ts`): interests and their synonyms, style words, age phrases ("30s", "under 35", "older"), "tonight/now" (favors people with a live status), and other words found in bios, date bounties, and statuses.
 - When nothing in the request matches, the guild fills with the people who share the most interests with you, labeled that way.

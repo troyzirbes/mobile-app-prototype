@@ -4,6 +4,7 @@ import type { MockProfile } from '../types/demo';
 import { fonts, spacing } from '../theme';
 import { makeStyles, useTheme } from '../useTheme';
 import { Avatar } from './Avatar';
+import { useAppStore } from '../store/useAppStore';
 import { DrawerToggle } from './DrawerToggle';
 import { InfoBubble } from './InfoBubble';
 
@@ -19,7 +20,8 @@ type Props = {
 export function LimitedTimersDrawer({ limitedTimers, isHidden, hasDates, onSelect }: Props) {
   const { colors, type } = useTheme();
   const styles = useStyles();
-  const [open, setOpen] = useState(false);
+  // Opens already expanded when you chose Limited-Timers on Home.
+  const [open, setOpen] = useState(() => useAppStore.getState().locationStartView === 'limitedTimers');
   const [info, setInfo] = useState(false);
   return (
     <View style={styles.drawer}>

@@ -1,26 +1,20 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
-import { searchTrackMeta } from '../navigation/tracks';
 import { demoUser } from '../data/mockData';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { findYourGuild } from '../store/matchmaker';
 import { useAppStore } from '../store/useAppStore';
-import { spacing } from '../theme';
+import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 import { GuildList } from './GuildList';
-import { ModeWheel } from './ModeWheel';
-import { ScreenHeading } from './ScreenHeading';
 import { SketchField } from './SketchField';
+import { AstrolabeDial } from './AstrolabeDial';
+import { StyleFocusCard } from './StyleFocusCard';
 
 export function HomeScreen() {
   const styles = useStyles();
   const data = useAppStore();
-  const [index, setIndex] = useState(0);
   const [draft, setDraft] = useState(data.guildRequest);
-  const current = searchTrackMeta[index] ?? searchTrackMeta[0];
-  if (!current) {
-    return null;
-  }
 
   // Locals only: Limited-Timers have their own drawer on the map. Liked, skipped, and blocked people drop out.
   const pool = discoverProfiles({ ...data, activeTrack: 'Commonalities' });
@@ -28,11 +22,12 @@ export function HomeScreen() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      <ScreenHeading
-        title={`How do you want to explore today, ${data.userName}?`}
-        detail={current.detail}
-      />
-      <ModeWheel index={index} onChange={setIndex} onOpen={data.goTo} />
+      <Text style={styles.title} accessibilityRole="header">
+        Where should we look <Text style={styles.titleAccent}>tonight</Text>, {data.userName}?
+      </Text>
+      {/* Opens on the last style you used; picking another on the dial remembers it. */}
+      <StyleFocusCard track={data.activeTrack} onPick={data.setTrack} onEnter={data.goTo} />
+      <AstrolabeDial track={data.activeTrack} onPick={data.setTrack} />
       <SketchField
         value={draft}
         onChangeText={setDraft}
@@ -58,7 +53,7 @@ export function HomeScreen() {
   );
 }
 
-const useStyles = makeStyles(({ colors }) =>
+const useStyles = makeStyles(({ colors, type }) =>
   StyleSheet.create({
   screen: {
     flex: 1,
@@ -67,6 +62,13 @@ const useStyles = makeStyles(({ colors }) =>
     padding: spacing.lg,
     gap: spacing.md,
     paddingBottom: spacing.xxl,
+  },
+  title: {
+    ...type.title,
+  },
+  titleAccent: {
+    fontFamily: fonts.displayItalic,
+    color: colors.sapphireDeep,
   },
   help: {
     color: colors.muted,
