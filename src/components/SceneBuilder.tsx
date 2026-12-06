@@ -74,6 +74,9 @@ export function SceneBuilder({ setting, initial, onSave, onBack, onRemove }: Pro
             placeholderTextColor={colors.inkSoft}
             accessibilityLabel={option?.prompt ?? 'Your scene in your own words'}
             maxLength={SCENE_LINE_MAX}
+            // Wraps so longer lines and examples stay readable at larger display sizes.
+            multiline
+            submitBehavior="blurAndSubmit"
             style={styles.input}
           />
         </View>
@@ -190,6 +193,8 @@ const useStyles = makeStyles(({ colors, type }) =>
     },
     input: {
       minHeight: 44,
+      paddingVertical: spacing.sm,
+      textAlignVertical: 'top',
       fontFamily: fonts.body,
       fontSize: 15,
       color: colors.ink,

@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { mockProfiles } from '../data/mockData.ts';
 import { sceneMoods, sceneSettings } from '../data/scenes.ts';
 import { allStyleWords } from '../types/demo.ts';
-import { isBlockedText, limitedUntil, offeredSettings, rankScenes, sharedLabel } from './scenes.ts';
+import { isBlockedText, limitedUntil, SCENE_LINE_MAX, offeredSettings, rankScenes, sharedLabel } from './scenes.ts';
 
 const locals = mockProfiles.filter((profile) => !profile.isExplorer);
 const day = (text: string) => new Date(`${text}T12:00:00`).getTime();
@@ -19,6 +19,16 @@ describe('scene data', () => {
       assert.ok(profile.scene && settings.includes(profile.scene.setting), profile.name);
       assert.ok(profile.scene && !isBlockedText(profile.scene.line), profile.name);
       assert.ok(profile.styleWords.length >= 1 && profile.styleWords.length <= 3, profile.name);
+    }
+  });
+});
+
+describe('scene prompts', () => {
+  it('give every setting a question and an example line that passes the guard', () => {
+    for (const option of sceneSettings) {
+      assert.ok(option.prompt && option.example, option.name);
+      assert.ok(option.example && option.example.length <= SCENE_LINE_MAX, option.name);
+      assert.ok(option.example && !isBlockedText(option.example), option.name);
     }
   });
 });
