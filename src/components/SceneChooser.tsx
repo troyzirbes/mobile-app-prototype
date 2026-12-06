@@ -12,7 +12,7 @@ type Props = {
 };
 
 // Step 1 of making a scene: choose which scene to create.
-// Limited-time scenes lead, each with its own question; everyday settings follow.
+// Limited-time scenes lead; everyday settings follow. Each scene's question waits for step 2.
 export function SceneChooser({ created, onChoose, onCancel }: Props) {
   const styles = useStyles();
   const settings = offeredSettings();
@@ -23,9 +23,9 @@ export function SceneChooser({ created, onChoose, onCancel }: Props) {
     <View style={styles.wrap}>
       <Text style={styles.step}>Step 1 of 2</Text>
       <Text style={styles.prompt} accessibilityRole="header">
-        {created.length === 0 ? "What's your dream date moment?" : 'Make another scene'}
+        {created.length === 0 ? 'Choose a scene' : 'Make another scene'}
       </Text>
-      <Text style={styles.help}>Choose a scene to create.</Text>
+      <Text style={styles.help}>Then pick a mood and say what you'd do.</Text>
 
       {limited.map((option) => {
         const until = limitedUntil(option.name);
