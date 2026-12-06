@@ -105,7 +105,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     lastRegenTimestamp: now,
     isPaidMember: true,
     isIncognito: false,
-    activeTrack: 'Commonalities',
+    activeTrack: 'Common Ground',
     aestheticStyle: 'All',
     explorerDateRange: null,
     randomSalt: 1,

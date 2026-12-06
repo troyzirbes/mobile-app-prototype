@@ -44,7 +44,7 @@ describe('filterProfilesForTrack', () => {
     const local = filterProfilesForTrack(
       mockProfiles,
       demoUser,
-      'Activities',
+      'Common Ground',
       'All',
       null,
       1,

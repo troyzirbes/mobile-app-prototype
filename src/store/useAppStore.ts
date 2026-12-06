@@ -32,10 +32,11 @@ import {
   type StatusPlace,
   type TrackPicks,
 } from './demoState';
+import { SAVE_VERSION, migrateSave } from './migrateSave';
 
 const STORAGE_KEY = 'spark-local-demo-v4';
 
-const searchTracks = new Set<AppScreen>(['Aesthetic', 'Commonalities', 'Activities', 'Adventure', 'Location']);
+const searchTracks = new Set<AppScreen>(['Aesthetic', 'Common Ground', 'Adventure', 'Location']);
 
 type Actions = {
   refreshEnergy: () => void;
@@ -194,20 +195,8 @@ export const useAppStore = create<AppState>()(
     {
       name: STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
-      // Version 1 (Dec 5, 2026): "learningStageQueue" became "exploringQueue". Older saved demos carry over.
-      // Version 2 (Dec 5, 2026): your own "vibe" status was removed (no screen set it).
-      version: 2,
-      migrate: (persisted, version) => {
-        const saved: Record<string, unknown> = typeof persisted === 'object' && persisted !== null ? { ...persisted } : {};
-        if (version < 1 && 'learningStageQueue' in saved) {
-          saved.exploringQueue = saved.learningStageQueue;
-          delete saved.learningStageQueue;
-        }
-        if (version < 2) {
-          delete saved.vibe;
-        }
-        return saved as Partial<AppState> as AppState;
-      },
+      version: SAVE_VERSION,
+      migrate: (persisted, version) => migrateSave(persisted, version) as Partial<AppState> as AppState,
       partialize: (state) => ({
         energyTokens: state.energyTokens,
         lastRegenTimestamp: state.lastRegenTimestamp,

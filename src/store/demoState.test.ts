@@ -31,7 +31,7 @@ describe('first download', () => {
     assert.equal(initial.blindAudition, false);
     assert.equal(initial.displaySize, 'default');
     assert.equal(initial.reduceMotion, false);
-    assert.equal(initial.activeTrack, 'Commonalities');
+    assert.equal(initial.activeTrack, 'Common Ground');
     assert.deepEqual(
       initial.incomingLikes.map((profile) => profile.id),
       seededIncomingIds,
@@ -156,7 +156,7 @@ describe('track picks', () => {
 describe('after a like', () => {
   it('Exploring first puts them in Exploring, Direct contact opens a chat', () => {
     const base = createInitialDemo(now);
-    const target = discoverProfiles({ ...base, activeTrack: 'Commonalities' })[0];
+    const target = discoverProfiles({ ...base, activeTrack: 'Common Ground' })[0];
     assert.ok(target);
     const exploring = sendLike({ ...base, likePlusExploration: true }, target.id, null, now);
     assert.ok(exploring.data.exploringQueue.some((item) => item.id === target.id));
@@ -169,7 +169,7 @@ describe('after a like', () => {
 
   it('Allow always opens a chat: there is no chat cap', () => {
     const base = createInitialDemo(now);
-    const people = discoverProfiles({ ...base, activeTrack: 'Commonalities' }).slice(0, 4);
+    const people = discoverProfiles({ ...base, activeTrack: 'Common Ground' }).slice(0, 4);
     let data = { ...base, exploringQueue: people };
     for (const person of people) {
       const step = allowDM(data, person.id, now);
@@ -184,7 +184,7 @@ describe('after a like', () => {
 describe('invisible', () => {
   it('turns finding off: likes from discovery are refused', () => {
     const base = { ...createInitialDemo(now), isIncognito: true };
-    const target = discoverProfiles({ ...base, activeTrack: 'Commonalities' })[0];
+    const target = discoverProfiles({ ...base, activeTrack: 'Common Ground' })[0];
     assert.ok(target);
     const result = sendLike(base, target.id, null, now);
     assert.equal(result.ok, false);
@@ -212,7 +212,7 @@ describe('pacing', () => {
     const tomorrow = simulateIncomingLike(first.data, now + DAY_MS);
     assert.equal(tomorrow.ok, true);
 
-    const people = discoverProfiles({ ...base, activeTrack: 'Commonalities' }).slice(0, 2);
+    const people = discoverProfiles({ ...base, activeTrack: 'Common Ground' }).slice(0, 2);
     let data = { ...base, energyTokens: 10 };
     for (const person of people) {
       const step = sendLike(data, person.id, null, now);

@@ -24,16 +24,10 @@ const figures: Record<SearchTrack, Figure> = {
     bright: 4,
   },
   // Two rings of five stars that share a bright star where they overlap.
-  Commonalities: {
+  'Common Ground': {
     stars: [[32, 32], [22, 17], [9, 24], [9, 40], [22, 47], [42, 17], [55, 24], [55, 40], [42, 47]],
     lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 5], [5, 6], [6, 7], [7, 8], [8, 0]],
     bright: 0,
-  },
-  // Mountain ridge with a flag on the summit.
-  Activities: {
-    stars: [[6, 52], [26, 24], [35, 36], [43, 27], [58, 52], [26, 8], [40, 13]],
-    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [1, 5], [5, 6], [6, 1]],
-    bright: 5,
   },
   // Compass rose: four points around a centre.
   Adventure: {
@@ -54,7 +48,7 @@ export function sparklePath(cx: number, cy: number, r: number): string {
   return `M ${cx} ${cy - r} Q ${cx} ${cy} ${cx + r} ${cy} Q ${cx} ${cy} ${cx} ${cy + r} Q ${cx} ${cy} ${cx - r} ${cy} Q ${cx} ${cy} ${cx} ${cy - r} Z`;
 }
 
-// Emblems for the five search styles: gem, linked rings, quest flag, compass, and map pin.
+// Emblems for the four search styles: gem, linked rings, compass, and map pin.
 export function WheelIcon({ track, size = 52, color: givenColor, accent: givenAccent, variant }: Props) {
   const { colors } = useTheme();
   const color = givenColor ?? colors.sapphireDeep;
@@ -103,18 +97,11 @@ export function WheelIcon({ track, size = 52, color: givenColor, accent: givenAc
           <Path d="M 27 24 L 32 54 L 37 24 M 22 12 L 27 24 L 32 12 L 37 24 L 42 12" fill="none" {...stroke} strokeWidth={1.6} />
         </>
       ) : null}
-      {track === 'Commonalities' ? (
+      {track === 'Common Ground' ? (
         <>
           <Circle cx="24" cy="32" r="15" fill="none" {...stroke} />
           <Circle cx="40" cy="32" r="15" fill="none" {...stroke} />
           <Path d={sparklePath(32, 32, 8)} fill={accent} {...stroke} strokeWidth={1.4} />
-        </>
-      ) : null}
-      {track === 'Activities' ? (
-        <>
-          <Path d="M 6 52 L 26 22 L 35 35 L 42 26 L 58 52 Z" fill="none" {...stroke} />
-          <Path d="M 26 22 V 7" fill="none" {...stroke} />
-          <Path d="M 26 8 L 39 12 L 26 17 Z" fill={accent} {...stroke} strokeWidth={1.8} />
         </>
       ) : null}
       {track === 'Adventure' ? (

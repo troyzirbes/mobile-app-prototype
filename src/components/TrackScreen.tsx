@@ -27,10 +27,8 @@ function matchesTag(profile: MockProfile, tag: string, track: SearchTrack): bool
   if (track === 'Aesthetic') {
     return profileStyles(profile).some((style) => style === tag);
   }
-  if (track === 'Activities') {
-    return profile.interests.includes(tag) || profile.bounty.toLowerCase().includes(tag);
-  }
-  return profile.interests.includes(tag);
+  // Common Ground: a shared hobby, or a date bounty (an outing someone is already up for) that mentions it.
+  return profile.interests.includes(tag) || profile.bounty.toLowerCase().includes(tag);
 }
 
 export function TrackScreen() {
@@ -43,7 +41,7 @@ export function TrackScreen() {
   const [titleInset, setTitleInset] = useState(0);
   const track = data.activeScreen;
   // Picks are remembered per search style, so switching styles and coming back keeps them.
-  const pickTrack = track === 'Aesthetic' || track === 'Commonalities' || track === 'Activities' ? track : null;
+  const pickTrack = track === 'Aesthetic' || track === 'Common Ground' ? track : null;
   const picks = pickTrack ? data.trackPicks[pickTrack] : undefined;
   const selected = picks?.selected ?? [];
   const typed = picks?.typed ?? '';
@@ -61,7 +59,7 @@ export function TrackScreen() {
     setPromptOpen(true);
     setFiltersOpen(true);
   }, [track]);
-  if (track !== 'Aesthetic' && track !== 'Commonalities' && track !== 'Activities') {
+  if (track !== 'Aesthetic' && track !== 'Common Ground') {
     return null;
   }
   const chipsEngaged = selected.length > 0;

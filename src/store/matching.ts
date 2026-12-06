@@ -87,7 +87,7 @@ export function filterProfilesForTrack(
   if (track === 'Adventure') {
     return seededOrder(pool, randomSalt);
   }
-  if (track === 'Commonalities') {
+  if (track === 'Common Ground') {
     return [...pool].sort(
       (left, right) =>
         overlapScore(user.interests, right.interests) -

@@ -9,8 +9,7 @@ export type Identity = 'woman' | 'man' | 'nonbinary';
 
 export type SearchTrack =
   | 'Aesthetic'
-  | 'Commonalities'
-  | 'Activities'
+  | 'Common Ground'
   | 'Adventure'
   | 'Location';
 

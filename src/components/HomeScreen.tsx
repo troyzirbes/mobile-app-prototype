@@ -17,7 +17,7 @@ export function HomeScreen() {
   const [draft, setDraft] = useState(data.guildRequest);
 
   // Locals only: Limited-Timers have their own drawer on the map. Liked, skipped, and blocked people drop out.
-  const pool = discoverProfiles({ ...data, activeTrack: 'Commonalities' });
+  const pool = discoverProfiles({ ...data, activeTrack: 'Common Ground' });
   const guild = data.guildRequest ? findYourGuild(data.guildRequest, pool, demoUser) : null;
 
   return (

@@ -24,7 +24,7 @@ The bottom bar changes with the screen. The section you are already in is left o
 | --- | --- |
 | Intro | No contextual bar. The demo controls stay. |
 | Home, App Info | Profile, Likes & Connections (opens the hub), App Info |
-| Aesthetic, Commonalities, Activities, Adventure, Location | Home and the other four tracks |
+| Aesthetic, Common Ground, Adventure, Location | Home and the other three tracks |
 | My Profile, Likes & Connections | Home, Interested, Exploring, Connections, Profile |
 
 An icon glows gold when something is waiting there: likes on Interested, your turn on Exploring, an unanswered message on Connections. Likes & Connections on the Home bar glows if any of those do.
@@ -68,10 +68,9 @@ Activities (all free, all on the device; the other person's answers are simulate
 
 | Track | What you do | Result |
 | --- | --- | --- |
-| Home | Spin the five styles, press the front one, or type a style and Update. | Opens that track. |
+| Home | Tap a style on the dial (or swipe the card), then Enter. | Opens that track. |
 | Aesthetic | Pick style tags, Update. | Avatar grid. A person opens their profile. |
-| Commonalities | Pick hobbies, Update. | Overlap scores, or overlapping circles when two or more tags are on. |
-| Activities | Pick hobbies, Update. | Date bounties, drawn as overlapping circles when two or more tags are on. |
+| Common Ground | Pick hobbies, Update. | People who share a hobby or have a date bounty (an outing they're already up for) that mentions it, drawn as overlapping circles when two or more tags are on. Merged Commonalities and Activities on Dec 6, 2026. |
 | Adventure | Read the rules, Let's go, answer a prompt. | Another round, stop, or save Chat / Dates / IRL Friends into Exploring. |
 | Location | Optional status and a date window. | Residents on the sketch map. Limited-Timers only in their drawer, and only when their dates overlap. |
 
@@ -114,7 +113,7 @@ Add a status takes a short line and where to show it: no location, your approxim
 
 Home asks "Where should we look tonight?" and shows one focus card above a half astrolabe dial.
 
-- The dial holds the five search styles as numbered nodes (I Aesthetic, II Commonalities, III Activities, IV Adventure, V Location). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
+- The dial holds the four search styles as numbered nodes (I Aesthetic, II Common Ground, III Adventure, IV Location). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
 - The card shows the picked style's icon, number, name, one-line description, and "Enter [style] →", which opens that search style.
 - Home opens on the style you used last (`activeTrack`); picking one on the dial remembers it.
 - When Location is picked, the card offers Locals or Limited-Timers (`locationStartView`, remembered). Limited-Timers opens Location with the Limited-Timers drawer already expanded.
@@ -131,7 +130,7 @@ The text box under the astrolabe dial ("Or find your guild") turns a plain-langu
 
 ## Invisibility Potion
 
-The Invisibility Potion (the setting; while it's on you're **Invisible**; called Incognito until Dec 5, 2026; `isIncognito` in the code) works both ways: nobody can find you, and you can't find anyone. Home and all five search styles show "You're invisible" with **Become visible** and a link to Likes & Connections. Sending a like or intro note is refused. Reciprocating, Exploring, Allow, and existing chats still work.
+The Invisibility Potion (the setting; while it's on you're **Invisible**; called Incognito until Dec 5, 2026; `isIncognito` in the code) works both ways: nobody can find you, and you can't find anyone. Home and all four search styles show "You're invisible" with **Become visible** and a link to Likes & Connections. Sending a like or intro note is refused. Reciprocating, Exploring, Allow, and existing chats still work.
 
 ## Removed: chat cap
 

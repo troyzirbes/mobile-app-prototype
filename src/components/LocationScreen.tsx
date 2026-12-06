@@ -42,7 +42,7 @@ export function LocationScreen() {
   const picks = data.trackPicks.Location ?? { selected: [], typed: '' };
   const hidden = (profileId: string) => !photosRevealed(data, profileId);
 
-  const locals = discoverProfiles({ ...data, activeTrack: 'Commonalities' }).filter((profile) =>
+  const locals = discoverProfiles({ ...data, activeTrack: 'Common Ground' }).filter((profile) =>
     matchesFilters(profile, picks.selected, picks.typed),
   );
   const explorers = data.locationLocalOnly

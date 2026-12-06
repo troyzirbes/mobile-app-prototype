@@ -72,7 +72,7 @@ export function StyleFocusCard({ track, onPick, onEnter }: Props) {
             <WheelIcon track={meta.id} size={68} />
           </View>
           <View style={styles.body}>
-            <Text style={styles.counter}>{`${NUMERALS[index] ?? ''} / V`}</Text>
+            <Text style={styles.counter}>{`${NUMERALS[index] ?? ''} / ${NUMERALS[searchTrackMeta.length - 1] ?? ''}`}</Text>
             <Text style={styles.title} accessibilityRole="header">
               {meta.id}
             </Text>

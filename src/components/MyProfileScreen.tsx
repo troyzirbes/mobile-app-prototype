@@ -58,7 +58,7 @@ export function MyProfileScreen() {
             }
           />
           <Text style={styles.description}>
-            {interests.length > 0 ? `Commonalities matches you on ${interests.length} of these.` : 'Pick at least one so Commonalities has something to match.'}
+            {interests.length > 0 ? `Common Ground matches you on ${interests.length} of these.` : 'Pick at least one so Common Ground has something to match.'}
           </Text>
         </View>
 

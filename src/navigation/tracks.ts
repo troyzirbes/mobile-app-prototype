@@ -16,16 +16,11 @@ export const searchTrackMeta: TrackMeta[] = [
     detail: 'Style tags: Athletic, Alternative, Minimalist, High-Fashion, Outdoorsy.',
   },
   {
-    id: 'Commonalities',
-    blurb: 'Shared hobbies, tastes, and core values.',
+    // Commonalities and Activities, merged Dec 6, 2026: both started from your hobbies.
+    id: 'Common Ground',
+    blurb: 'Shared hobbies, and plans people are already up for.',
     line: 'Who intrigues you',
-    detail: 'Overlap on hobbies and the interests already on your profile.',
-  },
-  {
-    id: 'Activities',
-    blurb: 'Things to do together tonight or this weekend.',
-    line: 'What fulfills you',
-    detail: 'Date bounties: an outing someone is already willing to do.',
+    detail: 'Overlap on the interests on your profile, plus date bounties: outings someone is already willing to do.',
   },
   {
     id: 'Adventure',

@@ -6,11 +6,12 @@ import type { SearchTrack } from '../types/demo';
 import { makeStyles, useTheme } from '../useTheme';
 import { WheelIcon, sparklePath } from './WheelIcon';
 
-// A half astrolabe rising from the bottom of Home. The five search styles sit on its middle ring.
+// A half astrolabe rising from the bottom of Home. The search styles sit on its middle ring.
 const NODE = 52;
 const NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
-// Node angles, left to right, in degrees above the horizon.
-const ANGLES = [150, 120, 90, 60, 30];
+// Node angles, left to right, in degrees above the horizon, spread evenly between 150 and 30.
+const COUNT = searchTrackMeta.length;
+const ANGLES = searchTrackMeta.map((_, index) => (COUNT === 1 ? 90 : 150 - (index * 120) / (COUNT - 1)));
 const MAX_WIDTH = 380;
 
 type Props = {
