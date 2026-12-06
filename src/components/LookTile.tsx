@@ -34,7 +34,7 @@ export function LookTile({ match, picked, hidden, width, onOpen }: Props) {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityHint="Opens their dossier"
+      accessibilityHint="Opens their profile"
       onPress={onOpen}
       style={({ pressed }) => [styles.tile, { width }, pressed ? styles.pressed : null]}
     >

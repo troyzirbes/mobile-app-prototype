@@ -50,11 +50,11 @@ export function LookCard({ match, picked, hidden, onOpen }: Props) {
       <StylePills words={profile.styleWords} picked={picked} />
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Open ${first}'s dossier`}
+        accessibilityLabel={`Open ${first}'s profile`}
         onPress={onOpen}
         style={({ pressed }) => [styles.open, pressed ? styles.pressed : null]}
       >
-        <Text style={styles.openText}>Open Dossier →</Text>
+        <Text style={styles.openText}>Open Profile →</Text>
       </Pressable>
     </View>
   );
