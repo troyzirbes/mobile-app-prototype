@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { sceneSettings } from '../data/scenes';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
-import { limitedUntil, rankScenes } from '../store/scenes';
+import { rankScenes } from '../store/scenes';
 import { useAppStore } from '../store/useAppStore';
-import { fonts, spacing } from '../theme';
+import { spacing } from '../theme';
 import { makeStyles } from '../useTheme';
+import { MyScenesList } from './MyScenesList';
 import { SceneBuilder } from './SceneBuilder';
 import { SceneChooser } from './SceneChooser';
 import { SceneCard } from './SceneCard';
@@ -43,6 +43,16 @@ export function MakeASceneScreen() {
         </Text>
       </View>
 
+      {/* Your scenes sit above step 1 too, so you can see what's done while you choose the next one. */}
+      {mine.length > 0 && current.kind !== 'build' ? (
+        <MyScenesList
+          scenes={mine}
+          onEdit={(setting) => setStep({ kind: 'build', setting })}
+          onDelete={data.removeScene}
+          onAdd={current.kind === 'list' ? () => setStep({ kind: 'choose' }) : undefined}
+        />
+      ) : null}
+
       {current.kind === 'choose' ? (
         <SceneChooser
           created={mine.map((scene) => scene.setting)}
@@ -68,35 +78,7 @@ export function MakeASceneScreen() {
               : undefined
           }
         />
-      ) : (
-        <View style={styles.mineList}>
-          <Text style={styles.mineHeading}>{mine.length === 1 ? 'Your scene' : `Your scenes · ${mine.length}`}</Text>
-          {mine.map((scene) => {
-            const until = limitedUntil(scene.setting);
-            const ended = !until && sceneSettings.some((option) => option.name === scene.setting && option.limited);
-            return (
-              <View key={scene.setting} style={styles.mine}>
-                {until || ended ? (
-                  <Text style={styles.mineNote}>{until ? `✦ Limited time · ${until.replace(/ /g, '\u00a0')}` : '✦ Limited time · Ended'}</Text>
-                ) : null}
-                <Text style={styles.mineScene}>{`${scene.setting} · ${scene.mood}`}</Text>
-                {scene.line ? <Text style={styles.mineLine}>{`“${scene.line}”`}</Text> : null}
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`Edit your ${scene.setting} scene`}
-                  onPress={() => setStep({ kind: 'build', setting: scene.setting })}
-                  style={styles.edit}
-                >
-                  <Text style={styles.editText}>Edit</Text>
-                </Pressable>
-              </View>
-            );
-          })}
-          <Pressable accessibilityRole="button" onPress={() => setStep({ kind: 'choose' })} style={styles.another}>
-            <Text style={styles.anotherText}>+ Make another scene</Text>
-          </Pressable>
-        </View>
-      )}
+      ) : null}
 
       {ranked.length === 0 ? (
         <Text style={styles.empty}>No scenes nearby right now. Check back after the next new scene drops.</Text>
@@ -156,62 +138,6 @@ const useStyles = makeStyles(({ colors, type }) =>
     title: {
       ...type.title,
       textAlign: 'center',
-    },
-    mineList: {
-      gap: spacing.md,
-    },
-    mineHeading: {
-      ...type.label,
-      color: colors.gold,
-    },
-    another: {
-      minHeight: 44,
-      justifyContent: 'center',
-      alignItems: 'center',
-      borderWidth: 1,
-      borderStyle: 'dashed',
-      borderColor: colors.gold,
-      backgroundColor: colors.parchmentStrong,
-    },
-    anotherText: {
-      ...type.button,
-      color: colors.ink,
-    },
-    mine: {
-      backgroundColor: colors.inverse,
-      borderWidth: 1,
-      borderColor: colors.goldCore,
-      padding: spacing.lg,
-      gap: spacing.sm,
-      alignItems: 'flex-start',
-    },
-    mineScene: {
-      fontFamily: fonts.display,
-      fontSize: 22,
-      lineHeight: 28,
-      color: colors.onInverse,
-    },
-    mineLine: {
-      fontFamily: fonts.displayItalic,
-      fontSize: 17,
-      lineHeight: 24,
-      color: colors.onInverse,
-    },
-    mineNote: {
-      ...type.label,
-      color: colors.goldLight,
-    },
-    edit: {
-      minHeight: 44,
-      justifyContent: 'center',
-      paddingHorizontal: spacing.md,
-      borderWidth: 1,
-      borderColor: colors.goldCore,
-      marginTop: spacing.xs,
-    },
-    editText: {
-      ...type.button,
-      color: colors.goldLight,
     },
     feed: {
       gap: spacing.lg,

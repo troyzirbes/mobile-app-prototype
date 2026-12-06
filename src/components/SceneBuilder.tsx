@@ -103,7 +103,7 @@ export function SceneBuilder({ setting, initial, onSave, onBack, onRemove }: Pro
       {!ready && !blocked ? <Text style={styles.hint}>Pick a mood to make this scene.</Text> : null}
       {onRemove ? (
         <Pressable accessibilityRole="button" onPress={onRemove} style={styles.remove}>
-          <Text style={styles.removeText}>Remove this scene</Text>
+          <Text style={styles.removeText}>Delete this scene</Text>
         </Pressable>
       ) : null}
     </View>
