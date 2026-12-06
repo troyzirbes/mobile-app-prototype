@@ -74,7 +74,9 @@ export function ContextualNav() {
             <View style={[styles.iconWrap, glow && styles.iconGlow, selected && styles.iconOn]}>
               <NavIcon name={iconFor(item)} selected={selected} />
             </View>
-            <Text style={[styles.label, selected && styles.labelOn]}>{item.label}</Text>
+            <Text style={[styles.label, selected && styles.labelOn]} numberOfLines={1}>
+              {item.label}
+            </Text>
           </Pressable>
         );
       })}
@@ -98,6 +100,7 @@ const useStyles = makeStyles(({ colors }) =>
     gap: spacing.xs,
     paddingHorizontal: 2,
     minHeight: 44,
+    minWidth: 0,
   },
   iconWrap: {
     width: 32,
@@ -126,6 +129,7 @@ const useStyles = makeStyles(({ colors }) =>
     letterSpacing: 0,
     textTransform: 'uppercase',
     textAlign: 'center',
+    alignSelf: 'stretch',
   },
   labelOn: {
     color: colors.ink,

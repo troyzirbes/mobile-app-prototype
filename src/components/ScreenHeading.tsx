@@ -72,7 +72,8 @@ const useStyles = makeStyles(({ colors, type }) =>
     textAlign: 'center',
   },
   titleStart: {
-    flexShrink: 0,
+    // Wrap rather than push the icon off screen on narrow or zoomed screens.
+    flexShrink: 1,
     flexGrow: 0,
     textAlign: 'left',
   },

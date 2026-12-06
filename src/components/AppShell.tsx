@@ -26,7 +26,8 @@ export function AppShell() {
   const statusMessage = useAppStore((state) => state.statusMessage);
   const userName = useAppStore((state) => state.userName);
   const invisible = useAppStore((state) => state.isIncognito);
-  const scale = useAppStore((state) => displayScale[state.displaySize]);
+  // An unknown saved size falls back to normal rather than collapsing the layout.
+  const scale = useAppStore((state) => displayScale[state.displaySize] ?? 1);
   const [box, setBox] = useState<{ width: number; height: number } | null>(null);
 
   // The demo needs a name first: without one, always go back to the intro.

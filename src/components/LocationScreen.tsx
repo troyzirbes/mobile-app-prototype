@@ -77,7 +77,7 @@ export function LocationScreen() {
     <View style={styles.screen}>
       <View style={styles.top}>
         <ScreenHeading
-          title={`Looking for now or later,\n${data.userName}?`}
+          title={`Looking for now or later, ${data.userName}?`}
           detail="Drag and pinch to explore. Circles are approximate areas, never exact spots. Limited-Timers stay in their own drawer."
           mark={<WheelIcon track="Location" size={32} />}
         />
