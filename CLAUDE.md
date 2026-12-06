@@ -30,6 +30,7 @@ A local, on-device demo. No login, server, database, SMS, payments, photo upload
 | `design/dating-app.excalidraw` | Editable source of the wireframes (open at excalidraw.com) |
 | `design/dummy-profiles/`, `design/reference/` | Profile art and reference images |
 | `docs/cursor-handoff.md` | What Cursor knew when the project moved to Claude (Dec 5, 2026) |
+| `docs/gemini-handoff.md`, `docs/briefs/` | Catch-up notes and design briefs for Gemini, the concept designer |
 | `archive/` | Earlier experiments (energy card, swipe deck, discovery deck), kept for the case-study story; not type-checked |
 
 When building or changing a screen, look at the matching wireframe in `design/wireframes/` first.
