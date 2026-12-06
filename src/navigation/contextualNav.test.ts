@@ -11,8 +11,8 @@ describe('contextualNav', () => {
   });
 
   it('omits the active discovery track', () => {
-    const labels = contextualNav('Aesthetic').map((item) => item.label);
-    assert.equal(labels.includes('Aesthetic'), false);
+    const labels = contextualNav('Make a Scene').map((item) => item.label);
+    assert.equal(labels.includes('Make a Scene'), false);
     assert.deepEqual(labels, ['Home', 'Common Ground', 'Adventure', 'Location']);
   });
 

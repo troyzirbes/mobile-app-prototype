@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { mockProfiles } from '../data/mockData.ts';
+import { sceneMoods, sceneSettings } from '../data/scenes.ts';
+import { allStyleWords } from '../types/demo.ts';
+import { isBlockedText, limitedUntil, offeredSettings, rankScenes, sharedLabel } from './scenes.ts';
+
+const locals = mockProfiles.filter((profile) => !profile.isExplorer);
+const day = (text: string) => new Date(`${text}T12:00:00`).getTime();
+
+describe('scene data', () => {
+  it('gives every local a scene from the catalog and one to three style words', () => {
+    const moods = sceneMoods.map((option) => option.name);
+    const settings = sceneSettings.map((option) => option.name);
+    assert.equal(allStyleWords.length, 14);
+    for (const profile of locals) {
+      assert.ok(profile.scene, profile.name);
+      assert.ok(profile.scene && moods.includes(profile.scene.mood), profile.name);
+      assert.ok(profile.scene && settings.includes(profile.scene.setting), profile.name);
+      assert.ok(profile.scene && !isBlockedText(profile.scene.line), profile.name);
+      assert.ok(profile.styleWords.length >= 1 && profile.styleWords.length <= 3, profile.name);
+    }
+  });
+});
+
+describe('limited-time scenes', () => {
+  it('are offered only inside their dates', () => {
+    const december = offeredSettings(day('2026-12-06')).map((option) => option.name);
+    assert.ok(december.includes('Holiday Chalet'));
+    assert.ok(!december.includes("New Year's Sparkle"));
+    const newYear = offeredSettings(day('2026-12-31')).map((option) => option.name);
+    assert.ok(newYear.includes("New Year's Sparkle"));
+    const spring = offeredSettings(day('2027-03-01')).map((option) => option.name);
+    assert.ok(!spring.includes('Holiday Chalet'));
+    assert.ok(spring.includes('Rooftop Dusk'));
+  });
+
+  it('show a badge date only while running', () => {
+    assert.equal(limitedUntil('Holiday Chalet', day('2026-12-06')), 'Until Jan 5');
+    assert.equal(limitedUntil('Holiday Chalet', day('2027-02-01')), null);
+    assert.equal(limitedUntil('Rooftop Dusk', day('2026-12-06')), null);
+  });
+});
+
+describe('isBlockedText', () => {
+  it('blocks body, skin, background, and type words', () => {
+    for (const text of ['with a curvy girl', 'skin tone', 'Asian', 'black men', 'my type', 'exotic', 'muscular']) {
+      assert.ok(isBlockedText(text), text);
+    }
+  });
+
+  it('allows everyday scene words', () => {
+    for (const text of ['Hot coffee, slow walk', 'a short walk', 'feet up by the fire', 'black coffee', 'a beautiful view', '']) {
+      assert.ok(!isBlockedText(text), text);
+    }
+  });
+});
+
+describe('rankScenes', () => {
+  it('lists every local A to Z before you have a scene', () => {
+    const ranked = rankScenes(locals, null);
+    assert.equal(ranked.length, locals.length);
+    const names = ranked.map((match) => match.profile.name);
+    assert.deepEqual(names, [...names].sort((left, right) => left.localeCompare(right)));
+  });
+
+  it('puts your setting first, then your mood', () => {
+    const ranked = rankScenes(locals, { mood: 'Intimate', setting: 'Candlelit Booth', line: '' });
+    const first = ranked[0];
+    assert.ok(first && first.sharesSetting && first.sharesMood);
+    assert.equal(first && sharedLabel(first), 'Same scene as yours');
+    const firstMoodOnly = ranked.findIndex((match) => !match.sharesSetting && match.sharesMood);
+    const lastSetting = ranked.map((match) => match.sharesSetting).lastIndexOf(true);
+    assert.ok(firstMoodOnly > lastSetting);
+  });
+});

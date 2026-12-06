@@ -17,11 +17,11 @@ type Figure = { stars: Star[]; lines: Array<[number, number]>; bright: number };
 // Each search style as a constellation tracing the same silhouette as its emblem.
 // Lines join stars by index; "bright" is the named star, drawn as the gold sparkle.
 const figures: Record<SearchTrack, Figure> = {
-  // Gem: crown, girdle, and point.
-  Aesthetic: {
-    stars: [[22, 12], [42, 12], [52, 25], [12, 25], [32, 55], [32, 25]],
-    lines: [[0, 1], [1, 2], [2, 4], [4, 3], [3, 0], [3, 2], [0, 5], [1, 5]],
-    bright: 4,
+  // Clapperboard: the board, its hinged clapper, and the moment at its centre.
+  'Make a Scene': {
+    stars: [[12, 28], [52, 28], [52, 54], [12, 54], [10, 20], [48, 10], [32, 41]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [4, 5], [5, 1]],
+    bright: 6,
   },
   // Two rings of five stars that share a bright star where they overlap.
   'Common Ground': {
@@ -90,11 +90,12 @@ export function WheelIcon({ track, size = 52, color: givenColor, accent: givenAc
   };
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64">
-      {track === 'Aesthetic' ? (
+      {track === 'Make a Scene' ? (
         <>
-          <Path d="M 22 12 H 42 L 50 24 H 14 Z" fill={accent} {...stroke} />
-          <Path d="M 14 24 L 32 54 L 50 24" fill="none" {...stroke} />
-          <Path d="M 27 24 L 32 54 L 37 24 M 22 12 L 27 24 L 32 12 L 37 24 L 42 12" fill="none" {...stroke} strokeWidth={1.6} />
+          <Path d="M 12 28 H 52 V 54 H 12 Z" fill={accent} {...stroke} />
+          <Path d="M 12 28 L 10 20 L 48 10 L 52 28" fill="none" {...stroke} />
+          <Path d="M 21 17.6 L 26 27 M 31 15 L 36 27 M 41 12.3 L 45 27" fill="none" {...stroke} strokeWidth={1.6} />
+          <Path d="M 32 35 L 34 39.5 L 38.5 41 L 34 42.5 L 32 47 L 30 42.5 L 25.5 41 L 30 39.5 Z" fill={color} stroke="none" />
         </>
       ) : null}
       {track === 'Common Ground' ? (

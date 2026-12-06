@@ -24,7 +24,7 @@ The bottom bar changes with the screen. The section you are already in is left o
 | --- | --- |
 | Intro | No contextual bar. The demo controls stay. |
 | Home, App Info | Profile, Likes & Connections (opens the hub), App Info |
-| Aesthetic, Common Ground, Adventure, Location | Home and the other three tracks |
+| Make a Scene, Common Ground, Adventure, Location | Home and the other three tracks |
 | My Profile, Likes & Connections | Home, Interested, Exploring, Connections, Profile |
 
 An icon glows gold when something is waiting there: likes on Interested, your turn on Exploring, an unanswered message on Connections. Likes & Connections on the Home bar glows if any of those do.
@@ -69,7 +69,7 @@ Activities (all free, all on the device; the other person's answers are simulate
 | Track | What you do | Result |
 | --- | --- | --- |
 | Home | Tap a style on the dial (or swipe the card), then Enter. | Opens that track. |
-| Aesthetic | Search style words, pick up to three of 14 self-chosen style words, switch Spotlight / Grid. Body and background words are blocked with a gentle note. | Locals as a look-book: one card at a time (Spotlight) or a grid, in A to Z order until you pick, then most shared style words first. Speed Running shows a Style Crest (their words and quote) in place of the photo. |
+| Make a Scene | Build your scene ("What's your dream date moment?"): one mood, one setting, and an optional line of up to 80 characters. Lines with body or background words can't be saved. Edit any time. | Locals as Scene Cards: limited-time badge, photo (or a scene crest with Speed Running), setting and mood, their line, up to three style words, then name and age. Same setting as yours first, then same mood, then A to Z. Tapping a card opens the profile. |
 | Common Ground | Opens on your first three interests. Toggle up to three hobby chips (a fourth tap explains the limit; + More reveals the rest), or search names, hobbies, and plans. | A ranked feed of locals: most picked hobbies shared, then a plan (date bounty) tagged with a picked hobby, then live now. A matching plan shows as a gold callout; otherwise a line of shared hobbies. Colored dots match the chip colors. No results offers Clear search text and Reset to my interests. Merged Commonalities and Activities on Dec 6, 2026; feed design by Gemini. |
 | Adventure | Read the rules, Let's go, answer a prompt. | Another round, stop, or save Chat / Dates / IRL Friends into Exploring. |
 | Location | Optional status and a date window. | Residents on the sketch map. Limited-Timers only in their drawer, and only when their dates overlap. |
@@ -113,7 +113,7 @@ Add a status takes a short line and where to show it: no location, your approxim
 
 Home asks "Where should we look tonight?" and shows one focus card above a half astrolabe dial.
 
-- The dial holds the four search styles as numbered nodes (I Aesthetic, II Common Ground, III Adventure, IV Location). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
+- The dial holds the four search styles as numbered nodes (I Make a Scene, II Common Ground, III Adventure, IV Location). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
 - The card shows the picked style's icon, number, name, one-line description, and "Enter [style] →", which opens that search style.
 - Home opens on the style you used last (`activeTrack`); picking one on the dial remembers it.
 - When Location is picked, the card offers Locals or Limited-Timers (`locationStartView`, remembered). Limited-Timers opens Location with the Limited-Timers drawer already expanded.

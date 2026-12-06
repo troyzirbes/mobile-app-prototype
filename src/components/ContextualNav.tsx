@@ -7,7 +7,7 @@ import { makeStyles } from '../useTheme';
 import type { SearchTrack } from '../types/demo';
 import { NavIcon, type NavIconName } from './NavIcon';
 
-const tracks: SearchTrack[] = ['Aesthetic', 'Common Ground', 'Adventure', 'Location'];
+const tracks: SearchTrack[] = ['Make a Scene', 'Common Ground', 'Adventure', 'Location'];
 
 function iconFor(item: NavItem): NavIconName | SearchTrack {
   const track = tracks.find((name) => name === item.screen);

@@ -89,9 +89,9 @@ describe('filterProfilesForTrack', () => {
     assert.equal(unset.length, 0);
   });
 
-  it('keeps Aesthetic to locals and scores shared interests', () => {
-    const aesthetic = filterProfilesForTrack(mockProfiles, demoUser, 'Aesthetic', null, 1, []);
-    assert.ok(aesthetic.length > 0 && aesthetic.every((profile) => !profile.isExplorer));
+  it('keeps Make a Scene to locals and scores shared interests', () => {
+    const scenes = filterProfilesForTrack(mockProfiles, demoUser, 'Make a Scene', null, 1, []);
+    assert.ok(scenes.length > 0 && scenes.every((profile) => !profile.isExplorer));
     assert.ok(overlapScore(demoUser.interests, ['climbing', 'cooking']) > 0);
   });
 });

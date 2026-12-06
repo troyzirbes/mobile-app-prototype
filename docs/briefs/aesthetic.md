@@ -1,6 +1,6 @@
 # Design brief: the Aesthetic page
 
-> **Status (Dec 6, 2026): built.** Troy picked Gemini's "Single-Spotlight Look-Book Card + Minimal Grid Toggle" concept, now live in `src/components/AestheticScreen.tsx`. The guard and ranking are in `src/store/aesthetic.ts`. The brief below is kept as written for the case study.
+> **Status (Dec 6, 2026): built, then retired the same day.** Gemini's "Single-Spotlight Look-Book Card + Minimal Grid Toggle" concept was built, then replaced by Make a Scene (see `docs/briefs/make-a-scene.md`). The look-book code is in `archive/2026-12-aesthetic-lookbook/`. The guardrails below still apply. The brief is kept as written for the case study.
 
 For Gemini (concept design). Claude Code builds whatever concept Troy picks. Read `docs/gemini-handoff.md` first for the design system and naming.
 

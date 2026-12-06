@@ -1,0 +1,127 @@
+import { sceneMoods, sceneSettings, type SceneOption } from '../data/scenes';
+import type { MockProfile, Scene } from '../types/demo';
+
+// Make a Scene: people connect over a dream date moment (a mood, a setting, and a line),
+// not over how they look.
+
+// Words that describe someone's body or background instead of the moment.
+// A scene line containing any of them can't be saved; a gentle note explains why.
+// Everyday words that are mostly about places ("hot coffee", "a short walk", "feet up") are left out.
+const blockedWords = [
+  // Body, height, weight, and physical features
+  'height', 'weight', 'weighs', 'skinny', 'slim', 'slender', 'fat', 'chubby', 'curvy', 'curves', 'thick',
+  'petite', 'plus size', 'plus-size', 'muscle', 'muscles', 'muscular', 'buff', 'ripped', 'jacked', 'abs',
+  'six pack', 'dad bod', 'body', 'bodies', 'physique', 'chest', 'butt', 'booty', 'breasts', 'boobs', 'hips',
+  'waist', 'blue eyes', 'blonde', 'blond', 'brunette', 'redhead', 'ginger', 'bald', 'hairy',
+  // Skin tone
+  'skin', 'skin tone', 'complexion', 'pale', 'dark skinned', 'light skinned', 'fair skinned',
+  // Race, ethnicity, nationality, and background
+  'race', 'racial', 'ethnic', 'ethnicity', 'nationality', 'heritage', 'descent',
+  'asian', 'latino', 'latina', 'latinx', 'hispanic', 'african', 'caucasian', 'european', 'arab', 'indian',
+  'middle eastern', 'indigenous', 'islander', 'pacific islander', 'mixed race', 'biracial',
+  // Fetish and "type" language
+  'exotic', 'fetish', 'kink', 'kinky', 'my type', 'lookalike',
+];
+
+// Color words are fine for things ("black coffee"), but not as a way to describe people.
+const peopleWords = 'man|men|woman|women|guy|guys|girl|girls|boy|boys|people|person|dude|dudes|lady|ladies';
+const colorOfPeople = new RegExp(`\\b(black|white|brown|yellow|red|dark|light)\\s+(${peopleWords})\\b`);
+
+export const SCENE_LINE_MAX = 80;
+
+function normalize(text: string): string {
+  return text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z&\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function hasPhrase(text: string, phrase: string): boolean {
+  return new RegExp(`(^|[\\s-])${phrase.replace(/[-]/g, '\\-')}($|[\\s-])`).test(text);
+}
+
+// True when text describes bodies or backgrounds instead of the moment.
+export function isBlockedText(text: string): boolean {
+  const value = normalize(text);
+  if (!value) {
+    return false;
+  }
+  return colorOfPeople.test(value) || blockedWords.some((word) => hasPhrase(value, word));
+}
+
+// Today's date as YYYY-MM-DD in local time, so date windows compare as plain strings.
+function localDay(now: number): string {
+  const date = new Date(now);
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+// Everyday options are always offered; limited-time ones only inside their dates.
+export function isOffered(option: SceneOption, now = Date.now()): boolean {
+  if (!option.limited) {
+    return true;
+  }
+  const today = localDay(now);
+  return today >= option.limited.startDate && today <= option.limited.endDate;
+}
+
+export function offeredMoods(now = Date.now()): SceneOption[] {
+  return sceneMoods.filter((option) => isOffered(option, now));
+}
+
+export function offeredSettings(now = Date.now()): SceneOption[] {
+  return sceneSettings.filter((option) => isOffered(option, now));
+}
+
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// "Until Jan 5" when this setting is a limited-time scene running now; otherwise null.
+export function limitedUntil(settingName: string, now = Date.now()): string | null {
+  const option = sceneSettings.find((item) => item.name === settingName);
+  if (!option?.limited || !isOffered(option, now)) {
+    return null;
+  }
+  const [, month, day] = option.limited.endDate.split('-').map(Number);
+  return `Until ${monthNames[(month ?? 1) - 1] ?? ''} ${day ?? ''}`.trim();
+}
+
+export type SceneMatch = {
+  profile: MockProfile;
+  scene: Scene;
+  sharesSetting: boolean;
+  sharesMood: boolean;
+};
+
+// Everyone with a scene. With your scene saved, the same setting comes first, then the same mood;
+// otherwise (and within ties) first names A to Z. Never popularity or looks.
+export function rankScenes(pool: MockProfile[], mine: Scene | null): SceneMatch[] {
+  return pool
+    .flatMap((profile) =>
+      profile.scene
+        ? [
+            {
+              profile,
+              scene: profile.scene,
+              sharesSetting: mine !== null && profile.scene.setting === mine.setting,
+              sharesMood: mine !== null && profile.scene.mood === mine.mood,
+            },
+          ]
+        : [],
+    )
+    .sort((left, right) => {
+      const score = (match: SceneMatch) => (match.sharesSetting ? 2 : 0) + (match.sharesMood ? 1 : 0);
+      return score(right) - score(left) || left.profile.name.localeCompare(right.profile.name);
+    });
+}
+
+// What the card says about how their scene meets yours.
+export function sharedLabel(match: SceneMatch): string | null {
+  if (match.sharesSetting && match.sharesMood) {
+    return 'Same scene as yours';
+  }
+  if (match.sharesSetting) {
+    return 'Your setting too';
+  }
+  if (match.sharesMood) {
+    return 'Your mood too';
+  }
+  return null;
+}

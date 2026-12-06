@@ -19,27 +19,32 @@ describe('migrateSave', () => {
     assert.equal(saved.activeTrack, 'Common Ground');
     assert.equal(saved.activeScreen, 'Common Ground');
     assert.deepEqual(saved.trackPicks, {
-      Aesthetic: { selected: ['Athletic'], typed: '' },
       'Common Ground': { selected: ['climbing', 'cooking', 'museums'], typed: 'tonight' },
     });
   });
 
   it('leaves current saves alone', () => {
     const current = { activeTrack: 'Location', activeScreen: 'Home', trackPicks: {} };
-    assert.deepEqual(migrateSave(current, 3), current);
+    assert.deepEqual(migrateSave(current, 5), current);
   });
 });
 
-describe('migrateSave to style words', () => {
-  it('carries old Aesthetic tags onto the new style words and drops the old filter', () => {
+describe('migrateSave to Make a Scene', () => {
+  it('moves Aesthetic saves onto Make a Scene and drops the look-book settings', () => {
     const saved = migrateSave(
       {
+        activeTrack: 'Aesthetic',
+        activeScreen: 'Aesthetic',
         aestheticStyle: 'Athletic',
-        trackPicks: { Aesthetic: { selected: ['High-Fashion', 'Alternative', 'Athletic'], typed: 'coat' } },
+        aestheticView: 'grid',
+        trackPicks: { Aesthetic: { selected: ['High-Fashion'], typed: 'coat' }, Location: { selected: [], typed: 'park' } },
       },
       3,
     );
+    assert.equal(saved.activeTrack, 'Make a Scene');
+    assert.equal(saved.activeScreen, 'Make a Scene');
     assert.equal('aestheticStyle' in saved, false);
-    assert.deepEqual(saved.trackPicks, { Aesthetic: { selected: ['Tailored', 'Alt & Inked', 'Athletic'], typed: 'coat' } });
+    assert.equal('aestheticView' in saved, false);
+    assert.deepEqual(saved.trackPicks, { Location: { selected: [], typed: 'park' } });
   });
 });

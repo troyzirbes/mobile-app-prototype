@@ -10,10 +10,11 @@ export type TrackMeta = {
 
 export const searchTrackMeta: TrackMeta[] = [
   {
-    id: 'Aesthetic',
-    blurb: 'How they look, dress, and carry themselves.',
-    line: 'Who attracts you',
-    detail: 'Style tags: Athletic, Alternative, Minimalist, High-Fashion, Outdoorsy.',
+    // Replaced Aesthetic on Dec 6, 2026: connect over a dream date moment, not looks.
+    id: 'Make a Scene',
+    blurb: 'Dream date moments: a mood, a setting, a line.',
+    line: 'Whose scene would you step into',
+    detail: 'Build your own scene, then browse the moments other people dream up.',
   },
   {
     // Commonalities and Activities, merged Dec 6, 2026: both started from your hobbies.

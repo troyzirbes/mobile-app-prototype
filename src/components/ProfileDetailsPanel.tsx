@@ -41,6 +41,7 @@ export function ProfileDetailsPanel({
   const first = profile.name.split(' ')[0] ?? profile.name;
   const facts = [
     profile.responseRate,
+    profile.scene ? `Scene · ${profile.scene.setting}, ${profile.scene.mood}${profile.scene.line ? ` · “${profile.scene.line}”` : ''}` : null,
     `Style · ${profile.styleWords.join(', ')}`,
     profile.styleQuote ? `In their words · “${profile.styleQuote}”` : null,
     profile.vibe ? `Vibe · ${profile.vibe}` : null,

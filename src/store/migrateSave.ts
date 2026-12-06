@@ -3,7 +3,8 @@
 // Version 2 (Dec 5, 2026): your own "vibe" status was removed (no screen set it).
 // Version 3 (Dec 6, 2026): Commonalities and Activities merged into Common Ground.
 // Version 4 (Dec 6, 2026): Aesthetic moved to 14 self-chosen style words; the unused style filter was removed.
-export const SAVE_VERSION = 4;
+// Version 5 (Dec 6, 2026): Make a Scene replaced Aesthetic; its picks and view setting were dropped.
+export const SAVE_VERSION = 5;
 
 // Old Aesthetic tags that became or were folded into one of the new style words.
 const renamedStyles: Record<string, string> = { Alternative: 'Alt & Inked', 'High-Fashion': 'Tailored' };
@@ -55,6 +56,17 @@ export function migrateSave(persisted: unknown, version: number): Record<string,
           .filter((tag): tag is string => tag !== null);
         all.Aesthetic = { selected: [...new Set(selected)].slice(0, MAX_PICKS), typed: aesthetic.typed ?? '' };
       }
+      saved.trackPicks = all;
+    }
+  }
+  if (version < 5) {
+    saved.activeTrack = saved.activeTrack === 'Aesthetic' ? 'Make a Scene' : saved.activeTrack;
+    saved.activeScreen = saved.activeScreen === 'Aesthetic' ? 'Make a Scene' : saved.activeScreen;
+    delete saved.aestheticView;
+    const picks = saved.trackPicks;
+    if (typeof picks === 'object' && picks !== null) {
+      const all: Record<string, Picks | undefined> = { ...picks };
+      delete all.Aesthetic;
       saved.trackPicks = all;
     }
   }

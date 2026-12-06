@@ -8,6 +8,7 @@ import type {
   ExploreActivity,
   LikesTab,
   MockProfile,
+  Scene,
   SearchTrack,
 } from '../types/demo';
 import { applyRegen, DAY_MS, ENERGY_LIKE, ENERGY_NOTE, maxEnergy } from './energy';
@@ -24,8 +25,8 @@ export type DemoData = {
   isPaidMember: boolean;
   isIncognito: boolean;
   activeTrack: SearchTrack;
-  // Aesthetic shows one look-book card at a time, or a grid.
-  aestheticView: AestheticView;
+  // Your dream date moment (Make a Scene). Null until you build one.
+  myScene: Scene | null;
   explorerDateRange: DateRange | null;
   randomSalt: number;
   lastChallengeIssuedTimestamp: number | null;
@@ -80,7 +81,6 @@ export type HubSeen = { likes: string[]; turns: string[]; messages: string[] };
 export type StatusPlace = 'none' | 'approx' | 'landmark';
 
 export type LocationStartView = 'locals' | 'limitedTimers';
-export type AestheticView = 'spotlight' | 'grid';
 
 export type TrackPicks = {
   selected: string[];
@@ -107,7 +107,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     isPaidMember: true,
     isIncognito: false,
     activeTrack: 'Common Ground',
-    aestheticView: 'spotlight',
+    myScene: null,
     explorerDateRange: null,
     randomSalt: 1,
     lastChallengeIssuedTimestamp: null,

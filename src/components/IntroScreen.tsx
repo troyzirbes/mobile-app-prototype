@@ -9,7 +9,7 @@ import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
 
 const included = [
-  'Four ways to look: Aesthetic, Common Ground, Adventure, and Location.',
+  'Four ways to look: Make a Scene, Common Ground, Adventure, and Location.',
   'You hold up to 10 charisma, and 1 comes back every 30 minutes. A like costs 1, an intro note costs 3, and liking someone back is free.',
   'Exploring comes before a chat: speed questions, a mini game, voice notes, and a co-op scene.',
 ];

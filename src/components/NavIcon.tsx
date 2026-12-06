@@ -31,7 +31,7 @@ export function NavIcon({ name, selected, size = 22, tint }: Props) {
   const { colors } = useTheme();
   const color = tint ?? (selected ? colors.sapphire : colors.gold);
   const fill = selected ? colors.goldLight : 'none';
-  if (name === 'Aesthetic' || name === 'Common Ground' || name === 'Adventure' || name === 'Location') {
+  if (name === 'Make a Scene' || name === 'Common Ground' || name === 'Adventure' || name === 'Location') {
     return <WheelIcon track={name} size={size} color={color} accent={selected ? colors.goldLight : colors.parchment} variant="emblem" />;
   }
   const stroke = {
