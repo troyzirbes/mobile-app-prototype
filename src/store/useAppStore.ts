@@ -52,7 +52,9 @@ type Actions = {
   markCoOpComplete: (profileId: string) => void;
   toggleBlindAudition: () => void;
   setTrack: (track: SearchTrack) => void;
-  setMyScene: (scene: Scene) => void;
+  // Adds a scene, or replaces the one you already have in that setting.
+  saveScene: (scene: Scene) => void;
+  removeScene: (setting: string) => void;
   setExplorerDateRange: (range: DateRange | null) => void;
   reshuffleRandom: () => void;
   setPaidMember: (isPaidMember: boolean) => void;
@@ -123,7 +125,12 @@ export const useAppStore = create<AppState>()(
       markCoOpComplete: (profileId) => set(markCoOpComplete(get(), profileId)),
       toggleBlindAudition: () => set({ blindAudition: !get().blindAudition }),
       setTrack: (activeTrack) => set({ activeTrack }),
-      setMyScene: (myScene) => set({ myScene }),
+      saveScene: (scene) => {
+        const mine = get().myScenes;
+        const exists = mine.some((item) => item.setting === scene.setting);
+        set({ myScenes: exists ? mine.map((item) => (item.setting === scene.setting ? scene : item)) : [...mine, scene] });
+      },
+      removeScene: (setting) => set({ myScenes: get().myScenes.filter((item) => item.setting !== setting) }),
       setExplorerDateRange: (explorerDateRange) => set({ explorerDateRange }),
       reshuffleRandom: () => set({ randomSalt: get().randomSalt + 1 }),
       setPaidMember: (isPaidMember) => set(setPaidMember(get(), isPaidMember, Date.now())),
@@ -203,7 +210,7 @@ export const useAppStore = create<AppState>()(
         isPaidMember: state.isPaidMember,
         isIncognito: state.isIncognito,
         activeTrack: state.activeTrack,
-        myScene: state.myScene,
+        myScenes: state.myScenes,
         explorerDateRange: state.explorerDateRange,
         randomSalt: state.randomSalt,
         lastChallengeIssuedTimestamp: state.lastChallengeIssuedTimestamp,

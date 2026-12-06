@@ -1,69 +1,66 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import type { SceneOption } from '../data/scenes';
-import { isBlockedText, limitedUntil, offeredMoods, offeredSettings, SCENE_LINE_MAX } from '../store/scenes';
+import { sceneSettings } from '../data/scenes';
+import { isBlockedText, limitedUntil, offeredMoods, SCENE_LINE_MAX } from '../store/scenes';
 import type { Scene } from '../types/demo';
 import { fonts, radii, spacing } from '../theme';
 import { makeStyles, useTheme } from '../useTheme';
 
 type Props = {
-  // The scene being edited, if you already have one.
+  // The setting chosen in step 1. It stays fixed here; pick another one by going back.
+  setting: string;
+  // Your scene in this setting, when editing one you already made.
   initial: Scene | null;
   onSave: (scene: Scene) => void;
-  // Only when editing an existing scene.
-  onCancel?: () => void;
+  // Back to step 1 (new scene) or to your scenes (editing).
+  onBack: () => void;
+  // Only when editing.
+  onRemove?: () => void;
 };
 
-// Build your dream date moment: one mood, one setting, and an optional line in your own words.
-export function SceneBuilder({ initial, onSave, onCancel }: Props) {
+// Step 2 of making a scene: the mood, and an optional line in your own words.
+export function SceneBuilder({ setting, initial, onSave, onBack, onRemove }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
   const moods = offeredMoods();
-  const settings = offeredSettings();
-  // A limited-time pick that has ended isn't offered any more, so it starts unpicked.
-  const [mood, setMood] = useState(moods.some((option) => option.name === initial?.mood) ? (initial?.mood ?? '') : '');
-  const [setting, setSetting] = useState(
-    settings.some((option) => option.name === initial?.setting) ? (initial?.setting ?? '') : '',
-  );
+  const option = sceneSettings.find((item) => item.name === setting);
+  const until = limitedUntil(setting);
+  const [mood, setMood] = useState(moods.some((item) => item.name === initial?.mood) ? (initial?.mood ?? '') : '');
   const [line, setLine] = useState(initial?.line ?? '');
   const blocked = isBlockedText(line);
-  const ready = mood !== '' && setting !== '' && !blocked;
-
-  const choice = (option: SceneOption, picked: string, onPick: (name: string) => void, group: string) => {
-    const on = option.name === picked;
-    const until = limitedUntil(option.name);
-    return (
-      <Pressable
-        key={option.name}
-        accessibilityRole="radio"
-        accessibilityState={{ checked: on }}
-        accessibilityLabel={until ? `${option.name}, limited-time ${group}, ${until.toLowerCase()}` : option.name}
-        onPress={() => onPick(option.name)}
-        style={[styles.chip, until ? styles.chipLimited : null, on ? styles.chipOn : null]}
-      >
-        <Text style={[styles.chipText, on ? styles.chipTextOn : null]}>{option.name}</Text>
-        {until ? <Text style={[styles.limited, on ? styles.chipTextOn : null]}>{`✦ ${until}`}</Text> : null}
-      </Pressable>
-    );
-  };
+  const ready = mood !== '' && !blocked;
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.prompt} accessibilityRole="header">
-        What&apos;s your dream date moment?
-      </Text>
+      <Text style={styles.step}>{initial ? 'Edit your scene' : 'Step 2 of 2'}</Text>
+      <View style={styles.setting}>
+        {option?.limited ? (
+          <Text style={styles.settingKicker}>{until ? `✦ Limited time · ${until}` : '✦ Limited time · Ended'}</Text>
+        ) : null}
+        <Text style={styles.settingName} accessibilityRole="header">
+          {setting}
+        </Text>
+        {option?.prompt ? <Text style={styles.settingPrompt}>{option.prompt}</Text> : null}
+      </View>
 
       <View style={styles.group}>
         <Text style={styles.groupTitle}>Mood · pick one</Text>
         <View accessibilityRole="radiogroup" accessibilityLabel="Mood" style={styles.row}>
-          {moods.map((option) => choice(option, mood, setMood, 'mood'))}
-        </View>
-      </View>
-
-      <View style={styles.group}>
-        <Text style={styles.groupTitle}>Setting · pick one</Text>
-        <View accessibilityRole="radiogroup" accessibilityLabel="Setting" style={styles.row}>
-          {settings.map((option) => choice(option, setting, setSetting, 'setting'))}
+          {moods.map((item) => {
+            const on = item.name === mood;
+            return (
+              <Pressable
+                key={item.name}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: on }}
+                accessibilityLabel={item.name}
+                onPress={() => setMood(item.name)}
+                style={[styles.chip, on ? styles.chipOn : null]}
+              >
+                <Text style={[styles.chipText, on ? styles.chipTextOn : null]}>{item.name}</Text>
+              </Pressable>
+            );
+          })}
         </View>
       </View>
 
@@ -73,9 +70,9 @@ export function SceneBuilder({ initial, onSave, onCancel }: Props) {
           <TextInput
             value={line}
             onChangeText={(text) => setLine(text.slice(0, SCENE_LINE_MAX))}
-            placeholder="Old records, low light, talking late"
+            placeholder={option?.example ?? 'Old records, low light, talking late'}
             placeholderTextColor={colors.inkSoft}
-            accessibilityLabel="Your scene in your own words"
+            accessibilityLabel={option?.prompt ?? 'Your scene in your own words'}
             maxLength={SCENE_LINE_MAX}
             style={styles.input}
           />
@@ -97,15 +94,18 @@ export function SceneBuilder({ initial, onSave, onCancel }: Props) {
           onPress={() => onSave({ mood, setting, line: line.trim() })}
           style={[styles.save, ready ? null : styles.saveOff]}
         >
-          <Text style={styles.saveText}>{initial ? 'Save my scene' : 'Make my scene'}</Text>
+          <Text style={styles.saveText}>{initial ? 'Save changes' : 'Make this scene'}</Text>
         </Pressable>
-        {onCancel ? (
-          <Pressable accessibilityRole="button" onPress={onCancel} style={styles.cancel}>
-            <Text style={styles.cancelText}>Cancel</Text>
-          </Pressable>
-        ) : null}
+        <Pressable accessibilityRole="button" onPress={onBack} style={styles.cancel}>
+          <Text style={styles.cancelText}>{initial ? 'Cancel' : '← Back'}</Text>
+        </Pressable>
       </View>
-      {!ready && !blocked ? <Text style={styles.hint}>Pick a mood and a setting to make your scene.</Text> : null}
+      {!ready && !blocked ? <Text style={styles.hint}>Pick a mood to make this scene.</Text> : null}
+      {onRemove ? (
+        <Pressable accessibilityRole="button" onPress={onRemove} style={styles.remove}>
+          <Text style={styles.removeText}>Remove this scene</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -119,9 +119,35 @@ const useStyles = makeStyles(({ colors, type }) =>
       backgroundColor: colors.parchment,
       padding: spacing.lg,
     },
-    prompt: {
-      ...type.heading,
+    step: {
+      ...type.label,
+      color: colors.gold,
       textAlign: 'center',
+    },
+    setting: {
+      alignItems: 'center',
+      gap: spacing.xs,
+    },
+    settingKicker: {
+      ...type.label,
+      color: colors.gold,
+    },
+    settingName: {
+      ...type.title,
+      textAlign: 'center',
+    },
+    settingPrompt: {
+      ...type.body,
+      textAlign: 'center',
+    },
+    remove: {
+      alignSelf: 'flex-start',
+      minHeight: 44,
+      justifyContent: 'center',
+    },
+    removeText: {
+      ...type.button,
+      color: colors.emberDeep,
     },
     group: {
       gap: spacing.sm,
@@ -145,10 +171,6 @@ const useStyles = makeStyles(({ colors, type }) =>
       backgroundColor: colors.parchment,
       borderRadius: radii.chip,
     },
-    chipLimited: {
-      borderColor: colors.goldCore,
-      borderWidth: 1.5,
-    },
     chipOn: {
       backgroundColor: colors.ink,
       borderColor: colors.ink,
@@ -159,12 +181,6 @@ const useStyles = makeStyles(({ colors, type }) =>
     },
     chipTextOn: {
       color: colors.parchment,
-    },
-    limited: {
-      ...type.label,
-      fontSize: 10,
-      lineHeight: 13,
-      color: colors.gold,
     },
     inputFrame: {
       borderWidth: 1.5,

@@ -4,7 +4,8 @@
 // Version 3 (Dec 6, 2026): Commonalities and Activities merged into Common Ground.
 // Version 4 (Dec 6, 2026): Aesthetic moved to 14 self-chosen style words; the unused style filter was removed.
 // Version 5 (Dec 6, 2026): Make a Scene replaced Aesthetic; its picks and view setting were dropped.
-export const SAVE_VERSION = 5;
+// Version 6 (Dec 6, 2026): you can make several scenes, so "myScene" became the list "myScenes".
+export const SAVE_VERSION = 6;
 
 // Old Aesthetic tags that became or were folded into one of the new style words.
 const renamedStyles: Record<string, string> = { Alternative: 'Alt & Inked', 'High-Fashion': 'Tailored' };
@@ -69,6 +70,11 @@ export function migrateSave(persisted: unknown, version: number): Record<string,
       delete all.Aesthetic;
       saved.trackPicks = all;
     }
+  }
+  if (version < 6) {
+    const single = saved.myScene;
+    saved.myScenes = typeof single === 'object' && single !== null ? [single] : [];
+    delete saved.myScene;
   }
   return saved;
 }

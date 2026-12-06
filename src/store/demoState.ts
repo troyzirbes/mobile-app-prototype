@@ -25,8 +25,8 @@ export type DemoData = {
   isPaidMember: boolean;
   isIncognito: boolean;
   activeTrack: SearchTrack;
-  // Your dream date moment (Make a Scene). Null until you build one.
-  myScene: Scene | null;
+  // Your dream date moments (Make a Scene), one per setting, in the order you made them.
+  myScenes: Scene[];
   explorerDateRange: DateRange | null;
   randomSalt: number;
   lastChallengeIssuedTimestamp: number | null;
@@ -107,7 +107,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     isPaidMember: true,
     isIncognito: false,
     activeTrack: 'Common Ground',
-    myScene: null,
+    myScenes: [],
     explorerDateRange: null,
     randomSalt: 1,
     lastChallengeIssuedTimestamp: null,

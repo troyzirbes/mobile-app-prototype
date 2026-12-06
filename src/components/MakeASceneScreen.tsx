@@ -1,28 +1,34 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { sceneSettings } from '../data/scenes';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
 import { limitedUntil, rankScenes } from '../store/scenes';
 import { useAppStore } from '../store/useAppStore';
 import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 import { SceneBuilder } from './SceneBuilder';
+import { SceneChooser } from './SceneChooser';
 import { SceneCard } from './SceneCard';
 import { WheelIcon } from './WheelIcon';
 
-// Make a Scene (replaced Aesthetic, Dec 6, 2026): build your dream date moment,
+type Step = { kind: 'list' } | { kind: 'choose' } | { kind: 'build'; setting: string };
+
+// Make a Scene (replaced Aesthetic, Dec 6, 2026): make your dream date moments,
 // then browse other people's as Scene Cards. The scene leads, not the look.
+// Making one is two steps: choose the scene (limited-time ones first), then its mood and your line.
 export function MakeASceneScreen() {
   const styles = useStyles();
   const data = useAppStore();
-  const mine = data.myScene;
-  const [editing, setEditing] = useState(false);
-  const building = mine === null || editing;
+  const mine = data.myScenes;
+  const [step, setStep] = useState<Step>({ kind: 'list' });
+  // With no scenes yet, the track opens on step 1.
+  const current: Step = step.kind === 'list' && mine.length === 0 ? { kind: 'choose' } : step;
+  const editing = current.kind === 'build' ? (mine.find((scene) => scene.setting === current.setting) ?? null) : null;
 
   // Locals only. Liked, skipped, and blocked people drop out.
   const pool = discoverProfiles({ ...data, activeTrack: 'Make a Scene' });
   const ranked = rankScenes(pool, mine);
   const sameSetting = ranked.filter((match) => match.sharesSetting).length;
-  const myUntil = mine ? limitedUntil(mine.setting) : null;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -37,34 +43,68 @@ export function MakeASceneScreen() {
         </Text>
       </View>
 
-      {building ? (
-        <SceneBuilder
-          initial={mine}
-          onSave={(scene) => {
-            data.setMyScene(scene);
-            setEditing(false);
-          }}
-          onCancel={mine ? () => setEditing(false) : undefined}
+      {current.kind === 'choose' ? (
+        <SceneChooser
+          created={mine.map((scene) => scene.setting)}
+          onChoose={(setting) => setStep({ kind: 'build', setting })}
+          onCancel={mine.length > 0 ? () => setStep({ kind: 'list' }) : undefined}
         />
-      ) : mine ? (
-        <View style={styles.mine}>
-          <Text style={styles.mineLabel}>Your scene</Text>
-          <Text style={styles.mineScene}>{`${mine.setting} · ${mine.mood}`}</Text>
-          {mine.line ? <Text style={styles.mineLine}>{`“${mine.line}”`}</Text> : null}
-          {myUntil ? <Text style={styles.mineNote}>{`✦ Limited time · ${myUntil.replace(/ /g, '\u00a0')}`}</Text> : null}
-          <Pressable accessibilityRole="button" onPress={() => setEditing(true)} style={styles.edit}>
-            <Text style={styles.editText}>Edit my scene</Text>
+      ) : current.kind === 'build' ? (
+        <SceneBuilder
+          key={current.setting}
+          setting={current.setting}
+          initial={editing}
+          onSave={(scene) => {
+            data.saveScene(scene);
+            setStep({ kind: 'list' });
+          }}
+          onBack={() => setStep(editing ? { kind: 'list' } : { kind: 'choose' })}
+          onRemove={
+            editing
+              ? () => {
+                  data.removeScene(current.setting);
+                  setStep({ kind: 'list' });
+                }
+              : undefined
+          }
+        />
+      ) : (
+        <View style={styles.mineList}>
+          <Text style={styles.mineHeading}>{mine.length === 1 ? 'Your scene' : `Your scenes · ${mine.length}`}</Text>
+          {mine.map((scene) => {
+            const until = limitedUntil(scene.setting);
+            const ended = !until && sceneSettings.some((option) => option.name === scene.setting && option.limited);
+            return (
+              <View key={scene.setting} style={styles.mine}>
+                {until || ended ? (
+                  <Text style={styles.mineNote}>{until ? `✦ Limited time · ${until.replace(/ /g, '\u00a0')}` : '✦ Limited time · Ended'}</Text>
+                ) : null}
+                <Text style={styles.mineScene}>{`${scene.setting} · ${scene.mood}`}</Text>
+                {scene.line ? <Text style={styles.mineLine}>{`“${scene.line}”`}</Text> : null}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Edit your ${scene.setting} scene`}
+                  onPress={() => setStep({ kind: 'build', setting: scene.setting })}
+                  style={styles.edit}
+                >
+                  <Text style={styles.editText}>Edit</Text>
+                </Pressable>
+              </View>
+            );
+          })}
+          <Pressable accessibilityRole="button" onPress={() => setStep({ kind: 'choose' })} style={styles.another}>
+            <Text style={styles.anotherText}>+ Make another scene</Text>
           </Pressable>
         </View>
-      ) : null}
+      )}
 
       {ranked.length === 0 ? (
         <Text style={styles.empty}>No scenes nearby right now. Check back after the next new scene drops.</Text>
       ) : (
         <View style={styles.feed}>
           <Text style={styles.count} accessibilityLiveRegion="polite">
-            {mine
-              ? `${ranked.length} ${ranked.length === 1 ? 'scene' : 'scenes'} · ${sameSetting} in your setting`
+            {mine.length > 0
+              ? `${ranked.length} ${ranked.length === 1 ? 'scene' : 'scenes'} · ${sameSetting} in your settings`
               : `${ranked.length} ${ranked.length === 1 ? 'scene' : 'scenes'} nearby`}
           </Text>
           {ranked.map((match) => (
@@ -117,6 +157,26 @@ const useStyles = makeStyles(({ colors, type }) =>
       ...type.title,
       textAlign: 'center',
     },
+    mineList: {
+      gap: spacing.md,
+    },
+    mineHeading: {
+      ...type.label,
+      color: colors.gold,
+    },
+    another: {
+      minHeight: 44,
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderWidth: 1,
+      borderStyle: 'dashed',
+      borderColor: colors.gold,
+      backgroundColor: colors.parchmentStrong,
+    },
+    anotherText: {
+      ...type.button,
+      color: colors.ink,
+    },
     mine: {
       backgroundColor: colors.inverse,
       borderWidth: 1,
@@ -124,10 +184,6 @@ const useStyles = makeStyles(({ colors, type }) =>
       padding: spacing.lg,
       gap: spacing.sm,
       alignItems: 'flex-start',
-    },
-    mineLabel: {
-      ...type.label,
-      color: colors.goldLight,
     },
     mineScene: {
       fontFamily: fonts.display,

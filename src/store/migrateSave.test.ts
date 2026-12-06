@@ -25,7 +25,7 @@ describe('migrateSave', () => {
 
   it('leaves current saves alone', () => {
     const current = { activeTrack: 'Location', activeScreen: 'Home', trackPicks: {} };
-    assert.deepEqual(migrateSave(current, 5), current);
+    assert.deepEqual(migrateSave(current, 6), current);
   });
 });
 
@@ -46,5 +46,13 @@ describe('migrateSave to Make a Scene', () => {
     assert.equal('aestheticStyle' in saved, false);
     assert.equal('aestheticView' in saved, false);
     assert.deepEqual(saved.trackPicks, { Location: { selected: [], typed: 'park' } });
+  });
+});
+
+describe('migrateSave to several scenes', () => {
+  it('turns your one saved scene into a list', () => {
+    const scene = { mood: 'Intimate', setting: 'Candlelit Booth', line: 'One candle' };
+    assert.deepEqual(migrateSave({ myScene: scene }, 5), { myScenes: [scene] });
+    assert.deepEqual(migrateSave({ myScene: null }, 5), { myScenes: [] });
   });
 });

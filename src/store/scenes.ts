@@ -90,22 +90,20 @@ export type SceneMatch = {
   sharesMood: boolean;
 };
 
-// Everyone with a scene. With your scene saved, the same setting comes first, then the same mood;
+// How well their scene meets your best-matching one: same setting counts most, then same mood.
+function meet(theirs: Scene, mine: Scene[]): { sharesSetting: boolean; sharesMood: boolean } {
+  const inSetting = mine.find((scene) => scene.setting === theirs.setting);
+  if (inSetting) {
+    return { sharesSetting: true, sharesMood: inSetting.mood === theirs.mood };
+  }
+  return { sharesSetting: false, sharesMood: mine.some((scene) => scene.mood === theirs.mood) };
+}
+
+// Everyone with a scene. With scenes of your own, the same setting comes first, then the same mood;
 // otherwise (and within ties) first names A to Z. Never popularity or looks.
-export function rankScenes(pool: MockProfile[], mine: Scene | null): SceneMatch[] {
+export function rankScenes(pool: MockProfile[], mine: Scene[]): SceneMatch[] {
   return pool
-    .flatMap((profile) =>
-      profile.scene
-        ? [
-            {
-              profile,
-              scene: profile.scene,
-              sharesSetting: mine !== null && profile.scene.setting === mine.setting,
-              sharesMood: mine !== null && profile.scene.mood === mine.mood,
-            },
-          ]
-        : [],
-    )
+    .flatMap((profile) => (profile.scene ? [{ profile, scene: profile.scene, ...meet(profile.scene, mine) }] : []))
     .sort((left, right) => {
       const score = (match: SceneMatch) => (match.sharesSetting ? 2 : 0) + (match.sharesMood ? 1 : 0);
       return score(right) - score(left) || left.profile.name.localeCompare(right.profile.name);
@@ -121,7 +119,7 @@ export function sharedLabel(match: SceneMatch): string | null {
     return 'Your setting too';
   }
   if (match.sharesMood) {
-    return 'Your mood too';
+    return 'A mood you picked';
   }
   return null;
 }

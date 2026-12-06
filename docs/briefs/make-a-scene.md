@@ -12,11 +12,10 @@ Troy retired **Aesthetic** and replaced it with **Make a Scene**, the "dream sta
 
 ## How it works
 
-1. **Your scene.** The first time you open the track, it asks: "What's your dream date moment?"
-   - Pick **one mood**: Unhurried, Playful, Intimate, Electric, or Adventurous.
-   - Pick **one setting**: Candlelit Booth, Rooftop Dusk, Late-Night Diner, Mountain Morning, or Rainy Day Vinyl, plus any limited-time setting running now.
-   - Optionally, write a line in your own words (up to 80 characters).
-   - You can edit it any time from the "Your scene" panel.
+1. **Your scenes.** Making one takes two steps (updated Dec 6, 2026: you can make several).
+   - **Step 1, choose the scene.** The first time, it asks "What's your dream date moment?". Limited-time scenes lead as large cards with their own question (New Year's Sparkle: "What would you do for New Year's?"). Everyday settings follow: Candlelit Booth, Rooftop Dusk, Late-Night Diner, Mountain Morning, Rainy Day Vinyl. Ones you've made are marked "✓ Created" and open for editing.
+   - **Step 2, make it yours.** Pick **one mood** (Unhurried, Playful, Intimate, Electric, or Adventurous) and, optionally, write a line in your own words (up to 80 characters).
+   - **Your scenes** lists everything you've made, one per setting, each with Edit. Editing also offers Remove. "+ Make another scene" goes back to step 1.
 2. **Scene Cards.** Every local appears as a large card. From top to bottom:
    - A gold **Limited-Time Scene** badge, if their setting is one.
    - Their photo. With Speed Running on, a navy-and-gold crest shows their setting and mood instead.
@@ -24,7 +23,7 @@ Troy retired **Aesthetic** and replaced it with **Make a Scene**, the "dream sta
    - Their line, in italic serif.
    - Up to three of their style words, as small pills.
    - Name and age, then "Open Profile →". Tapping anywhere on the card opens the profile.
-3. **Order.** People in your setting come first, then your mood, then A to Z. There is no popularity or looks ranking. Before you have a scene, the order is A to Z.
+3. **Order.** People in any of your settings come first, then a mood you picked, then A to Z. There is no popularity or looks ranking. Before you have a scene, the order is A to Z.
 
 ## Limited-time scenes
 
@@ -33,7 +32,7 @@ The memo asked for "backend support" for regularly updated and limited-time scen
 | Setting | Offered |
 | --- | --- |
 | Holiday Chalet | Dec 1, 2026 to Jan 5, 2027 |
-| New Year's Sparkle | Dec 26, 2026 to Jan 2, 2027 |
+| New Year's Sparkle | Dec 1, 2026 to Jan 2, 2027 |
 | Summer Solstice Picnic | Jun 14 to Jun 24, 2027 |
 
 In a real product this file would come from a server, so the team could add scenes without an app update. A limited-time setting appears in the builder and on badges only inside its dates.

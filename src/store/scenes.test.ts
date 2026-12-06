@@ -27,9 +27,12 @@ describe('limited-time scenes', () => {
   it('are offered only inside their dates', () => {
     const december = offeredSettings(day('2026-12-06')).map((option) => option.name);
     assert.ok(december.includes('Holiday Chalet'));
-    assert.ok(!december.includes("New Year's Sparkle"));
-    const newYear = offeredSettings(day('2026-12-31')).map((option) => option.name);
-    assert.ok(newYear.includes("New Year's Sparkle"));
+    assert.ok(december.includes("New Year's Sparkle"));
+    const november = offeredSettings(day('2026-11-20')).map((option) => option.name);
+    assert.ok(!november.includes("New Year's Sparkle"));
+    const january = offeredSettings(day('2027-01-04')).map((option) => option.name);
+    assert.ok(!january.includes("New Year's Sparkle"));
+    assert.ok(january.includes('Holiday Chalet'));
     const spring = offeredSettings(day('2027-03-01')).map((option) => option.name);
     assert.ok(!spring.includes('Holiday Chalet'));
     assert.ok(spring.includes('Rooftop Dusk'));
@@ -58,19 +61,28 @@ describe('isBlockedText', () => {
 
 describe('rankScenes', () => {
   it('lists every local A to Z before you have a scene', () => {
-    const ranked = rankScenes(locals, null);
+    const ranked = rankScenes(locals, []);
     assert.equal(ranked.length, locals.length);
     const names = ranked.map((match) => match.profile.name);
     assert.deepEqual(names, [...names].sort((left, right) => left.localeCompare(right)));
   });
 
   it('puts your setting first, then your mood', () => {
-    const ranked = rankScenes(locals, { mood: 'Intimate', setting: 'Candlelit Booth', line: '' });
+    const ranked = rankScenes(locals, [{ mood: 'Intimate', setting: 'Candlelit Booth', line: '' }]);
     const first = ranked[0];
     assert.ok(first && first.sharesSetting && first.sharesMood);
     assert.equal(first && sharedLabel(first), 'Same scene as yours');
     const firstMoodOnly = ranked.findIndex((match) => !match.sharesSetting && match.sharesMood);
     const lastSetting = ranked.map((match) => match.sharesSetting).lastIndexOf(true);
     assert.ok(firstMoodOnly > lastSetting);
+  });
+
+  it('matches against the best of several scenes', () => {
+    const ranked = rankScenes(locals, [
+      { mood: 'Intimate', setting: 'Candlelit Booth', line: '' },
+      { mood: 'Electric', setting: "New Year's Sparkle", line: '' },
+    ]);
+    const nico = ranked.find((match) => match.profile.id === 'nico-alvarez');
+    assert.ok(nico && nico.sharesSetting && nico.sharesMood);
   });
 });
