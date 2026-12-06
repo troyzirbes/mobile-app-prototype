@@ -19,7 +19,7 @@ Troy retired **Aesthetic** and replaced it with **Make a Scene**, the "dream sta
 2. **Scene Cards.** Every local appears as a large card. From top to bottom:
    - A gold **Limited-Time Scene** badge, if their setting is one.
    - Their photo. With Speed Running on, a navy-and-gold crest shows their setting and mood instead.
-   - A **setting · mood** pill, and "Same scene as yours", "Your setting too", or "Your mood too" when it applies.
+   - A **setting · mood** pill, and "Same scene as yours", "Your setting too", or "A mood you picked" when it applies.
    - Their line, in italic serif.
    - Up to three of their style words, as small pills.
    - Name and age, then "Open Profile →". Tapping anywhere on the card opens the profile.
