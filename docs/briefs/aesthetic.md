@@ -1,5 +1,7 @@
 # Design brief: the Aesthetic page
 
+> **Status (Dec 6, 2026): built.** Troy picked Gemini's "Single-Spotlight Look-Book Card + Minimal Grid Toggle" concept, now live in `src/components/AestheticScreen.tsx`. The guard and ranking are in `src/store/aesthetic.ts`. The brief below is kept as written for the case study.
+
 For Gemini (concept design). Claude Code builds whatever concept Troy picks. Read `docs/gemini-handoff.md` first for the design system and naming.
 
 ## What Aesthetic is for
@@ -67,7 +69,7 @@ In priority order. 1 and 2 matter most.
 
 ### Each person has
 - Name and age
-- **Portrait:** a square character card with a gold edge. 9 of the 24 sample people have a photo; the rest are original pixel-art sprites. With Speed Running on, it's a faceless silhouette until a voice note or co-op scene.
+- **Portrait:** a square character card with a gold edge. Every sample person has a portrait, but there are only 9 different images, so some people share one. With Speed Running on, it's a faceless silhouette until a voice note or co-op scene.
 - **Style words:** one to three from the curated list (today the five above). Concepts may propose a broader list of style words, about 10–15. Every word must pass the guardrails.
 - Bio, interests, a one-line plan (bounty), and an optional live status
 

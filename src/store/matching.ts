@@ -1,4 +1,4 @@
-import type { DateRange, DemoUser, MockProfile, SearchTrack, StyleCategory } from '../types/demo';
+import type { DateRange, DemoUser, MockProfile, SearchTrack } from '../types/demo';
 
 export function isAdult(age: number): boolean {
   return age >= 21;
@@ -56,16 +56,10 @@ export function partnerChoice(profileId: string, questionIndex: number, optionCo
   return hashString(`${profileId}:${questionIndex}`) % optionCount;
 }
 
-export function profileStyles(profile: MockProfile): StyleCategory[] {
-  const styles = profile.styleCategories ?? [profile.styleCategory];
-  return styles.includes(profile.styleCategory) ? styles : [profile.styleCategory, ...styles];
-}
-
 export function filterProfilesForTrack(
   profiles: MockProfile[],
   user: DemoUser,
   track: SearchTrack,
-  aestheticStyle: StyleCategory | 'All',
   explorerDateRange: DateRange | null,
   randomSalt: number,
   busyIds: string[],
@@ -80,9 +74,6 @@ export function filterProfilesForTrack(
     );
   } else {
     pool = pool.filter((profile) => !profile.isExplorer);
-  }
-  if (track === 'Aesthetic' && aestheticStyle !== 'All') {
-    pool = pool.filter((profile) => profileStyles(profile).includes(aestheticStyle));
   }
   if (track === 'Adventure') {
     return seededOrder(pool, randomSalt);
@@ -119,7 +110,7 @@ export function matchesText(profile: MockProfile, text: string): boolean {
   return (
     profile.name.toLowerCase().includes(query) ||
     profile.bio.toLowerCase().includes(query) ||
-    profile.styleCategory.toLowerCase().includes(query) ||
+    profile.styleWords.some((word) => word.toLowerCase().includes(query)) ||
     profile.interests.some((interest) => interest.includes(query)) ||
     profile.bounty.toLowerCase().includes(query) ||
     profile.bountyTags.some((tag) => tag.includes(query))

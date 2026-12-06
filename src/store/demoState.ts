@@ -9,7 +9,6 @@ import type {
   LikesTab,
   MockProfile,
   SearchTrack,
-  StyleCategory,
 } from '../types/demo';
 import { applyRegen, DAY_MS, ENERGY_LIKE, ENERGY_NOTE, maxEnergy } from './energy';
 import { filterProfilesForTrack, hashString, isMutualMatch } from './matching';
@@ -25,7 +24,8 @@ export type DemoData = {
   isPaidMember: boolean;
   isIncognito: boolean;
   activeTrack: SearchTrack;
-  aestheticStyle: StyleCategory | 'All';
+  // Aesthetic shows one look-book card at a time, or a grid.
+  aestheticView: AestheticView;
   explorerDateRange: DateRange | null;
   randomSalt: number;
   lastChallengeIssuedTimestamp: number | null;
@@ -80,6 +80,7 @@ export type HubSeen = { likes: string[]; turns: string[]; messages: string[] };
 export type StatusPlace = 'none' | 'approx' | 'landmark';
 
 export type LocationStartView = 'locals' | 'limitedTimers';
+export type AestheticView = 'spotlight' | 'grid';
 
 export type TrackPicks = {
   selected: string[];
@@ -106,7 +107,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     isPaidMember: true,
     isIncognito: false,
     activeTrack: 'Common Ground',
-    aestheticStyle: 'All',
+    aestheticView: 'spotlight',
     explorerDateRange: null,
     randomSalt: 1,
     lastChallengeIssuedTimestamp: null,
@@ -468,7 +469,6 @@ export function discoverProfiles(data: DemoData, now = Date.now()): MockProfile[
     mockProfiles,
     demoUser,
     data.activeTrack,
-    data.aestheticStyle,
     data.explorerDateRange,
     data.randomSalt,
     busy,

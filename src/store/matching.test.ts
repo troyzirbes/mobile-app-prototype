@@ -9,7 +9,6 @@ import {
   overlapScore,
   partnerChoice,
   planMatches,
-  profileStyles,
   rankCommonGround,
   sharesGround,
 } from './matching.ts';
@@ -56,7 +55,6 @@ describe('filterProfilesForTrack', () => {
       mockProfiles,
       demoUser,
       'Common Ground',
-      'All',
       null,
       1,
       [],
@@ -66,7 +64,6 @@ describe('filterProfilesForTrack', () => {
       mockProfiles,
       demoUser,
       'Location',
-      'All',
       { startDate: '2027-05-02', endDate: '2027-05-10' },
       1,
       [],
@@ -76,7 +73,6 @@ describe('filterProfilesForTrack', () => {
       mockProfiles,
       demoUser,
       'Location',
-      'All',
       { startDate: '2026-10-17', endDate: '2026-10-20' },
       1,
       [],
@@ -86,7 +82,6 @@ describe('filterProfilesForTrack', () => {
       mockProfiles,
       demoUser,
       'Location',
-      'All',
       null,
       1,
       [],
@@ -94,17 +89,9 @@ describe('filterProfilesForTrack', () => {
     assert.equal(unset.length, 0);
   });
 
-  it('filters aesthetic tags and scores shared interests', () => {
-    const athletic = filterProfilesForTrack(
-      mockProfiles,
-      demoUser,
-      'Aesthetic',
-      'Athletic',
-      null,
-      1,
-      [],
-    );
-    assert.ok(athletic.every((profile) => profileStyles(profile).includes('Athletic')));
+  it('keeps Aesthetic to locals and scores shared interests', () => {
+    const aesthetic = filterProfilesForTrack(mockProfiles, demoUser, 'Aesthetic', null, 1, []);
+    assert.ok(aesthetic.length > 0 && aesthetic.every((profile) => !profile.isExplorer));
     assert.ok(overlapScore(demoUser.interests, ['climbing', 'cooking']) > 0);
   });
 });

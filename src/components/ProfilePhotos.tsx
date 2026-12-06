@@ -33,7 +33,7 @@ export function ProfilePhotos({ profile, hidden, width, height }: Props) {
       <Text style={styles.name}>
         {profile.name.split(' ')[0]}, {profile.age}
       </Text>
-      <Text style={[type.label, styles.style]}>{profile.styleCategory}</Text>
+      <Text style={[type.label, styles.style]}>{profile.styleWords.join(' · ')}</Text>
     </LinearGradient>
   );
 

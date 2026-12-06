@@ -18,7 +18,7 @@ import { LocationScreen } from './LocationScreen';
 import { MyProfileScreen } from './MyProfileScreen';
 import { PersonScreen } from './PersonScreen';
 import { StatusStrip } from './StatusStrip';
-import { TrackScreen } from './TrackScreen';
+import { AestheticScreen } from './AestheticScreen';
 
 export function AppShell() {
   const styles = useStyles();
@@ -81,7 +81,7 @@ export function AppShell() {
   ) : screen === 'AppInfo' ? (
     <AppInfoScreen />
   ) : (
-    <TrackScreen />
+    <AestheticScreen />
   );
 
   const notice = (

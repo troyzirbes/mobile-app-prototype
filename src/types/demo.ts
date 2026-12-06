@@ -1,9 +1,12 @@
-export type StyleCategory =
-  | 'Athletic'
-  | 'Alternative'
-  | 'Minimalist'
-  | 'High-Fashion'
-  | 'Outdoorsy';
+// The curated style words people pick for themselves (Aesthetic). Style and presentation only:
+// never bodies, features, or backgrounds. See docs/briefs/aesthetic.md for the guardrails.
+export const styleWordGroups = [
+  { title: 'Wardrobe', words: ['Minimalist', 'Tailored', 'Streetwear', 'Vintage', 'Eclectic', 'Workwear'] },
+  { title: 'Grooming & Palette', words: ['Alt & Inked', 'Polished', 'Monochrome', 'Bold Color'] },
+  { title: 'Setting & Mood', words: ['Outdoorsy', 'Athletic', 'Cozy Homebody', 'Night-Out Ready'] },
+] as const;
+
+export type StyleWord = (typeof styleWordGroups)[number]['words'][number];
 
 export type Identity = 'woman' | 'man' | 'nonbinary';
 
@@ -48,8 +51,12 @@ export type MockProfile = {
   identity: Identity;
   seeking: Identity[];
   ageRange: { min: number; max: number };
-  styleCategory: StyleCategory;
-  styleCategories?: StyleCategory[];
+  // One to three style words the person chose for themselves.
+  styleWords: StyleWord[];
+  // Their look in their own words. Locals only.
+  styleQuote?: string;
+  // The caption they wrote for their photo, from a set of prompts. Locals only.
+  photoPrompt?: string;
   responseRate: string;
   interests: string[];
   bounty: string;

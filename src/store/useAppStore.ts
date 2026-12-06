@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import type { AppScreen, ConnectIntent, DateRange, ExploreActivity, LikesTab, SearchTrack, StyleCategory } from '../types/demo';
+import type { AppScreen, ConnectIntent, DateRange, ExploreActivity, LikesTab, SearchTrack } from '../types/demo';
 import {
   adjustEnergy,
   allowDM,
@@ -28,6 +28,7 @@ import {
   spendEnergy,
   withRegen,
   type DemoData,
+  type AestheticView,
   type LocationStartView,
   type StatusPlace,
   type TrackPicks,
@@ -52,7 +53,7 @@ type Actions = {
   markCoOpComplete: (profileId: string) => void;
   toggleBlindAudition: () => void;
   setTrack: (track: SearchTrack) => void;
-  setAestheticStyle: (style: StyleCategory | 'All') => void;
+  setAestheticView: (view: AestheticView) => void;
   setExplorerDateRange: (range: DateRange | null) => void;
   reshuffleRandom: () => void;
   setPaidMember: (isPaidMember: boolean) => void;
@@ -123,7 +124,7 @@ export const useAppStore = create<AppState>()(
       markCoOpComplete: (profileId) => set(markCoOpComplete(get(), profileId)),
       toggleBlindAudition: () => set({ blindAudition: !get().blindAudition }),
       setTrack: (activeTrack) => set({ activeTrack }),
-      setAestheticStyle: (aestheticStyle) => set({ aestheticStyle }),
+      setAestheticView: (aestheticView) => set({ aestheticView }),
       setExplorerDateRange: (explorerDateRange) => set({ explorerDateRange }),
       reshuffleRandom: () => set({ randomSalt: get().randomSalt + 1 }),
       setPaidMember: (isPaidMember) => set(setPaidMember(get(), isPaidMember, Date.now())),
@@ -203,7 +204,7 @@ export const useAppStore = create<AppState>()(
         isPaidMember: state.isPaidMember,
         isIncognito: state.isIncognito,
         activeTrack: state.activeTrack,
-        aestheticStyle: state.aestheticStyle,
+        aestheticView: state.aestheticView,
         explorerDateRange: state.explorerDateRange,
         randomSalt: state.randomSalt,
         lastChallengeIssuedTimestamp: state.lastChallengeIssuedTimestamp,

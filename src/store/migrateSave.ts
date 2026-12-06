@@ -2,7 +2,12 @@
 // Version 1 (Dec 5, 2026): "learningStageQueue" became "exploringQueue".
 // Version 2 (Dec 5, 2026): your own "vibe" status was removed (no screen set it).
 // Version 3 (Dec 6, 2026): Commonalities and Activities merged into Common Ground.
-export const SAVE_VERSION = 3;
+// Version 4 (Dec 6, 2026): Aesthetic moved to 14 self-chosen style words; the unused style filter was removed.
+export const SAVE_VERSION = 4;
+
+// Old Aesthetic tags that became or were folded into one of the new style words.
+const renamedStyles: Record<string, string> = { Alternative: 'Alt & Inked', 'High-Fashion': 'Tailored' };
+const keptStyles = ['Athletic', 'Minimalist', 'Outdoorsy'];
 
 type Picks = { selected?: string[]; typed?: string };
 
@@ -36,6 +41,21 @@ export function migrateSave(persisted: unknown, version: number): Record<string,
         old['Common Ground'] = { selected, typed };
       }
       saved.trackPicks = old;
+    }
+  }
+  if (version < 4) {
+    delete saved.aestheticStyle;
+    const picks = saved.trackPicks;
+    if (typeof picks === 'object' && picks !== null) {
+      const all: Record<string, Picks | undefined> = { ...picks };
+      const aesthetic = all.Aesthetic;
+      if (aesthetic) {
+        const selected = (aesthetic.selected ?? [])
+          .map((tag) => renamedStyles[tag] ?? (keptStyles.includes(tag) ? tag : null))
+          .filter((tag): tag is string => tag !== null);
+        all.Aesthetic = { selected: [...new Set(selected)].slice(0, MAX_PICKS), typed: aesthetic.typed ?? '' };
+      }
+      saved.trackPicks = all;
     }
   }
   return saved;

@@ -29,3 +29,17 @@ describe('migrateSave', () => {
     assert.deepEqual(migrateSave(current, 3), current);
   });
 });
+
+describe('migrateSave to style words', () => {
+  it('carries old Aesthetic tags onto the new style words and drops the old filter', () => {
+    const saved = migrateSave(
+      {
+        aestheticStyle: 'Athletic',
+        trackPicks: { Aesthetic: { selected: ['High-Fashion', 'Alternative', 'Athletic'], typed: 'coat' } },
+      },
+      3,
+    );
+    assert.equal('aestheticStyle' in saved, false);
+    assert.deepEqual(saved.trackPicks, { Aesthetic: { selected: ['Tailored', 'Alt & Inked', 'Athletic'], typed: 'coat' } });
+  });
+});

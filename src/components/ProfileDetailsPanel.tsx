@@ -41,7 +41,8 @@ export function ProfileDetailsPanel({
   const first = profile.name.split(' ')[0] ?? profile.name;
   const facts = [
     profile.responseRate,
-    `${profile.styleCategory} style`,
+    `Style · ${profile.styleWords.join(', ')}`,
+    profile.styleQuote ? `In their words · “${profile.styleQuote}”` : null,
     profile.vibe ? `Vibe · ${profile.vibe}` : null,
     profile.bounty ? `Date bounty · ${profile.bounty}` : null,
     profile.isExplorer ? `Limited Time · ${profile.explorerDates ?? 'soon'}. Not a local resident.` : null,
