@@ -34,7 +34,7 @@ export function SceneChooser({ created, onChoose, onCancel }: Props) {
           <Pressable
             key={option.name}
             accessibilityRole="button"
-            accessibilityLabel={`${option.name}, limited-time scene${until ? `, ${until.toLowerCase()}` : ''}. ${option.prompt ?? ''}${made ? ' Already created, opens it to edit.' : ''}`}
+            accessibilityLabel={`${option.name}, limited-time scene${until ? `, ${until.toLowerCase()}` : ''}${made ? ' Already created, opens it to edit.' : ''}`}
             onPress={() => onChoose(option.name)}
             style={({ pressed }) => [styles.limited, pressed ? styles.pressed : null]}
           >
@@ -43,7 +43,6 @@ export function SceneChooser({ created, onChoose, onCancel }: Props) {
               {until ? <Text style={styles.limitedKicker}>{until}</Text> : null}
             </View>
             <Text style={styles.limitedName}>{option.name}</Text>
-            {option.prompt ? <Text style={styles.limitedPrompt}>{option.prompt}</Text> : null}
             <Text style={styles.limitedAction}>{made ? '✓ Created · Edit →' : 'Create this scene →'}</Text>
           </Pressable>
         );
@@ -120,10 +119,6 @@ const useStyles = makeStyles(({ colors, type }) =>
     },
     limitedName: {
       ...type.heading,
-      color: colors.onInverse,
-    },
-    limitedPrompt: {
-      ...type.body,
       color: colors.onInverse,
     },
     limitedAction: {
