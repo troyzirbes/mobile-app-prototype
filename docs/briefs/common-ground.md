@@ -31,11 +31,11 @@ In priority order. 1 and 2 matter most.
 
 1. **Plans are invisible.**
    - The bounty is the most human, date-ready thing on a profile, but the page never shows it.
-   - Only 2 of 24 bounties contain a hobby word, so bounties barely affect who appears. (Claude will tag each bounty with its related hobbies; assume that's done.)
+   - Each bounty is now tagged with the hobbies it relates to (done Dec 6: "Gallery late, then a quiet bar" counts as museums), so plans match by meaning. Before that, only 2 of 24 matched at all. 17 of 24 plans carry at least one tag; hikes, walks, and open-ended plans ("Three stops, no plan") carry none.
 2. **It starts blank.**
    - Nothing shows until you pick a hobby, even though your profile already lists four interests (night markets, climbing, cooking, live music).
    - The first screen should already show your common ground.
-3. **Typing alone does nothing.** The text field only narrows results after you've picked a hobby, and it folds away once you do. (Claude will fix the behavior; the design should give typing a clear place.)
+3. **Typing has no clear place.** The behavior is fixed (Dec 6): typing alone now searches names, bios, interests, and plans, and the field can always be reopened. But it still sits in a fold-away row under the chips, as "Or type it out". The design should give typing a clear place.
 4. **The hobby chips don't work well.**
    - Five fixed hobbies, the same for everyone.
    - The row runs off the right edge.

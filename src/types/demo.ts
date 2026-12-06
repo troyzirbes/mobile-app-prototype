@@ -53,6 +53,8 @@ export type MockProfile = {
   responseRate: string;
   interests: string[];
   bounty: string;
+  // The hobbies a bounty relates to (the Common Ground chips), so plans match by meaning, not exact words.
+  bountyTags: string[];
   isExplorer: boolean;
   explorerDates?: string;
   explorerWindow?: { startDate: string; endDate: string };

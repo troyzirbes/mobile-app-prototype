@@ -96,3 +96,32 @@ export function filterProfilesForTrack(
   }
   return pool;
 }
+
+// The hobbies Common Ground filters by. Bounty tags use the same words.
+export const commonGroundHobbies = ['climbing', 'cooking', 'live music', 'night markets', 'museums'];
+
+// A plan someone is already up for (their date bounty) that relates to this hobby.
+export function planMatches(profile: MockProfile, hobby: string): boolean {
+  return profile.bountyTags.includes(hobby);
+}
+
+// Common Ground: they share the hobby, or they have a plan that relates to it.
+export function sharesGround(profile: MockProfile, hobby: string): boolean {
+  return profile.interests.includes(hobby) || planMatches(profile, hobby);
+}
+
+// Free-text search across what someone has written and picked.
+export function matchesText(profile: MockProfile, text: string): boolean {
+  const query = text.trim().toLowerCase();
+  if (!query) {
+    return true;
+  }
+  return (
+    profile.name.toLowerCase().includes(query) ||
+    profile.bio.toLowerCase().includes(query) ||
+    profile.styleCategory.toLowerCase().includes(query) ||
+    profile.interests.some((interest) => interest.includes(query)) ||
+    profile.bounty.toLowerCase().includes(query) ||
+    profile.bountyTags.some((tag) => tag.includes(query))
+  );
+}

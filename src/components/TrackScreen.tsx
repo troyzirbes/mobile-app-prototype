@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { searchTrackMeta } from '../navigation/tracks';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
-import { profileStyles } from '../store/matching';
+import { commonGroundHobbies, matchesText, profileStyles, sharesGround } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile, SearchTrack, StyleCategory } from '../types/demo';
 import { fonts, spacing } from '../theme';
@@ -17,18 +17,17 @@ import { WheelIcon } from './WheelIcon';
 const MAX_CIRCLES = 3;
 
 const styleChips: StyleCategory[] = ['Athletic', 'Alternative', 'Minimalist', 'High-Fashion', 'Outdoorsy'];
-const interestChips = ['climbing', 'cooking', 'live music', 'night markets', 'museums'];
 
 function chipsFor(track: SearchTrack): string[] {
-  return track === 'Aesthetic' ? styleChips : interestChips;
+  return track === 'Aesthetic' ? styleChips : commonGroundHobbies;
 }
 
 function matchesTag(profile: MockProfile, tag: string, track: SearchTrack): boolean {
   if (track === 'Aesthetic') {
     return profileStyles(profile).some((style) => style === tag);
   }
-  // Common Ground: a shared hobby, or a date bounty (an outing someone is already up for) that mentions it.
-  return profile.interests.includes(tag) || profile.bounty.toLowerCase().includes(tag);
+  // Common Ground: a shared hobby, or a date bounty (an outing someone is already up for) tagged with it.
+  return sharesGround(profile, tag);
 }
 
 export function TrackScreen() {
@@ -62,23 +61,21 @@ export function TrackScreen() {
   if (track !== 'Aesthetic' && track !== 'Common Ground') {
     return null;
   }
-  const chipsEngaged = selected.length > 0;
   const meta = searchTrackMeta.find((item) => item.id === track);
+  const query = typed.trim();
+  // Typing alone searches too: with no tags picked, the typed words are the only filter.
+  const typingOnly = selected.length === 0 && query.length > 0;
   const pool =
-    selected.length === 0
+    selected.length === 0 && !typingOnly
       ? []
-      : discoverProfiles(data).filter((profile) => {
-          const tagFit = selected.some((tag) => matchesTag(profile, tag, track));
-          const query = typed.trim().toLowerCase();
-          const textFit =
-            query.length === 0 ||
-            profile.name.toLowerCase().includes(query) ||
-            profile.bio.toLowerCase().includes(query) ||
-            profile.styleCategory.toLowerCase().includes(query) ||
-            profile.interests.some((interest) => interest.includes(query)) ||
-            profile.bounty.toLowerCase().includes(query);
-          return tagFit && textFit;
-        });
+      : discoverProfiles(data).filter(
+          (profile) =>
+            (typingOnly || selected.some((tag) => matchesTag(profile, tag, track))) && matchesText(profile, query),
+        );
+  // The overlap map draws one circle per tag; typed words alone get one circle of their own.
+  const mapTags = typingOnly ? [query] : selected;
+  const mapMatches = (profile: MockProfile, tag: string) =>
+    typingOnly ? matchesText(profile, tag) : matchesTag(profile, tag, track);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -114,7 +111,10 @@ export function TrackScreen() {
               return;
             }
             setSelected([...selected, chip]);
-            setPromptOpen(false);
+            // Tuck an empty field away to make room for results; never hide words you've typed.
+            if (!typed.trim()) {
+              setPromptOpen(false);
+            }
           }}
         />
       ) : null}
@@ -123,21 +123,21 @@ export function TrackScreen() {
         onChangeText={setTyped}
         align="start"
         labelInset={titleInset}
-        open={!chipsEngaged && promptOpen}
-        onToggle={() => {
-          if (chipsEngaged) {
-            return;
-          }
-          setPromptOpen((value) => !value);
-        }}
+        open={promptOpen}
+        onToggle={() => setPromptOpen((value) => !value)}
       />
-      {selected.length === 0 ? null : pool.length === 0 ? (
-        <Text style={styles.help}>Nobody in this track fits those filters and the mutual age and identity rules.</Text>
+      {typingOnly && pool.length > 0 ? (
+        <Text style={styles.help}>{`${pool.length} ${pool.length === 1 ? 'match' : 'matches'} for “${query}”`}</Text>
+      ) : null}
+      {selected.length === 0 && !typingOnly ? null : pool.length === 0 ? (
+        <Text style={styles.help}>
+          {typingOnly ? `Nobody here mentions “${query}” yet. Try another word, or pick a tag above.` : 'Nobody in this track fits those filters and the mutual age and identity rules.'}
+        </Text>
       ) : (
         <OverlapMap
-          tags={selected}
+          tags={mapTags}
           profiles={pool}
-          matches={(profile, tag) => matchesTag(profile, tag, track)}
+          matches={mapMatches}
           hidden={(profile) => !photosRevealed(data, profile.id)}
           onOpen={data.openPerson}
         />
