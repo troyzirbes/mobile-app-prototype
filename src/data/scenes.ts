@@ -23,11 +23,13 @@ export const sceneMoods: SceneOption[] = [
 ];
 
 export const sceneSettings: SceneOption[] = [
-  { name: 'Candlelit Booth' },
-  { name: 'Rooftop Dusk' },
-  { name: 'Late-Night Diner' },
-  { name: 'Mountain Morning' },
-  { name: 'Rainy Day Vinyl' },
+  // Everyday scenes are occasions (Troy's list, Dec 6, 2026); the place is yours to describe in your line.
+  { name: 'Ideal 1st date' },
+  { name: 'Ideal 2nd date' },
+  { name: 'Your birthday' },
+  { name: 'A free Saturday' },
+  { name: 'After work' },
+  { name: 'On payday' },
   {
     name: "New Year's Sparkle",
     limited: { startDate: '2026-12-01', endDate: '2027-01-02' },

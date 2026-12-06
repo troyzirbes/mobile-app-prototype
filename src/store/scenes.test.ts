@@ -35,13 +35,13 @@ describe('limited-time scenes', () => {
     assert.ok(january.includes('Holiday Chalet'));
     const spring = offeredSettings(day('2027-03-01')).map((option) => option.name);
     assert.ok(!spring.includes('Holiday Chalet'));
-    assert.ok(spring.includes('Rooftop Dusk'));
+    assert.ok(spring.includes('A free Saturday'));
   });
 
   it('show a badge date only while running', () => {
     assert.equal(limitedUntil('Holiday Chalet', day('2026-12-06')), 'Until Jan 5');
     assert.equal(limitedUntil('Holiday Chalet', day('2027-02-01')), null);
-    assert.equal(limitedUntil('Rooftop Dusk', day('2026-12-06')), null);
+    assert.equal(limitedUntil('Ideal 1st date', day('2026-12-06')), null);
   });
 });
 
@@ -68,7 +68,7 @@ describe('rankScenes', () => {
   });
 
   it('puts your setting first, then your mood', () => {
-    const ranked = rankScenes(locals, [{ mood: 'Intimate', setting: 'Candlelit Booth', line: '' }]);
+    const ranked = rankScenes(locals, [{ mood: 'Intimate', setting: 'Ideal 1st date', line: '' }]);
     const first = ranked[0];
     assert.ok(first && first.sharesSetting && first.sharesMood);
     assert.equal(first && sharedLabel(first), 'Same scene as yours');
@@ -79,7 +79,7 @@ describe('rankScenes', () => {
 
   it('matches against the best of several scenes', () => {
     const ranked = rankScenes(locals, [
-      { mood: 'Intimate', setting: 'Candlelit Booth', line: '' },
+      { mood: 'Intimate', setting: 'Ideal 1st date', line: '' },
       { mood: 'Electric', setting: "New Year's Sparkle", line: '' },
     ]);
     const nico = ranked.find((match) => match.profile.id === 'nico-alvarez');

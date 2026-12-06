@@ -13,7 +13,7 @@ Troy retired **Aesthetic** and replaced it with **Make a Scene**, the "dream sta
 ## How it works
 
 1. **Your scenes.** Making one takes two steps (updated Dec 6, 2026: you can make several).
-   - **Step 1, choose the scene.** The first time, it asks "What's your dream date moment?". Limited-time scenes lead as large cards with their own question (New Year's Sparkle: "What would you do for New Year's?"). Everyday settings follow: Candlelit Booth, Rooftop Dusk, Late-Night Diner, Mountain Morning, Rainy Day Vinyl. Ones you've made are marked "✓ Created" and open for editing.
+   - **Step 1, choose the scene.** The first time, it asks "What's your dream date moment?". Limited-time scenes lead as large cards with their own question (New Year's Sparkle: "What would you do for New Year's?"). Everyday scenes follow, as occasions (changed Dec 6, 2026; they were places like Candlelit Booth): Ideal 1st date, Ideal 2nd date, Your birthday, A free Saturday, After work, On payday. Your line describes the place. Ones you've made are marked "✓ Created" and open for editing.
    - **Step 2, make it yours.** Pick **one mood** (Unhurried, Playful, Intimate, Electric, or Adventurous) and, optionally, write a line in your own words (up to 80 characters).
    - **Your scenes** is a compact list of everything you've made, one per setting: its status (Limited until a date, Ended, or Everyday), setting and mood, and your line. Each row has Edit and Delete; Delete asks "Delete this scene?" in place before removing it. The list stays above step 1 while you choose your next scene, and "+ Make another scene" sits at its foot.
 2. **Scene Cards.** Every local appears as a large card. From top to bottom:

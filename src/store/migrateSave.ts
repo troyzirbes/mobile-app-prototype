@@ -5,7 +5,11 @@
 // Version 4 (Dec 6, 2026): Aesthetic moved to 14 self-chosen style words; the unused style filter was removed.
 // Version 5 (Dec 6, 2026): Make a Scene replaced Aesthetic; its picks and view setting were dropped.
 // Version 6 (Dec 6, 2026): you can make several scenes, so "myScene" became the list "myScenes".
-export const SAVE_VERSION = 6;
+// Version 7 (Dec 6, 2026): everyday scenes became occasions (Ideal 1st date, After work, ...);
+// your scenes in the retired settings were dropped, since they can't be edited any more.
+export const SAVE_VERSION = 7;
+
+const retiredSettings = ['Candlelit Booth', 'Rooftop Dusk', 'Late-Night Diner', 'Mountain Morning', 'Rainy Day Vinyl'];
 
 // Old Aesthetic tags that became or were folded into one of the new style words.
 const renamedStyles: Record<string, string> = { Alternative: 'Alt & Inked', 'High-Fashion': 'Tailored' };
@@ -75,6 +79,12 @@ export function migrateSave(persisted: unknown, version: number): Record<string,
     const single = saved.myScene;
     saved.myScenes = typeof single === 'object' && single !== null ? [single] : [];
     delete saved.myScene;
+  }
+  if (version < 7 && Array.isArray(saved.myScenes)) {
+    saved.myScenes = saved.myScenes.filter(
+      (scene: unknown) =>
+        !(typeof scene === 'object' && scene !== null && 'setting' in scene && retiredSettings.includes(String(scene.setting))),
+    );
   }
   return saved;
 }

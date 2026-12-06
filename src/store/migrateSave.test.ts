@@ -25,7 +25,7 @@ describe('migrateSave', () => {
 
   it('leaves current saves alone', () => {
     const current = { activeTrack: 'Location', activeScreen: 'Home', trackPicks: {} };
-    assert.deepEqual(migrateSave(current, 6), current);
+    assert.deepEqual(migrateSave(current, 7), current);
   });
 });
 
@@ -51,8 +51,16 @@ describe('migrateSave to Make a Scene', () => {
 
 describe('migrateSave to several scenes', () => {
   it('turns your one saved scene into a list', () => {
-    const scene = { mood: 'Intimate', setting: 'Candlelit Booth', line: 'One candle' };
+    const scene = { mood: 'Intimate', setting: 'Holiday Chalet', line: 'One candle' };
     assert.deepEqual(migrateSave({ myScene: scene }, 5), { myScenes: [scene] });
     assert.deepEqual(migrateSave({ myScene: null }, 5), { myScenes: [] });
+  });
+});
+
+describe('migrateSave to occasions', () => {
+  it('drops your scenes in retired settings and keeps the rest', () => {
+    const kept = { mood: 'Electric', setting: "New Year's Sparkle", line: '' };
+    const retired = { mood: 'Intimate', setting: 'Candlelit Booth', line: '' };
+    assert.deepEqual(migrateSave({ myScenes: [retired, kept] }, 6), { myScenes: [kept] });
   });
 });
