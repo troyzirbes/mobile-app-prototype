@@ -66,7 +66,7 @@ Use these values, not approximations. (Your last brief listed `#FAF7F2`, `#13294
 - **What was tried and dropped:** a flat disc carousel (archived), a star chart, a galaxy map, a spinning card drum, and an editorial list of rows. Troy's reasons: the top half felt flat or "arcade machine", and overlapping graphics were confusing.
 
 ### Search styles (wireframes 03–07)
-- **Aesthetic:** pick style tags (Athletic, Alternative, Minimalist, High-Fashion, Outdoorsy) and get a grid of people.
+- **Aesthetic:** pick up to three style tags (Athletic, Alternative, Minimalist, High-Fashion, Outdoorsy) and people appear in overlap circles. Up next for a redesign: brief in `docs/briefs/aesthetic.md`, with guardrails (style and presentation only; no race, body, or "type" filters).
 - **Common Ground:** your concept is built: colored toggle chips (up to three, starting from your interests) and a ranked feed of locals with gold plan callouts. The hobby colors are theme tokens `slot1`–`slot3`. Brief: `docs/briefs/common-ground.md`.
 - **Adventure:** an opt-in wildcard round. Read the rules, answer a prompt, then go another round, stop, or save someone into Exploring.
 - **Location:** an illustrated neighborhood map you can drag and zoom. People appear as soft approximate-area circles, never exact spots, and tapping one opens a quick view. You can add a status, use filters, and open the Limited-Timers drawer. Limited-Timers never appear on the map.

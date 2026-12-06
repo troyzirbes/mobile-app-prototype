@@ -81,7 +81,7 @@ const drafts: Draft[] = [
     bounty: 'A beach afternoon and grilled fish',
     bountyTags: ['cooking'],
     isExplorer: false,
-    bio: 'Short Pacific islander who waves at every boat and still cooks enough for whoever stays.',
+    bio: 'Harbor regular who waves at every boat and still cooks enough for whoever stays.',
     tone: 2,
     color: '#1F8A4C',
     vibe: 'On the beach until the light goes',
