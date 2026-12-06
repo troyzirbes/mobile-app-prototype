@@ -4,7 +4,6 @@ import { limitedUntil, sharedLabel, type SceneMatch } from '../store/scenes';
 import { fonts, spacing } from '../theme';
 import { makeStyles, useTheme } from '../useTheme';
 import { Avatar } from './Avatar';
-import { StylePills } from './StylePills';
 
 type Props = {
   match: SceneMatch;
@@ -15,7 +14,7 @@ type Props = {
 
 // The Scene Card: the profile preview in Make a Scene. The moment leads; the person follows.
 // Top to bottom: limited-time badge, image (or a scene-themed crest), setting and mood,
-// their line, up to three style words, then name and age. Tapping anywhere opens the profile.
+// their line, then name and age. Tapping anywhere opens the profile.
 export function SceneCard({ match, hidden, onOpen }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
@@ -29,7 +28,6 @@ export function SceneCard({ match, hidden, onOpen }: Props) {
     `${scene.setting}, ${scene.mood}`,
     scene.line ? `“${scene.line}”` : null,
     shared,
-    `Style: ${profile.styleWords.slice(0, 3).join(', ')}`,
     `${first}, ${profile.age}`,
     hidden ? 'Photos hidden until a voice note or co-op scene' : null,
   ]
@@ -75,7 +73,6 @@ export function SceneCard({ match, hidden, onOpen }: Props) {
           {shared ? <Text style={styles.shared}>{shared}</Text> : null}
         </View>
         {scene.line ? <Text style={styles.line}>{`“${scene.line}”`}</Text> : null}
-        <StylePills words={profile.styleWords} picked={[]} max={3} />
         <View style={styles.footer}>
           <Text style={styles.name}>{`${first}, ${profile.age}`}</Text>
           <Text style={styles.open}>Open Profile →</Text>

@@ -16,14 +16,15 @@ Troy retired **Aesthetic** and replaced it with **Make a Scene**, the "dream sta
    - **Step 1, choose the scene.** The first time, it asks "What's your dream date moment?". Limited-time scenes lead as large cards with their own question (New Year's Sparkle: "What would you do for New Year's?"). Everyday scenes follow, as occasions (changed Dec 6, 2026; they were places like Candlelit Booth): Ideal 1st date, Ideal 2nd date, Your birthday, A free Saturday, After work, On payday. Your line describes the place. Every scene asks its own question in step 2 (Ideal 1st date: "Where would you take someone the first time?") and shows an example line as the placeholder. Ones you've made are marked "✓ Created" and open for editing.
    - **Step 2, make it yours.** Pick **one mood** (Unhurried, Playful, Intimate, Electric, or Adventurous) and, optionally, write a line in your own words (up to 80 characters).
    - **Your scenes** is a compact list of everything you've made, one per setting: its status (Limited until a date, Ended, or Everyday), setting and mood, and your line. Each row has Edit and Delete; Delete asks "Delete this scene?" in place before removing it. The list stays above step 1 while you choose your next scene, and "+ Make another scene" sits at its foot.
-2. **Scene Cards.** Every local appears as a large card. From top to bottom:
+2. **Scene Cards: make a scene, see a scene** (Dec 6, 2026, from Spark's balance principle: what you get matches what you put in). You see someone's scene only for a setting you've made yourself, grouped under each of your scenes. Before you make one, a note says how many people nearby have. Each card, from top to bottom:
    - A gold **Limited-Time Scene** badge, if their setting is one.
    - Their photo. With Speed Running on, a navy-and-gold crest shows their setting and mood instead.
-   - A **setting · mood** pill, and "Same scene as yours", "Your setting too", or "A mood you picked" when it applies.
+   - A **setting · mood** pill, and "Same mood as yours" when your moods match too.
    - Their line, in italic serif.
-   - Up to three of their style words, as small pills.
    - Name and age, then "Open Profile →". Tapping anywhere on the card opens the profile.
-3. **Order.** People in any of your settings come first, then a mood you picked, then A to Z. There is no popularity or looks ranking. Before you have a scene, the order is A to Z.
+3. **Order.** Groups follow the order of your scenes. Within a group, the same mood comes first, then A to Z. There is no popularity or looks ranking.
+
+**Style words retired** (Dec 6, 2026): the self-chosen style pills from Aesthetic were dropped from cards, profiles, and Find your guild. Scenes carry the direction now.
 
 ## Limited-time scenes
 

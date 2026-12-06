@@ -21,13 +21,12 @@ describe('findYourGuild', () => {
     }
   });
 
-  it('reads style words and ages', () => {
-    const result = findYourGuild('sporty, in his 30s', locals, demoUser);
-    assert.deepEqual(result.understood, ['Athletic', '30s']);
+  it('reads ages alongside interests', () => {
+    const result = findYourGuild('into climbing, in his 30s', locals, demoUser);
+    assert.deepEqual(result.understood, ['climbing', '30s']);
     const top = result.matches[0];
     assert.ok(top);
     assert.ok(top.profile.age >= 30 && top.profile.age < 40);
-    assert.ok(top.reasons.includes('Athletic style'));
   });
 
   it('favors people with a live status when you want to meet tonight', () => {

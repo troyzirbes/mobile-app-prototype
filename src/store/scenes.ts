@@ -86,40 +86,33 @@ export function limitedUntil(settingName: string, now = Date.now()): string | nu
 export type SceneMatch = {
   profile: MockProfile;
   scene: Scene;
-  sharesSetting: boolean;
   sharesMood: boolean;
 };
 
 // How well their scene meets your best-matching one: same setting counts most, then same mood.
-function meet(theirs: Scene, mine: Scene[]): { sharesSetting: boolean; sharesMood: boolean } {
-  const inSetting = mine.find((scene) => scene.setting === theirs.setting);
-  if (inSetting) {
-    return { sharesSetting: true, sharesMood: inSetting.mood === theirs.mood };
-  }
-  return { sharesSetting: false, sharesMood: mine.some((scene) => scene.mood === theirs.mood) };
-}
 
-// Everyone with a scene. With scenes of your own, the same setting comes first, then the same mood;
-// otherwise (and within ties) first names A to Z. Never popularity or looks.
-export function rankScenes(pool: MockProfile[], mine: Scene[]): SceneMatch[] {
-  return pool
-    .flatMap((profile) => (profile.scene ? [{ profile, scene: profile.scene, ...meet(profile.scene, mine) }] : []))
-    .sort((left, right) => {
-      const score = (match: SceneMatch) => (match.sharesSetting ? 2 : 0) + (match.sharesMood ? 1 : 0);
-      return score(right) - score(left) || left.profile.name.localeCompare(right.profile.name);
-    });
+// Balance: you see someone's scene only for a setting you've made yourself.
+// Grouped by your scenes in your order; within each, the same mood first, then first names A to Z.
+// Never popularity or looks.
+export type SceneGroup = { mine: Scene; matches: SceneMatch[] };
+
+export function rankScenes(pool: MockProfile[], mine: Scene[]): SceneGroup[] {
+  return mine.map((own) => ({
+    mine: own,
+    matches: pool
+      .flatMap((profile) =>
+        profile.scene && profile.scene.setting === own.setting
+          ? [{ profile, scene: profile.scene, sharesMood: profile.scene.mood === own.mood }]
+          : [],
+      )
+      .sort(
+        (left, right) =>
+          Number(right.sharesMood) - Number(left.sharesMood) || left.profile.name.localeCompare(right.profile.name),
+      ),
+  }));
 }
 
 // What the card says about how their scene meets yours.
 export function sharedLabel(match: SceneMatch): string | null {
-  if (match.sharesSetting && match.sharesMood) {
-    return 'Same scene as yours';
-  }
-  if (match.sharesSetting) {
-    return 'Your setting too';
-  }
-  if (match.sharesMood) {
-    return 'A mood you picked';
-  }
-  return null;
+  return match.sharesMood ? 'Same mood as yours' : null;
 }

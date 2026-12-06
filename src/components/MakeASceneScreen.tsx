@@ -15,6 +15,7 @@ type Step = { kind: 'list' } | { kind: 'choose' } | { kind: 'build'; setting: st
 
 // Make a Scene (replaced Aesthetic, Dec 6, 2026): make your dream date moments,
 // then browse other people's as Scene Cards. The scene leads, not the look.
+// Balance: you see others' scenes only for the settings you've made yourself.
 // Making one is two steps: choose the scene (limited-time ones first), then its mood and your line.
 export function MakeASceneScreen() {
   const styles = useStyles();
@@ -27,8 +28,8 @@ export function MakeASceneScreen() {
 
   // Locals only. Liked, skipped, and blocked people drop out.
   const pool = discoverProfiles({ ...data, activeTrack: 'Make a Scene' });
-  const ranked = rankScenes(pool, mine);
-  const sameSetting = ranked.filter((match) => match.sharesSetting).length;
+  const groups = rankScenes(pool, mine);
+  const waiting = pool.filter((profile) => profile.scene).length;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -37,7 +38,7 @@ export function MakeASceneScreen() {
           <Text style={styles.eyebrow}>Make a Scene</Text>
           <WheelIcon track="Make a Scene" size={32} />
         </View>
-        <Text style={styles.subtitle}>{'Dream date moments, not looks\nBrowsing free · Like 1 ✦ · Intro 3 ✦'}</Text>
+        <Text style={styles.subtitle}>{'Dream date moments, not looks\nMake a scene to see theirs · Like 1 ✦ · Intro 3 ✦'}</Text>
         <Text style={styles.title} accessibilityRole="header">
           {`Whose scene would you step into, ${data.userName}?`}
         </Text>
@@ -80,24 +81,33 @@ export function MakeASceneScreen() {
         />
       ) : null}
 
-      {ranked.length === 0 ? (
-        <Text style={styles.empty}>No scenes nearby right now. Check back after the next new scene drops.</Text>
-      ) : (
-        <View style={styles.feed}>
-          <Text style={styles.count} accessibilityLiveRegion="polite">
-            {mine.length > 0
-              ? `${ranked.length} ${ranked.length === 1 ? 'scene' : 'scenes'} · ${sameSetting} in your settings`
-              : `${ranked.length} ${ranked.length === 1 ? 'scene' : 'scenes'} nearby`}
+      {mine.length === 0 ? (
+        <View style={styles.locked}>
+          <Text style={styles.lockedTitle}>Make a scene, see a scene</Text>
+          <Text style={styles.lockedBody}>
+            {`You'll see other people's scenes for the ones you make. ${waiting} ${waiting === 1 ? 'person nearby has' : 'people nearby have'} made one.`}
           </Text>
-          {ranked.map((match) => (
-            <SceneCard
-              key={match.profile.id}
-              match={match}
-              hidden={!photosRevealed(data, match.profile.id)}
-              onOpen={() => data.openPerson(match.profile.id)}
-            />
-          ))}
         </View>
+      ) : current.kind === 'build' ? null : (
+        groups.map((group) => (
+          <View key={group.mine.setting} style={styles.feed}>
+            <Text style={styles.count} accessibilityRole="header" accessibilityLiveRegion="polite">
+              {`${group.mine.setting} · ${group.matches.length === 0 ? 'no one else yet' : `${group.matches.length} ${group.matches.length === 1 ? 'other' : 'others'}`}`}
+            </Text>
+            {group.matches.length === 0 ? (
+              <Text style={styles.empty}>They'll show up here once someone nearby makes this scene too.</Text>
+            ) : (
+              group.matches.map((match) => (
+                <SceneCard
+                  key={match.profile.id}
+                  match={match}
+                  hidden={!photosRevealed(data, match.profile.id)}
+                  onOpen={() => data.openPerson(match.profile.id)}
+                />
+              ))
+            )}
+          </View>
+        ))
       )}
     </ScrollView>
   );
@@ -147,6 +157,22 @@ const useStyles = makeStyles(({ colors, type }) =>
       color: colors.gold,
     },
     empty: {
+      ...type.bodySoft,
+    },
+    locked: {
+      borderWidth: 1.5,
+      borderColor: colors.gold,
+      borderStyle: 'dashed',
+      padding: spacing.lg,
+      gap: spacing.sm,
+    },
+    lockedTitle: {
+      ...type.label,
+      fontSize: 14,
+      lineHeight: 18,
+      color: colors.sapphireDeep,
+    },
+    lockedBody: {
       ...type.bodySoft,
     },
   }),

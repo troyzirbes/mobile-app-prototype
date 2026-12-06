@@ -2,23 +2,20 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { mockProfiles } from '../data/mockData.ts';
 import { sceneMoods, sceneSettings } from '../data/scenes.ts';
-import { allStyleWords } from '../types/demo.ts';
 import { isBlockedText, limitedUntil, SCENE_LINE_MAX, offeredSettings, rankScenes, sharedLabel } from './scenes.ts';
 
 const locals = mockProfiles.filter((profile) => !profile.isExplorer);
 const day = (text: string) => new Date(`${text}T12:00:00`).getTime();
 
 describe('scene data', () => {
-  it('gives every local a scene from the catalog and one to three style words', () => {
+  it('gives every local a scene from the catalog', () => {
     const moods = sceneMoods.map((option) => option.name);
     const settings = sceneSettings.map((option) => option.name);
-    assert.equal(allStyleWords.length, 14);
     for (const profile of locals) {
       assert.ok(profile.scene, profile.name);
       assert.ok(profile.scene && moods.includes(profile.scene.mood), profile.name);
       assert.ok(profile.scene && settings.includes(profile.scene.setting), profile.name);
       assert.ok(profile.scene && !isBlockedText(profile.scene.line), profile.name);
-      assert.ok(profile.styleWords.length >= 1 && profile.styleWords.length <= 3, profile.name);
     }
   });
 });
@@ -70,29 +67,35 @@ describe('isBlockedText', () => {
 });
 
 describe('rankScenes', () => {
-  it('lists every local A to Z before you have a scene', () => {
-    const ranked = rankScenes(locals, []);
-    assert.equal(ranked.length, locals.length);
-    const names = ranked.map((match) => match.profile.name);
-    assert.deepEqual(names, [...names].sort((left, right) => left.localeCompare(right)));
+  it('shows nobody until you make a scene', () => {
+    assert.deepEqual(rankScenes(locals, []), []);
   });
 
-  it('puts your setting first, then your mood', () => {
-    const ranked = rankScenes(locals, [{ mood: 'Intimate', setting: 'Ideal 1st date', line: '' }]);
-    const first = ranked[0];
-    assert.ok(first && first.sharesSetting && first.sharesMood);
-    assert.equal(first && sharedLabel(first), 'Same scene as yours');
-    const firstMoodOnly = ranked.findIndex((match) => !match.sharesSetting && match.sharesMood);
-    const lastSetting = ranked.map((match) => match.sharesSetting).lastIndexOf(true);
-    assert.ok(firstMoodOnly > lastSetting);
-  });
-
-  it('matches against the best of several scenes', () => {
-    const ranked = rankScenes(locals, [
+  it('shows only people in settings you made, grouped by your scenes, same mood first', () => {
+    const groups = rankScenes(locals, [
       { mood: 'Intimate', setting: 'Ideal 1st date', line: '' },
       { mood: 'Electric', setting: "New Year's Sparkle", line: '' },
     ]);
-    const nico = ranked.find((match) => match.profile.id === 'nico-alvarez');
-    assert.ok(nico && nico.sharesSetting && nico.sharesMood);
+    assert.deepEqual(
+      groups.map((group) => group.mine.setting),
+      ['Ideal 1st date', "New Year's Sparkle"],
+    );
+    for (const group of groups) {
+      assert.ok(group.matches.length > 0, group.mine.setting);
+      for (const match of group.matches) {
+        assert.equal(match.scene.setting, group.mine.setting);
+      }
+      const moods = group.matches.map((match) => match.sharesMood);
+      assert.deepEqual(moods, [...moods].sort((left, right) => Number(right) - Number(left)));
+    }
+    const first = groups[0]?.matches[0];
+    assert.ok(first && first.sharesMood);
+    assert.equal(first && sharedLabel(first), 'Same mood as yours');
+  });
+
+  it('gives every catalog setting at least one local to see', () => {
+    for (const option of sceneSettings.filter((setting) => !setting.name.startsWith('Summer'))) {
+      assert.ok(locals.some((profile) => profile.scene?.setting === option.name), option.name);
+    }
   });
 });

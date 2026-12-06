@@ -110,7 +110,6 @@ export function matchesText(profile: MockProfile, text: string): boolean {
   return (
     profile.name.toLowerCase().includes(query) ||
     profile.bio.toLowerCase().includes(query) ||
-    profile.styleWords.some((word) => word.toLowerCase().includes(query)) ||
     profile.interests.some((interest) => interest.includes(query)) ||
     profile.bounty.toLowerCase().includes(query) ||
     profile.bountyTags.some((tag) => tag.includes(query))

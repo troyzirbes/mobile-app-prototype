@@ -1,4 +1,4 @@
-import type { DemoUser, MockProfile, StyleWord } from '../types/demo';
+import type { DemoUser, MockProfile } from '../types/demo';
 import { overlapScore } from './matching';
 
 // "Find your guild": read a plain-language request and gather the five people who fit it best.
@@ -21,24 +21,6 @@ const interestWords: Record<string, string[]> = {
   cooking: ['cook', 'cooks', 'cooking', 'chef', 'food', 'foodie', 'kitchen', 'dinner', 'baking'],
   'night markets': ['market', 'markets', 'street food', 'lanterns', 'night market'],
   museums: ['museum', 'museums', 'art', 'artsy', 'gallery', 'galleries', 'exhibit', 'exhibits'],
-};
-
-// Everyday words for each style. Style and presentation only, never bodies or backgrounds.
-const styleWords: Record<StyleWord, string[]> = {
-  Minimalist: ['minimal', 'minimalist', 'simple', 'understated'],
-  Tailored: ['tailored', 'suit', 'suits', 'sharp', 'blazer'],
-  Streetwear: ['streetwear', 'sneakers', 'hoodie', 'hoodies', 'skater'],
-  Vintage: ['vintage', 'thrifted', 'thrift', 'retro', 'secondhand'],
-  Eclectic: ['eclectic', 'quirky', 'colorful', 'playful'],
-  Workwear: ['workwear', 'boots', 'denim', 'rugged'],
-  'Alt & Inked': ['alternative', 'alt', 'punk', 'tattoo', 'tattoos', 'tattooed', 'inked', 'edgy', 'grunge'],
-  Polished: ['polished', 'put together', 'well dressed', 'groomed', 'neat'],
-  Monochrome: ['monochrome', 'all black', 'neutral', 'neutrals'],
-  'Bold Color': ['bold', 'bright', 'bright colors'],
-  Outdoorsy: ['outdoors', 'outdoorsy', 'nature', 'hike', 'hiking', 'hiker', 'beach', 'camping', 'trail'],
-  Athletic: ['athletic', 'sporty', 'active', 'runner', 'runs', 'gym'],
-  'Cozy Homebody': ['cozy', 'homebody', 'comfy', 'sweaters'],
-  'Night-Out Ready': ['dressed up', 'night out', 'going out', 'stylish', 'fashion', 'fashionable', 'chic'],
 };
 
 const nowWords = ['tonight', 'now', 'today', 'spontaneous', 'right away'];
@@ -90,17 +72,12 @@ export function findYourGuild(request: string, pool: MockProfile[], user: DemoUs
   const interests = Object.entries(interestWords)
     .filter(([interest, words]) => hasWord(text, interest) || words.some((word) => hasWord(text, word)))
     .map(([interest]) => interest);
-  const styles = (Object.entries(styleWords) as Array<[StyleWord, string[]]>)
-    .filter(([style, words]) => hasWord(text, style.toLowerCase()) || words.some((word) => hasWord(text, word)))
-    .map(([style]) => style);
   const age = readAge(text);
   const saidNow = nowWords.filter((word) => hasWord(text, word));
   const wantsNow = saidNow.length > 0;
   const phrases = [
     ...Object.keys(interestWords),
     ...Object.values(interestWords).flat(),
-    ...Object.keys(styleWords).map((style) => style.toLowerCase()),
-    ...Object.values(styleWords).flat(),
     ...nowWords,
   ];
   const known = new Set(phrases.flatMap((phrase) => phrase.split(/[^a-z]+/)));
@@ -110,7 +87,6 @@ export function findYourGuild(request: string, pool: MockProfile[], user: DemoUs
 
   const understood = [
     ...interests,
-    ...styles,
     ...(age ? [age.label] : []),
     ...(wantsNow ? ['free now'] : []),
   ];
@@ -122,13 +98,6 @@ export function findYourGuild(request: string, pool: MockProfile[], user: DemoUs
       if (profile.interests.includes(interest)) {
         score += 3;
         reasons.push(`Into ${interest}`);
-      }
-    }
-    const theirStyles = profile.styleWords;
-    for (const style of styles) {
-      if (theirStyles.includes(style)) {
-        score += 3;
-        reasons.push(`${style} style`);
       }
     }
     if (age) {

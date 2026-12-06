@@ -1,15 +1,3 @@
-// The curated style words people pick for themselves, shown as small pills on Scene Cards and profiles.
-// Style and presentation only: never bodies, features, or backgrounds (see docs/briefs/aesthetic.md).
-export const styleWordGroups = [
-  { title: 'Wardrobe', words: ['Minimalist', 'Tailored', 'Streetwear', 'Vintage', 'Eclectic', 'Workwear'] },
-  { title: 'Grooming & Palette', words: ['Alt & Inked', 'Polished', 'Monochrome', 'Bold Color'] },
-  { title: 'Setting & Mood', words: ['Outdoorsy', 'Athletic', 'Cozy Homebody', 'Night-Out Ready'] },
-] as const;
-
-export type StyleWord = (typeof styleWordGroups)[number]['words'][number];
-
-export const allStyleWords: StyleWord[] = styleWordGroups.flatMap((group) => [...group.words]);
-
 // A dream date moment. Mood and setting are names from the scene catalog (src/data/scenes.ts),
 // which can add seasonal and limited-time options, so they're plain strings.
 export type Scene = {
@@ -61,10 +49,6 @@ export type MockProfile = {
   identity: Identity;
   seeking: Identity[];
   ageRange: { min: number; max: number };
-  // One to three style words the person chose for themselves.
-  styleWords: StyleWord[];
-  // Their look in their own words. Locals only.
-  styleQuote?: string;
   // Their dream date moment (Make a Scene): one mood, one setting, and a line in their own words. Locals only.
   scene?: Scene;
   responseRate: string;
