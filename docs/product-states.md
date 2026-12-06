@@ -70,7 +70,7 @@ Activities (all free, all on the device; the other person's answers are simulate
 | --- | --- | --- |
 | Home | Tap a style on the dial (or swipe the card), then Enter. | Opens that track. |
 | Aesthetic | Pick style tags, Update. | Avatar grid. A person opens their profile. |
-| Common Ground | Pick hobbies, or type words. | People who share a hobby or have a date bounty (an outing they're already up for) tagged with it (`bountyTags`), drawn as overlapping circles when two or more tags are on. Typing alone searches names, bios, interests, and plans. Merged Commonalities and Activities on Dec 6, 2026. |
+| Common Ground | Opens on your first three interests. Toggle up to three hobby chips (a fourth tap explains the limit; + More reveals the rest), or search names, hobbies, and plans. | A ranked feed of locals: most picked hobbies shared, then a plan (date bounty) tagged with a picked hobby, then live now. A matching plan shows as a gold callout; otherwise a line of shared hobbies. Colored dots match the chip colors. No results offers Clear search text and Reset to my interests. Merged Commonalities and Activities on Dec 6, 2026; feed design by Gemini. |
 | Adventure | Read the rules, Let's go, answer a prompt. | Another round, stop, or save Chat / Dates / IRL Friends into Exploring. |
 | Location | Optional status and a date window. | Residents on the sketch map. Limited-Timers only in their drawer, and only when their dates overlap. |
 

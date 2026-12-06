@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { searchTrackMeta } from '../navigation/tracks';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
-import { commonGroundHobbies, matchesText, profileStyles, sharesGround } from '../store/matching';
+import { matchesText, profileStyles } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
-import type { MockProfile, SearchTrack, StyleCategory } from '../types/demo';
+import type { MockProfile, StyleCategory } from '../types/demo';
 import { fonts, spacing } from '../theme';
 import { makeStyles, useTheme } from '../useTheme';
 import { ChoiceSquares } from './ChoiceSquares';
@@ -18,16 +18,9 @@ const MAX_CIRCLES = 3;
 
 const styleChips: StyleCategory[] = ['Athletic', 'Alternative', 'Minimalist', 'High-Fashion', 'Outdoorsy'];
 
-function chipsFor(track: SearchTrack): string[] {
-  return track === 'Aesthetic' ? styleChips : commonGroundHobbies;
-}
-
-function matchesTag(profile: MockProfile, tag: string, track: SearchTrack): boolean {
-  if (track === 'Aesthetic') {
-    return profileStyles(profile).some((style) => style === tag);
-  }
-  // Common Ground: a shared hobby, or a date bounty (an outing someone is already up for) tagged with it.
-  return sharesGround(profile, tag);
+// Aesthetic: someone fits a style tag. (Common Ground has its own screen.)
+function matchesTag(profile: MockProfile, tag: string): boolean {
+  return profileStyles(profile).some((style) => style === tag);
 }
 
 export function TrackScreen() {
@@ -40,7 +33,7 @@ export function TrackScreen() {
   const [titleInset, setTitleInset] = useState(0);
   const track = data.activeScreen;
   // Picks are remembered per search style, so switching styles and coming back keeps them.
-  const pickTrack = track === 'Aesthetic' || track === 'Common Ground' ? track : null;
+  const pickTrack = track === 'Aesthetic' ? track : null;
   const picks = pickTrack ? data.trackPicks[pickTrack] : undefined;
   const selected = picks?.selected ?? [];
   const typed = picks?.typed ?? '';
@@ -58,7 +51,7 @@ export function TrackScreen() {
     setPromptOpen(true);
     setFiltersOpen(true);
   }, [track]);
-  if (track !== 'Aesthetic' && track !== 'Common Ground') {
+  if (track !== 'Aesthetic') {
     return null;
   }
   const meta = searchTrackMeta.find((item) => item.id === track);
@@ -70,12 +63,12 @@ export function TrackScreen() {
       ? []
       : discoverProfiles(data).filter(
           (profile) =>
-            (typingOnly || selected.some((tag) => matchesTag(profile, tag, track))) && matchesText(profile, query),
+            (typingOnly || selected.some((tag) => matchesTag(profile, tag))) && matchesText(profile, query),
         );
   // The overlap map draws one circle per tag; typed words alone get one circle of their own.
   const mapTags = typingOnly ? [query] : selected;
   const mapMatches = (profile: MockProfile, tag: string) =>
-    typingOnly ? matchesText(profile, tag) : matchesTag(profile, tag, track);
+    typingOnly ? matchesText(profile, tag) : matchesTag(profile, tag);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -94,7 +87,7 @@ export function TrackScreen() {
       />
       {filtersOpen ? (
         <ChoiceSquares
-          options={chipsFor(track)}
+          options={styleChips}
           selected={selected}
           tones={circleTones}
           maxSelected={MAX_CIRCLES}

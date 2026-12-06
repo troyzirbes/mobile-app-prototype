@@ -125,3 +125,45 @@ export function matchesText(profile: MockProfile, text: string): boolean {
     profile.bountyTags.some((tag) => tag.includes(query))
   );
 }
+
+export type GroundMatch = {
+  profile: MockProfile;
+  // The picked hobbies they share, through their interests or their plan, in pick order.
+  shared: string[];
+  // Their date bounty relates to a picked hobby, or mentions the typed words.
+  hasPlan: boolean;
+  // They're online now (they've posted a live status).
+  isLive: boolean;
+};
+
+// Common Ground feed: people who share at least one picked hobby (or, with none picked,
+// who match the typed words), ranked by hobbies shared, then a matching plan, then live now.
+export function rankCommonGround(pool: MockProfile[], hobbies: string[], text: string): GroundMatch[] {
+  const query = text.trim().toLowerCase();
+  if (hobbies.length === 0 && !query) {
+    return [];
+  }
+  return pool
+    .filter((profile) => matchesText(profile, query))
+    .map((profile) => {
+      const shared = hobbies.filter((hobby) => sharesGround(profile, hobby));
+      const planByHobby = hobbies.some((hobby) => planMatches(profile, hobby));
+      const planByText =
+        query.length > 0 &&
+        (profile.bounty.toLowerCase().includes(query) || profile.bountyTags.some((tag) => tag.includes(query)));
+      return { profile, shared, hasPlan: planByHobby || planByText, isLive: Boolean(profile.vibe) };
+    })
+    .filter((match) => hobbies.length === 0 || match.shared.length > 0)
+    .sort(
+      (left, right) =>
+        right.shared.length - left.shared.length ||
+        Number(right.hasPlan) - Number(left.hasPlan) ||
+        Number(right.isLive) - Number(left.isLive) ||
+        left.profile.name.localeCompare(right.profile.name),
+    );
+}
+
+// "night markets" → "Night Markets", for chips and labels.
+export function hobbyLabel(hobby: string): string {
+  return hobby.replace(/\b\w/g, (letter) => letter.toUpperCase());
+}

@@ -67,7 +67,7 @@ Use these values, not approximations. (Your last brief listed `#FAF7F2`, `#13294
 
 ### Search styles (wireframes 03–07)
 - **Aesthetic:** pick style tags (Athletic, Alternative, Minimalist, High-Fashion, Outdoorsy) and get a grid of people.
-- **Common Ground:** pick up to three hobbies and see people drawn in overlapping circles. The design brief for this page is in `docs/briefs/common-ground.md`.
+- **Common Ground:** your concept is built: colored toggle chips (up to three, starting from your interests) and a ranked feed of locals with gold plan callouts. The hobby colors are theme tokens `slot1`–`slot3`. Brief: `docs/briefs/common-ground.md`.
 - **Adventure:** an opt-in wildcard round. Read the rules, answer a prompt, then go another round, stop, or save someone into Exploring.
 - **Location:** an illustrated neighborhood map you can drag and zoom. People appear as soft approximate-area circles, never exact spots, and tapping one opens a quick view. You can add a status, use filters, and open the Limited-Timers drawer. Limited-Timers never appear on the map.
 - **Remembered picks:** each style remembers its picked tags and typed text.

@@ -26,6 +26,10 @@ type Palette = {
   twilight: string;
   twilightInk: string;
   white: string;
+  // The three picked-hobby colors on Common Ground (chips and match dots), in pick order.
+  slot1: string;
+  slot2: string;
+  slot3: string;
   // Text and icons on accent fills (sapphire buttons, selected chips, red and gold buttons).
   onAccent: string;
   // Translucent surfaces: the top bar and floating drawers.
@@ -61,6 +65,9 @@ const standard: Palette = {
   twilight: '#E9E5F8',
   twilightInk: '#504472',
   white: '#FFFFFF',
+  slot1: '#1D4ED8',
+  slot2: '#B45309',
+  slot3: '#9D174D',
   onAccent: '#FEFAF0',
   bar: 'rgba(227, 245, 255, 0.85)',
   glass: 'rgba(254, 250, 240, 0.96)',
@@ -124,6 +131,9 @@ const dark: Palette = {
   twilight: '#252949',
   twilightInk: '#CDC4F2',
   white: '#FFFFFF',
+  slot1: '#60A5FA',
+  slot2: '#FBBF24',
+  slot3: '#F472B6',
   onAccent: '#0B1424',
   bar: 'rgba(16, 32, 58, 0.92)',
   glass: 'rgba(21, 34, 56, 0.97)',

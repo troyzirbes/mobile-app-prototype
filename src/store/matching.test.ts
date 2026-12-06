@@ -10,6 +10,7 @@ import {
   partnerChoice,
   planMatches,
   profileStyles,
+  rankCommonGround,
   sharesGround,
 } from './matching.ts';
 
@@ -146,5 +147,38 @@ describe('Common Ground', () => {
     assert.equal(matchesText(chris, 'band'), true);
     assert.equal(matchesText(chris, '  '), true);
     assert.equal(matchesText(chris, 'sailing'), false);
+  });
+});
+
+describe('rankCommonGround', () => {
+  const locals = mockProfiles.filter((profile) => !profile.isExplorer);
+  const hobbies = ['night markets', 'climbing', 'cooking'];
+
+  it('ranks by hobbies shared, then a matching plan, then live now', () => {
+    const ranked = rankCommonGround(locals, hobbies, '');
+    assert.ok(ranked.length > 0);
+    for (let index = 1; index < ranked.length; index += 1) {
+      const before = ranked[index - 1];
+      const after = ranked[index];
+      assert.ok(before && after);
+      const order = [before.shared.length - after.shared.length, Number(before.hasPlan) - Number(after.hasPlan), Number(before.isLive) - Number(after.isLive)];
+      const first = order.find((difference) => difference !== 0) ?? 0;
+      assert.ok(first >= 0, `${before.profile.id} before ${after.profile.id}`);
+    }
+    assert.ok(ranked.every((match) => match.shared.length > 0));
+  });
+
+  it('only shows a plan when it relates to a picked hobby', () => {
+    const ranked = rankCommonGround(locals, ['museums'], '');
+    const andre = ranked.find((match) => match.profile.id === 'andre-brooks');
+    assert.equal(andre?.hasPlan, true);
+    const theo = ranked.find((match) => match.profile.id === 'theo-park');
+    assert.equal(theo?.hasPlan, false);
+  });
+
+  it('searches typed words alone when no hobby is picked', () => {
+    const ranked = rankCommonGround(locals, [], 'gallery');
+    assert.deepEqual(ranked.map((match) => match.profile.id).sort(), ['andre-brooks', 'jonah-reed']);
+    assert.deepEqual(rankCommonGround(locals, [], '  '), []);
   });
 });

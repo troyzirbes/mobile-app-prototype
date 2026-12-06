@@ -6,6 +6,7 @@ import { spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 import { AdventureScreen } from './AdventureScreen';
 import { AppInfoScreen } from './AppInfoScreen';
+import { CommonGroundScreen } from './CommonGroundScreen';
 import { CelestialBackdrop } from './CelestialBackdrop';
 import { ContextualNav } from './ContextualNav';
 import { DemoControlPanel } from './DemoControlPanel';
@@ -67,6 +68,8 @@ export function AppShell() {
     <InvisibleNotice />
   ) : screen === 'Home' ? (
     <HomeScreen />
+  ) : screen === 'Common Ground' ? (
+    <CommonGroundScreen />
   ) : screen === 'Adventure' ? (
     <AdventureScreen />
   ) : screen === 'Location' ? (

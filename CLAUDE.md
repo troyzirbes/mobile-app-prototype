@@ -62,7 +62,7 @@ Nothing open. Cleared Dec 5, 2026: Learning Stage leftovers renamed to Exploring
 npm install         # install packages
 npm run web         # run in the browser
 npm start           # Expo dev server for phone (Expo Go) or simulator
-npm test            # 43 tests: charisma, matching, Common Ground, guild, demo state, exploring, save migration, navigation, search layout
+npm test            # 46 tests: charisma, matching, Common Ground, guild, demo state, exploring, save migration, navigation, search layout
 npm run typecheck   # TypeScript check
 ```
 

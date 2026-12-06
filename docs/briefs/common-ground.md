@@ -1,5 +1,7 @@
 # Design brief: the Common Ground page
 
+> **Status (Dec 6, 2026): built.** Troy picked Gemini's "Colored Toggle Chips + Ranked Guild Feed" concept, now live in `src/components/CommonGroundScreen.tsx`. The brief below is kept as written for the case study.
+
 For Gemini (concept design). Claude Code builds whatever concept Troy picks. Read `docs/gemini-handoff.md` first for the design system and naming.
 
 ## What Common Ground is for
