@@ -3,11 +3,9 @@ import { activityMeta } from '../data/exploreGames';
 import { explorationFor } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { ExploreActivity, MockProfile, RoundRecord } from '../types/demo';
-import { fonts, radii, spacing } from '../theme';
+import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
-import { CoOpBoard } from './CoOpBoard';
-import { QuestionGame } from './QuestionGame';
-import { VoiceQA } from './VoiceQA';
+import { StagedRound } from './StagedRound';
 
 type Props = {
   profile: MockProfile;
@@ -16,7 +14,7 @@ type Props = {
   onDone: () => void;
 };
 
-// Plays the activity picked on 10bd, then hands off to "What do you think?" (10be).
+// Plays the activity picked on 10bd as a staged round, then hands off to "What do you think?" (10be).
 export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
   const styles = useStyles();
   const finishRound = useAppStore((state) => state.finishRound);
@@ -24,7 +22,7 @@ export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
   const firstName = profile.name.split(' ')[0] ?? profile.name;
   const rounds = useAppStore((state) => explorationFor(state, profile.id).rounds);
 
-  const finish = (round: RoundRecord = {}) => {
+  const finish = (round: RoundRecord) => {
     finishRound(profile.id, activity, round);
     onDone();
   };
@@ -39,13 +37,7 @@ export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
         <Text style={styles.title}>{meta.label}</Text>
         <Text style={styles.rule}>{meta.rule}</Text>
       </View>
-      {activity === 'speed' || activity === 'guess' || activity === 'never' ? (
-        <QuestionGame profile={profile} mode={activity} onFinish={(answers) => finish({ lastRound: answers })} />
-      ) : null}
-      {activity === 'voice' ? <VoiceQA profile={profile} onFinish={() => finish()} /> : null}
-      {activity === 'coop' ? (
-        <CoOpBoard profile={profile} round={rounds} onFinish={(board) => finish({ lastBoard: board })} />
-      ) : null}
+      <StagedRound profile={profile} activity={activity} round={rounds} onFinish={finish} />
     </ScrollView>
   );
 }
@@ -87,31 +79,6 @@ const useStyles = makeStyles(({ colors }) =>
       fontSize: 14,
       lineHeight: 20,
       color: colors.muted,
-    },
-    card: {
-      borderWidth: 1,
-      borderColor: colors.line,
-      backgroundColor: colors.card,
-      borderRadius: radii.card,
-      padding: spacing.lg,
-      gap: spacing.md,
-    },
-    body: {
-      fontFamily: fonts.body,
-      fontSize: 15,
-      lineHeight: 22,
-      color: colors.ink,
-    },
-    primary: {
-      alignSelf: 'flex-start',
-      backgroundColor: colors.verdant,
-      borderRadius: radii.button,
-      paddingHorizontal: spacing.xl,
-      paddingVertical: spacing.md,
-    },
-    primaryText: {
-      fontFamily: fonts.bodyBold,
-      color: colors.onAccent,
     },
   }),
 );

@@ -15,7 +15,7 @@ type Props = {
   onPlay: (activity: ExploreActivity) => void;
 };
 
-// Wireframe 10bd: rules of engagement, then pick an activity to propose and press Let's go!
+// Wireframe 10bd: rules of engagement, then pick an activity and watch a staged round play out.
 export function ExploreStart({ profile, onBack, onPlay }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
@@ -64,7 +64,8 @@ export function ExploreStart({ profile, onBack, onPlay }: Props) {
       </View>
 
       <View accessibilityRole="radiogroup" accessibilityLabel="Pick an activity">
-        <Text style={[styles.sectionLabel, styles.listLabel]}>Pick an activity</Text>
+        <Text style={styles.sectionLabel}>Pick an activity</Text>
+        <Text style={[styles.hint, styles.listLabel]}>In this demo, rounds are staged: pick one and watch how it plays out.</Text>
         {activities.map((item) => {
           const blocked = item.needsOnline && !online;
           const on = item.id === choice;
@@ -94,7 +95,7 @@ export function ExploreStart({ profile, onBack, onPlay }: Props) {
       </View>
 
       <Pressable accessibilityRole="button" onPress={() => onPlay(choice)} style={styles.go}>
-        <Text style={styles.goText}>Let's go!</Text>
+        <Text style={styles.goText}>Watch it play</Text>
       </Pressable>
     </ScrollView>
   );
@@ -149,6 +150,12 @@ const useStyles = makeStyles(({ colors }) =>
     status: {
       fontFamily: fonts.body,
       fontSize: 13,
+      color: colors.muted,
+    },
+    hint: {
+      fontFamily: fonts.body,
+      fontSize: 13,
+      lineHeight: 18,
       color: colors.muted,
     },
     listLabel: {

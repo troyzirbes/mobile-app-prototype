@@ -51,7 +51,7 @@ export function RoundResults({ exploration, firstName }: Props) {
   if (activity === 'voice' || activity === 'coop' || answers.length === 0) {
     const line =
       activity === 'voice'
-        ? `You heard ${firstName}'s voice notes and sent one back.`
+        ? `You and ${firstName} traded voice notes.`
         : activity === 'coop'
           ? `You and ${firstName} played a Co-op Board.`
           : `You played ${label} with ${firstName}.`;

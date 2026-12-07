@@ -50,11 +50,11 @@ A like from a search track costs 1. An intro note costs 3. Those are the only ch
 | Interested | 10ba | A grid of people who liked you, with Filters (Newest, Most in common, Free now). Tap a portrait to pick them, then Nope or Yeah. "See profile" opens them over the grid. |
 | Their profile | 10bb | The full profile, with Nope and Yeah in place of the usual actions. You return to the grid. |
 | Exploring | 10bc | "Your turn with" (they proposed something, or a round ended and you haven't decided) and "Start something with". Filters: Everyone, Online now. If After a like is Direct contact, a note says new likes skip Exploring. |
-| Let's explore | 10bd | Rules of engagement, then all five activities in one list (the picked one shows its own rule) and Let's go! |
+| Let's explore | 10bd | Rules of engagement, then all five activities in one list (the picked one shows its own rule) and Watch it play. A line says rounds are staged in this demo. |
 | What do you think? | 10be | Opens on the round's results (each answer side by side, Same / Different). Connect with an intent is the main action; Propose another round and Part ways sit under "Not sure yet?". Something happen? holds Issue bot challenge (one a day) and Report & Block. |
 | Connections | 10c | Each connection with their intent, and chat, call, and note icons. Filters by intent. Call isn't in the demo and says so. The note is private and stays on the device. |
 
-Activities (all free, all on the device; the other person's answers are simulated):
+Activities (all free, all on the device). **In the demo every round is staged** (Troy's call, Dec 7, 2026): there's no second person, so instead of playing both sides, a short script plays out line by line under a "Staged demo" label (`src/store/stagedRound.ts`, `StagedRound`), then "What do you think?" shows the results. Reduce motion shows the whole round at once. The table describes how each activity works with a real match; the interactive versions are in `archive/2026-12-interactive-exploring/`.
 
 | Activity | How it plays |
 | --- | --- |

@@ -85,6 +85,7 @@ Use these values, not approximations. (Your last brief listed `#FAF7F2`, `#13294
 - **Hub:** "Here's what's buzzing" shows what's new since your last visit. Nav icons glow when something is waiting.
 - **Interested:** people who liked you, with filters and Nope / Yeah.
 - **Exploring:** "Your turn with" and "Start something with". You pick an activity from a list, play it, see how your answers compared, then decide: another round, part ways, connect with an intent (Chat, Dates, IRL Friends), challenge whether they're a bot, or Report & Block.
+- **Staged rounds:** in the demo each activity plays itself out as a short, clearly labeled script ("Staged demo"), then shows the results. Visitors watch how it works instead of playing both sides.
 - **Activities:** Speed Question Rounds (both must be online, 10-second timer), Read the Room, Never Have I Ever, Voice Q&A, Co-op Board (add a few words on a timer, then pull away what you're not comfortable with on one shared board; the first to lock in sets the boundary).
 - **Connections:** each connection shows its intent and has chat, call, and a private note.
 

@@ -1,21 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { coopBoards } from '../data/coopBoards';
-import { boardForRound, checkAddition, lockBoard, theirAddition, theirPulls } from './coopBoard';
+import { boardForRound, lockBoard, theirAddition, theirPulls } from './coopBoard';
 
 describe('co-op board', () => {
   it('rotates boards by round', () => {
     assert.equal(boardForRound(0).prompt, coopBoards[0]?.prompt);
     assert.equal(boardForRound(coopBoards.length).prompt, coopBoards[0]?.prompt);
     assert.equal(boardForRound(1).prompt, coopBoards[1]?.prompt);
-  });
-
-  it('checks added words: trimmed, short, new, and never about bodies or race', () => {
-    assert.deepEqual(checkAddition('  Night   swim ', ['Tacos']), { ok: true, word: 'Night swim' });
-    assert.equal(checkAddition('', []).ok, false);
-    assert.equal(checkAddition('tacos', ['Tacos']).ok, false);
-    assert.equal(checkAddition('x'.repeat(40), []).ok, false);
-    assert.equal(checkAddition('skin tone', []).ok, false);
   });
 
   it('their add is new to the board, and their pulls are two or three distinct options', () => {

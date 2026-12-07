@@ -1,15 +1,13 @@
 // Co-op Board (Exploring): one prompt and a board of options. You both add a few words,
 // then pull away anything you're not comfortable with. The first to lock in sets the boundary.
-// Boards rotate by round, so playing again with someone brings a new board.
-
-export const COOP_ADD_SECONDS = 20;
-export const COOP_MAX_ADDS = 2;
-export const COOP_WORD_MAX = 24;
+// Boards rotate by round, so playing again with someone brings a new board. The demo stages each round.
 
 export type CoopBoardPrompt = {
   prompt: string;
   options: string[];
-  // Words the other person might add during the timed round (simulated on this device).
+  // The word you add in the staged round.
+  yourAdd: string;
+  // Words the other person might add (simulated on this device).
   theirAdds: string[];
 };
 
@@ -17,6 +15,7 @@ export const coopBoards: CoopBoardPrompt[] = [
   {
     prompt: 'A first night out',
     options: ['A walk', 'Tacos', 'Live music', 'Karaoke', 'A bookstore', 'Cocktails', 'Mini golf', 'A museum'],
+    yourAdd: 'Night swim',
     theirAdds: ['Dumplings', 'A rooftop', 'Street art'],
   },
   {
@@ -31,6 +30,7 @@ export const coopBoards: CoopBoardPrompt[] = [
       'Family',
       'Food opinions',
     ],
+    yourAdd: 'Hot takes',
     theirAdds: ['Pets', 'Favorite books', 'Weekend rituals'],
   },
   {
@@ -45,6 +45,7 @@ export const coopBoards: CoopBoardPrompt[] = [
       'Cooking together',
       'A bike ride',
     ],
+    yourAdd: 'Pancakes',
     theirAdds: ['Crosswords', 'A thrift store', 'Picnic'],
   },
 ];
