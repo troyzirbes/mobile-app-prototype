@@ -45,9 +45,9 @@ export const activities: ActivityMeta[] = [
   },
   {
     id: 'coop',
-    label: 'Co-op Scene',
-    blurb: 'Solve a small scene together.',
-    rule: 'Pick a move each step. With Speed Running on, finishing reveals photos.',
+    label: 'Co-op Board',
+    blurb: 'Add options, then pull away what you’re not into.',
+    rule: 'The first to lock in sets the boundary. With Speed Running on, finishing reveals photos.',
     needsOnline: false,
   },
 ];

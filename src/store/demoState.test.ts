@@ -117,7 +117,7 @@ describe('exploring activities', () => {
       { prompt: 'Text or call?', mine: 'Text', theirs: 'Call', guess: 'Text' },
       { prompt: 'Early or late?', mine: null, theirs: 'Late', guess: null },
     ];
-    const played = finishRound(createInitialDemo(now), 'jonah-reed', 'guess', answers);
+    const played = finishRound(createInitialDemo(now), 'jonah-reed', 'guess', { lastRound: answers });
     assert.deepEqual(played.explorations['jonah-reed']?.lastRound, answers);
     assert.deepEqual(summarizeRound(answers), { answered: 2, same: 1, percent: 50, guesses: 2, rightGuesses: 1 });
     assert.equal(summarizeRound([]).percent, null);

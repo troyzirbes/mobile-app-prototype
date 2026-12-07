@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import type { AppScreen, ConnectIntent, DateRange, ExploreActivity, LikesTab, RoundAnswer, Scene, SearchTrack } from '../types/demo';
+import type { AppScreen, ConnectIntent, DateRange, ExploreActivity, LikesTab, RoundRecord, Scene, SearchTrack } from '../types/demo';
 import {
   adjustEnergy,
   allowDM,
@@ -83,7 +83,7 @@ type Actions = {
   setTrackPicks: (track: SearchTrack, patch: Partial<TrackPicks>) => void;
   setGuildRequest: (request: string) => void;
   setStatusPlace: (statusPlace: StatusPlace, statusLandmark: string | null) => void;
-  finishRound: (profileId: string, activity: ExploreActivity, answers?: RoundAnswer[]) => void;
+  finishRound: (profileId: string, activity: ExploreActivity, round?: RoundRecord) => void;
   connectFromExploring: (profileId: string, intent: ConnectIntent) => void;
   saveConnectionNote: (profileId: string, note: string) => void;
   markHubSeen: () => void;
@@ -193,7 +193,7 @@ export const useAppStore = create<AppState>()(
         set({ ...createInitialDemo(), displaySize, reduceMotion, colorMode, statusMessage: 'Demo state restored.' });
       },
       setAccessibility: (patch) => set(patch),
-      finishRound: (profileId, activity, answers) => set(finishRound(get(), profileId, activity, answers)),
+      finishRound: (profileId, activity, round) => set(finishRound(get(), profileId, activity, round)),
       connectFromExploring: (profileId, intent) => set(apply(connectFromExploring(get(), profileId, intent, Date.now()))),
       saveConnectionNote: (profileId, note) => set(saveConnectionNote(get(), profileId, note)),
       markHubSeen: () => set(markHubSeen(get())),

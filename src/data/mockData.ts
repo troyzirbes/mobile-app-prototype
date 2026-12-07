@@ -11,7 +11,7 @@ export const demoUser: DemoUser = {
   interests: ['night markets', 'climbing', 'cooking', 'live music'],
 };
 
-type Draft = Omit<MockProfile, 'audioPrompts' | 'coOpScenario' | 'photos'> & {
+type Draft = Omit<MockProfile, 'audioPrompts' | 'photos'> & {
   tone: 0 | 1 | 2;
   color: string;
 };
@@ -27,26 +27,6 @@ function prompts(name: string, tone: 0 | 1 | 2): MockProfile['audioPrompts'] {
       audioUrl: localTones[(tone + 1) % localTones.length],
     },
   ];
-}
-
-function scenario(city: string): MockProfile['coOpScenario'] {
-  return {
-    scenarioTitle: `Saturday in ${city}`,
-    prompts: [
-      {
-        question: 'The evening starts with',
-        options: ['A walk', 'A kitchen', 'A ticketed show'],
-      },
-      {
-        question: 'Hunger hits. You choose',
-        options: ['Dumplings', 'Tacos', 'Something grilled'],
-      },
-      {
-        question: 'The night ends',
-        options: ['One more stop', 'Home by ten', 'A long way home'],
-      },
-    ],
-  };
 }
 
 const drafts: Draft[] = [
@@ -493,7 +473,6 @@ export const mockProfiles: MockProfile[] = drafts.map((draft) => ({
   vibe: draft.vibe,
   photos: [draft.color],
   audioPrompts: prompts(draft.name, draft.tone),
-  coOpScenario: scenario(draft.isExplorer ? 'a city he is visiting' : 'this neighborhood'),
 }));
 
 export function getProfileById(id: string): MockProfile | undefined {

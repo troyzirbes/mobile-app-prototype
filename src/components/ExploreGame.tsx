@@ -1,11 +1,11 @@
-import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { activityMeta } from '../data/exploreGames';
+import { explorationFor } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
-import type { ExploreActivity, MockProfile, RoundAnswer } from '../types/demo';
+import type { ExploreActivity, MockProfile, RoundRecord } from '../types/demo';
 import { fonts, radii, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
-import { CoOpModal } from './CoOpModal';
+import { CoOpBoard } from './CoOpBoard';
 import { QuestionGame } from './QuestionGame';
 import { VoiceQA } from './VoiceQA';
 
@@ -22,11 +22,10 @@ export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
   const finishRound = useAppStore((state) => state.finishRound);
   const meta = activityMeta(activity);
   const firstName = profile.name.split(' ')[0] ?? profile.name;
-  const [coOpOpen, setCoOpOpen] = useState(activity === 'coop');
-  const [coOpDone, setCoOpDone] = useState(false);
+  const rounds = useAppStore((state) => explorationFor(state, profile.id).rounds);
 
-  const finish = (answers: RoundAnswer[] = []) => {
-    finishRound(profile.id, activity, answers);
+  const finish = (round: RoundRecord = {}) => {
+    finishRound(profile.id, activity, round);
     onDone();
   };
 
@@ -41,28 +40,12 @@ export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
         <Text style={styles.rule}>{meta.rule}</Text>
       </View>
       {activity === 'speed' || activity === 'guess' || activity === 'never' ? (
-        <QuestionGame profile={profile} mode={activity} onFinish={finish} />
+        <QuestionGame profile={profile} mode={activity} onFinish={(answers) => finish({ lastRound: answers })} />
       ) : null}
       {activity === 'voice' ? <VoiceQA profile={profile} onFinish={() => finish()} /> : null}
       {activity === 'coop' ? (
-        <View style={styles.card}>
-          <Text style={styles.body}>
-            {coOpDone ? `You and ${firstName} finished the scene.` : `A short scene you and ${firstName} solve one move at a time.`}
-          </Text>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => (coOpDone ? finish() : setCoOpOpen(true))}
-            style={styles.primary}
-          >
-            <Text style={styles.primaryText}>{coOpDone ? 'What do you think? →' : 'Open the scene'}</Text>
-          </Pressable>
-        </View>
+        <CoOpBoard profile={profile} round={rounds} onFinish={(board) => finish({ lastBoard: board })} />
       ) : null}
-      <CoOpModal
-        profile={coOpOpen ? profile : null}
-        onClose={() => setCoOpOpen(false)}
-        onComplete={() => setCoOpDone(true)}
-      />
     </ScrollView>
   );
 }

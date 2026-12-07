@@ -16,7 +16,6 @@ type Props = {
   hidden: boolean;
   onToggle: () => void;
   onHeard: () => void;
-  onCoOp: () => void;
   onChallenge: () => void;
 };
 
@@ -33,7 +32,6 @@ export function ProfileDetailsPanel({
   hidden,
   onToggle,
   onHeard,
-  onCoOp,
   onChallenge,
 }: Props) {
   const { type } = useTheme();
@@ -97,9 +95,6 @@ export function ProfileDetailsPanel({
 
         <View style={styles.rule} />
         <Text style={[type.label, styles.gold]}>Build trust</Text>
-        <Pressable accessibilityRole="button" onPress={onCoOp} style={styles.button}>
-          <Text style={styles.buttonText}>Co-op scenario</Text>
-        </Pressable>
         <Pressable accessibilityRole="button" onPress={onChallenge} style={styles.button}>
           <Text style={styles.buttonText}>Challenge authenticity</Text>
         </Pressable>

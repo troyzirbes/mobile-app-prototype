@@ -62,7 +62,7 @@ Activities (all free, all on the device; the other person's answers are simulate
 | Read the Room | Four this-or-that rounds: pick yours, then guess theirs. Scores matches and right guesses. |
 | Never Have I Ever | Four statements: I have, or I haven't. |
 | Voice Q&A | Play one of their voice notes, then "record" an answer back (nothing is recorded). Reveals photos under Speed Running. |
-| Co-op Scene | The existing co-op scene. Reveals photos under Speed Running. |
+| Co-op Board | A prompt with eight options. Step 1: 20 seconds to add up to two words each (blocked-words check applies). Step 2: one shared board; either person taps to pull an option away for both. The first to lock in sets the boundary and the board freezes. Results show what you both kept and who pulled what. Reveals photos under Speed Running. Exploring only (the profile-screen Co-op button was retired Dec 7, 2026). |
 
 ## Search tracks
 

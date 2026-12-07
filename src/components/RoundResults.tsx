@@ -11,7 +11,7 @@ type Props = {
 };
 
 // The top of "What do you think?": how the round you just played went, so you decide with context.
-// Question rounds show each answer side by side; Voice Q&A and Co-op say what you did together.
+// Question rounds show each answer side by side; Co-op Board shows what you both kept; Voice Q&A says what you did.
 export function RoundResults({ exploration, firstName }: Props) {
   const styles = useStyles();
   const { activity } = exploration;
@@ -21,13 +21,39 @@ export function RoundResults({ exploration, firstName }: Props) {
   const label = activityMeta(activity).label;
   const kicker = `Round ${exploration.rounds} · ${label}`;
   const answers = exploration.lastRound ?? [];
+  const board = exploration.lastBoard;
+
+  if (activity === 'coop' && board) {
+    const lockedLine =
+      board.lockedBy === 'you'
+        ? 'You locked in first, so the board stopped there.'
+        : `${firstName} locked in first. That's the boundary, so the board stopped there.`;
+    return (
+      <View style={styles.card}>
+        <Text style={styles.kicker}>{kicker}</Text>
+        <Text style={styles.heading} accessibilityRole="header">
+          {board.kept.length === 0 ? `Nothing left on "${board.prompt}"` : `${board.prompt}: what you both kept`}
+        </Text>
+        {board.kept.length > 0 ? <Text style={styles.kept}>{board.kept.join(' · ')}</Text> : null}
+        <Text style={styles.body}>{lockedLine}</Text>
+        {board.pulledByYou.length > 0 ? (
+          <Text style={styles.guess}>You pulled: {board.pulledByYou.join(', ')}</Text>
+        ) : null}
+        {board.pulledByThem.length > 0 ? (
+          <Text style={styles.guess}>
+            {firstName} pulled: {board.pulledByThem.join(', ')}
+          </Text>
+        ) : null}
+      </View>
+    );
+  }
 
   if (activity === 'voice' || activity === 'coop' || answers.length === 0) {
     const line =
       activity === 'voice'
         ? `You heard ${firstName}'s voice notes and sent one back.`
         : activity === 'coop'
-          ? `You and ${firstName} finished the scene together.`
+          ? `You and ${firstName} played a Co-op Board.`
           : `You played ${label} with ${firstName}.`;
     return (
       <View style={styles.card}>
@@ -113,6 +139,12 @@ const useStyles = makeStyles(({ colors }) =>
       fontFamily: fonts.bodyBold,
       fontSize: 16,
       lineHeight: 22,
+      color: colors.ink,
+    },
+    kept: {
+      fontFamily: fonts.display,
+      fontSize: 18,
+      lineHeight: 26,
       color: colors.ink,
     },
     track: {

@@ -8,7 +8,6 @@ import type { MockProfile } from '../types/demo';
 import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 import { ChallengeModal } from './ChallengeModal';
-import { CoOpModal } from './CoOpModal';
 import { NoteModal } from './NoteModal';
 import { ProfileActionBar } from './ProfileActionBar';
 import { ProfileDetailsPanel } from './ProfileDetailsPanel';
@@ -26,7 +25,6 @@ export function PersonScreen() {
   const profile = data.viewingProfileId ? getProfileById(data.viewingProfileId) : undefined;
   const [noteOpen, setNoteOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
-  const [coOpFor, setCoOpFor] = useState<MockProfile | null>(null);
   const [challengeFor, setChallengeFor] = useState<MockProfile | null>(null);
   const [card, setCard] = useState({ width: 0, height: 0 });
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -103,7 +101,6 @@ export function PersonScreen() {
                 hidden={hidden}
                 onToggle={toggleDetails}
                 onHeard={() => data.markVoiceHeard(profile.id)}
-                onCoOp={() => setCoOpFor(profile)}
                 onChallenge={() => {
                   void data.issueChallenge(profile.id).then((ok) => {
                     if (ok) {
@@ -169,7 +166,6 @@ export function PersonScreen() {
           data.blockProfile(profile.id);
         }}
       />
-      <CoOpModal profile={coOpFor} onClose={() => setCoOpFor(null)} onComplete={(profileId) => data.markCoOpComplete(profileId)} />
       <ChallengeModal
         profileName={challengeFor?.name ?? null}
         onClose={() => setChallengeFor(null)}

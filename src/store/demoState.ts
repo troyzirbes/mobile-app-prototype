@@ -13,7 +13,7 @@ import type {
   ConnectIntent,
   DateRange,
   Exploration,
-  RoundAnswer,
+  RoundRecord,
   ExploreActivity,
   LikesTab,
   MockProfile,
@@ -601,7 +601,7 @@ export function finishRound(
   data: DemoData,
   profileId: string,
   activity: ExploreActivity,
-  answers: RoundAnswer[] = [],
+  round: RoundRecord = {},
 ): DemoData {
   if (!data.exploringQueue.some((item) => item.id === profileId)) {
     return data;
@@ -611,7 +611,7 @@ export function finishRound(
     ...data,
     explorations: {
       ...data.explorations,
-      [profileId]: { activity, proposedBy: null, rounds: exploration.rounds + 1, decide: true, lastRound: answers },
+      [profileId]: { activity, proposedBy: null, rounds: exploration.rounds + 1, decide: true, ...round },
     },
   };
   if (activity === 'voice') {

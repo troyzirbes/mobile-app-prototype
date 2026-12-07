@@ -30,6 +30,23 @@ export type Exploration = {
   decide: boolean;
   // The answers from the last question round, shown on "What do you think?". Saved with the demo.
   lastRound?: RoundAnswer[];
+  // The board from the last Co-op Board round, shown the same way.
+  lastBoard?: BoardResult;
+};
+
+// A locked Co-op Board: what stayed, who pulled what, and who locked in first (that's the boundary).
+export type BoardResult = {
+  prompt: string;
+  kept: string[];
+  pulledByYou: string[];
+  pulledByThem: string[];
+  lockedBy: 'you' | 'them';
+};
+
+// What a finished round leaves behind for "What do you think?".
+export type RoundRecord = {
+  lastRound?: RoundAnswer[];
+  lastBoard?: BoardResult;
 };
 
 // One question from a finished round: your answer (null when time ran out), theirs,
@@ -46,11 +63,6 @@ export type ConnectIntent = 'Chat' | 'Dates' | 'IRL Friends';
 export type AudioPrompt = {
   promptText: string;
   audioUrl: string;
-};
-
-export type CoOpPrompt = {
-  question: string;
-  options: string[];
 };
 
 export type MockProfile = {
@@ -72,10 +84,6 @@ export type MockProfile = {
   explorerWindow?: { startDate: string; endDate: string };
   bio: string;
   audioPrompts: AudioPrompt[];
-  coOpScenario: {
-    scenarioTitle: string;
-    prompts: CoOpPrompt[];
-  };
   photos: string[];
   vibe?: string;
 };

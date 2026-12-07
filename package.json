@@ -33,7 +33,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-transform-types --import ./scripts/register-ts.mjs --test src/store/energy.test.ts src/store/matching.test.ts src/store/demoState.test.ts src/store/matchmaker.test.ts src/store/migrateSave.test.ts src/store/scenes.test.ts src/store/adventure.test.ts src/navigation/contextualNav.test.ts"
+    "test": "node --experimental-transform-types --import ./scripts/register-ts.mjs --test src/store/energy.test.ts src/store/matching.test.ts src/store/demoState.test.ts src/store/matchmaker.test.ts src/store/migrateSave.test.ts src/store/scenes.test.ts src/store/adventure.test.ts src/store/coopBoard.test.ts src/navigation/contextualNav.test.ts"
   },
   "private": true
 }
