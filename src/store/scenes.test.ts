@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { mockProfiles, seededScenes } from '../data/mockData.ts';
 import { createInitialDemo, discoverProfiles } from './demoState.ts';
 import { sceneMoods, sceneSettings } from '../data/scenes.ts';
-import { isBlockedText, limitedUntil, SCENE_LINE_MAX, offeredSettings, rankScenes, sharedLabel } from './scenes.ts';
+import { isBlockedText, limitedUntil, SCENE_LINE_MAX, offeredSettings, rankScenes, sceneSuggestions, sharedLabel } from './scenes.ts';
 
 const locals = mockProfiles.filter((profile) => !profile.isExplorer);
 const day = (text: string) => new Date(`${text}T12:00:00`).getTime();
@@ -114,5 +114,26 @@ describe('starter scenes', () => {
     for (const group of rankScenes(pool, seededScenes)) {
       assert.ok(group.matches[0]?.sharesMood, group.mine.setting);
     }
+  });
+});
+
+describe('sceneSuggestions', () => {
+  const pool = discoverProfiles({ ...createInitialDemo(), activeTrack: 'Make a Scene' });
+  const december = day('2026-12-07');
+
+  it('suggests scenes you have not made, where people are waiting, most first', () => {
+    const suggestions = sceneSuggestions(pool, seededScenes, 3, december);
+    assert.ok(suggestions.length > 0 && suggestions.length <= 3);
+    for (const suggestion of suggestions) {
+      assert.ok(!seededScenes.some((scene) => scene.setting === suggestion.setting), suggestion.setting);
+      assert.ok(suggestion.waiting > 0, suggestion.setting);
+    }
+    const counts = suggestions.map((suggestion) => suggestion.waiting);
+    assert.deepEqual(counts, [...counts].sort((left, right) => right - left));
+  });
+
+  it('never suggests a limited-time scene outside its dates', () => {
+    const suggestions = sceneSuggestions(pool, [], 20, day('2027-03-01'));
+    assert.ok(suggestions.every((suggestion) => !suggestion.limited));
   });
 });

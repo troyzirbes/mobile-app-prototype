@@ -8,24 +8,42 @@ import { makeStyles } from '../useTheme';
 
 type Props = {
   scenes: Scene[];
+  // Collapsed, it's one line of your scene names; Manage opens the rows with Edit and Delete.
+  open: boolean;
+  onToggle: () => void;
   onEdit: (setting: string) => void;
   onDelete: (setting: string) => void;
   // "+ Make another scene", shown when you're not already choosing one.
   onAdd?: () => void;
 };
 
-// Your scenes as a compact list: what's done at a glance, with Edit and Delete on each.
-// Delete asks once, in place, before it removes anything.
-export function MyScenesList({ scenes, onEdit, onDelete, onAdd }: Props) {
+// Your scenes as a collapsed summary: what's done at a glance, in one line.
+// Manage opens the list with Edit and Delete on each; Delete asks once, in place, before it removes anything.
+export function MyScenesList({ scenes, open, onToggle, onEdit, onDelete, onAdd }: Props) {
   const styles = useStyles();
   const [confirming, setConfirming] = useState<string | null>(null);
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.heading} accessibilityRole="header">
-        {`Your scenes · ${scenes.length}`}
-      </Text>
-      {scenes.map((scene, index) => {
+      <View style={styles.headerRow}>
+        <Text style={styles.heading} accessibilityRole="header">
+          {`Your scenes · ${scenes.length}`}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={open ? 'Done managing your scenes' : 'Manage your scenes'}
+          accessibilityState={{ expanded: open }}
+          onPress={() => {
+            setConfirming(null);
+            onToggle();
+          }}
+          style={styles.toggle}
+        >
+          <Text style={styles.toggleText}>{open ? 'Done ▴' : 'Manage ▾'}</Text>
+        </Pressable>
+      </View>
+      {open ? null : <Text style={styles.summary}>{scenes.map((scene) => scene.setting).join(' · ')}</Text>}
+      {(open ? scenes : []).map((scene, index) => {
         const until = limitedUntil(scene.setting);
         const limited = sceneSettings.some((option) => option.name === scene.setting && option.limited);
         const status = until ? `✦ Limited · ${until}` : limited ? 'Limited · Ended' : 'Everyday';
@@ -100,9 +118,31 @@ const useStyles = makeStyles(({ colors, type }) =>
       padding: spacing.md,
       gap: spacing.sm,
     },
+    headerRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.sm,
+    },
     heading: {
       ...type.label,
       color: colors.goldLight,
+    },
+    toggle: {
+      minHeight: 44,
+      justifyContent: 'center',
+      paddingHorizontal: spacing.xs,
+    },
+    toggleText: {
+      ...type.button,
+      color: colors.goldLight,
+    },
+    summary: {
+      fontFamily: fonts.display,
+      fontSize: 18,
+      lineHeight: 24,
+      color: colors.onInverse,
     },
     row: {
       gap: 2,

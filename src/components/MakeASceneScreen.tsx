@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { discoverProfiles, photosRevealed } from '../store/demoState';
-import { rankScenes } from '../store/scenes';
+import { rankScenes, sceneSuggestions } from '../store/scenes';
 import { useAppStore } from '../store/useAppStore';
 import { spacing } from '../theme';
 import { makeStyles } from '../useTheme';
@@ -9,19 +9,30 @@ import { MyScenesList } from './MyScenesList';
 import { SceneBuilder } from './SceneBuilder';
 import { SceneChooser } from './SceneChooser';
 import { SceneCard } from './SceneCard';
+import { SceneNudge } from './SceneNudge';
 import { WheelIcon } from './WheelIcon';
 
-type Step = { kind: 'list' } | { kind: 'choose' } | { kind: 'build'; setting: string };
+// A build opened from the nudge remembers that, so Back returns you there instead of to step 1.
+type Step = { kind: 'list' } | { kind: 'choose' } | { kind: 'build'; setting: string; fromList?: boolean };
 
 // Make a Scene (replaced Aesthetic, Dec 6, 2026): make your dream date moments,
 // then browse other people's as Scene Cards. The scene leads, not the look.
 // Balance: you see others' scenes only for the settings you've made yourself.
 // Making one is two steps: choose the scene (limited-time ones first), then its mood and your line.
+// Three parts, top to bottom: your scenes (a one-line summary; Manage opens Edit and Delete),
+// the people who match them, then a nudge to make more (Dec 7, 2026).
 export function MakeASceneScreen() {
   const styles = useStyles();
   const data = useAppStore();
   const mine = data.myScenes;
   const [step, setStep] = useState<Step>({ kind: 'list' });
+  const [managing, setManaging] = useState(false);
+  const scroller = useRef<ScrollView>(null);
+  // From the nudge at the bottom: open the step and bring it into view.
+  const openFromNudge = (next: Step) => {
+    setStep(next);
+    scroller.current?.scrollTo({ y: 0, animated: !data.reduceMotion });
+  };
   // With no scenes yet, the track opens on step 1.
   const current: Step = step.kind === 'list' && mine.length === 0 ? { kind: 'choose' } : step;
   const editing = current.kind === 'build' ? (mine.find((scene) => scene.setting === current.setting) ?? null) : null;
@@ -30,9 +41,10 @@ export function MakeASceneScreen() {
   const pool = discoverProfiles({ ...data, activeTrack: 'Make a Scene' });
   const groups = rankScenes(pool, mine);
   const waiting = pool.filter((profile) => profile.scene).length;
+  const suggestions = sceneSuggestions(pool, mine);
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <ScrollView ref={scroller} style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <View style={styles.header}>
         <View style={styles.eyebrowRow}>
           <Text style={styles.eyebrow}>Make a Scene</Text>
@@ -48,6 +60,8 @@ export function MakeASceneScreen() {
       {mine.length > 0 && current.kind !== 'build' ? (
         <MyScenesList
           scenes={mine}
+          open={managing}
+          onToggle={() => setManaging(!managing)}
           onEdit={(setting) => setStep({ kind: 'build', setting })}
           onDelete={data.removeScene}
           onAdd={current.kind === 'list' ? () => setStep({ kind: 'choose' }) : undefined}
@@ -69,7 +83,7 @@ export function MakeASceneScreen() {
             data.saveScene(scene);
             setStep({ kind: 'list' });
           }}
-          onBack={() => setStep(editing ? { kind: 'list' } : { kind: 'choose' })}
+          onBack={() => setStep(editing || current.fromList ? { kind: 'list' } : { kind: 'choose' })}
           onRemove={
             editing
               ? () => {
@@ -109,6 +123,13 @@ export function MakeASceneScreen() {
           </View>
         ))
       )}
+      {current.kind === 'list' && mine.length > 0 && suggestions.length > 0 ? (
+        <SceneNudge
+          suggestions={suggestions}
+          onMake={(setting) => openFromNudge({ kind: 'build', setting, fromList: true })}
+          onBrowse={() => openFromNudge({ kind: 'choose' })}
+        />
+      ) : null}
     </ScrollView>
   );
 }

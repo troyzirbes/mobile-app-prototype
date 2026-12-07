@@ -116,3 +116,21 @@ export function rankScenes(pool: MockProfile[], mine: Scene[]): SceneGroup[] {
 export function sharedLabel(match: SceneMatch): string | null {
   return match.sharesMood ? 'Same mood as yours' : null;
 }
+
+export type SceneSuggestion = { setting: string; waiting: number; limited: boolean };
+
+// "More scenes, more people": scenes on offer that you haven't made yet, with how many people
+// you could see by making them. Most people first; ties keep limited-time ones first, then catalog order.
+export function sceneSuggestions(pool: MockProfile[], mine: Scene[], max = 3, now = Date.now()): SceneSuggestion[] {
+  const made = new Set(mine.map((scene) => scene.setting));
+  return offeredSettings(now)
+    .filter((option) => !made.has(option.name))
+    .map((option) => ({
+      setting: option.name,
+      waiting: pool.filter((profile) => profile.scene?.setting === option.name).length,
+      limited: Boolean(option.limited),
+    }))
+    .filter((suggestion) => suggestion.waiting > 0)
+    .sort((left, right) => right.waiting - left.waiting || Number(right.limited) - Number(left.limited))
+    .slice(0, max);
+}
