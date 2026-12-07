@@ -119,9 +119,9 @@ export function sharedLabel(match: SceneMatch): string | null {
 
 export type SceneSuggestion = { setting: string; waiting: number; limited: boolean };
 
-// "More scenes, more people": scenes on offer that you haven't made yet, with how many people
-// you could see by making them. Most people first; ties keep limited-time ones first, then catalog order.
-export function sceneSuggestions(pool: MockProfile[], mine: Scene[], max = 3, now = Date.now()): SceneSuggestion[] {
+// Your scenes tab, "Make a new scene": every scene on offer you haven't made, with how many people
+// you'd see by making it. Limited-time ones first (they won't last), then most people, then catalog order.
+export function scenesToMake(pool: MockProfile[], mine: Scene[], now = Date.now()): SceneSuggestion[] {
   const made = new Set(mine.map((scene) => scene.setting));
   return offeredSettings(now)
     .filter((option) => !made.has(option.name))
@@ -130,7 +130,23 @@ export function sceneSuggestions(pool: MockProfile[], mine: Scene[], max = 3, no
       waiting: pool.filter((profile) => profile.scene?.setting === option.name).length,
       limited: Boolean(option.limited),
     }))
+    .sort((left, right) => Number(right.limited) - Number(left.limited) || right.waiting - left.waiting);
+}
+
+// Your matches tab, the callout: the one scene that would show you the most new people.
+// Ties go to limited-time scenes. None when every scene with people waiting is already yours.
+export function nextScene(pool: MockProfile[], mine: Scene[], now = Date.now()): SceneSuggestion | null {
+  const best = [...scenesToMake(pool, mine, now)]
     .filter((suggestion) => suggestion.waiting > 0)
-    .sort((left, right) => right.waiting - left.waiting || Number(right.limited) - Number(left.limited))
-    .slice(0, max);
+    .sort((left, right) => right.waiting - left.waiting || Number(right.limited) - Number(left.limited));
+  return best[0] ?? null;
+}
+
+// A nudge on one of your scenes, when it needs an update: no line yet, or a limited-time scene that ended.
+export function sceneNeeds(scene: Scene, now = Date.now()): 'line' | 'ended' | null {
+  const option = sceneSettings.find((item) => item.name === scene.setting);
+  if (option?.limited && !isOffered(option, now)) {
+    return 'ended';
+  }
+  return scene.line.trim() === '' ? 'line' : null;
 }

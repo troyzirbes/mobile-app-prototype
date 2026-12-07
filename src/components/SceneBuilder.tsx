@@ -7,18 +7,18 @@ import { fonts, radii, spacing } from '../theme';
 import { makeStyles, useTheme } from '../useTheme';
 
 type Props = {
-  // The setting chosen in step 1. It stays fixed here; pick another one by going back.
+  // The scene picked on Your matches or Your scenes. It stays fixed here.
   setting: string;
   // Your scene in this setting, when editing one you already made.
   initial: Scene | null;
   onSave: (scene: Scene) => void;
-  // Back to step 1 (new scene) or to your scenes (editing).
+  // Back to the tab you came from.
   onBack: () => void;
   // Only when editing.
   onRemove?: () => void;
 };
 
-// Step 2 of making a scene: the mood, and an optional line in your own words.
+// Making or editing a scene: the mood, and an optional line in your own words.
 export function SceneBuilder({ setting, initial, onSave, onBack, onRemove }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
@@ -32,7 +32,7 @@ export function SceneBuilder({ setting, initial, onSave, onBack, onRemove }: Pro
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.step}>{initial ? 'Edit your scene' : 'Step 2 of 2'}</Text>
+      <Text style={styles.step}>{initial ? 'Edit your scene' : 'New scene'}</Text>
       <View style={styles.setting}>
         {option?.limited ? (
           <Text style={styles.settingKicker}>{until ? `✦ Limited time · ${until}` : '✦ Limited time · Ended'}</Text>
@@ -100,7 +100,7 @@ export function SceneBuilder({ setting, initial, onSave, onBack, onRemove }: Pro
           <Text style={styles.saveText}>{initial ? 'Save changes' : 'Make this scene'}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={onBack} style={styles.cancel}>
-          <Text style={styles.cancelText}>{initial ? 'Cancel' : '← Back'}</Text>
+          <Text style={styles.cancelText}>Cancel</Text>
         </Pressable>
       </View>
       {!ready && !blocked ? <Text style={styles.hint}>Pick a mood to make this scene.</Text> : null}
