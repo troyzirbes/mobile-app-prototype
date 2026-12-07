@@ -102,6 +102,13 @@ describe('rankScenes', () => {
 });
 
 describe('starter scenes', () => {
+  it('leave every scene on offer with someone you can find at the start', () => {
+    const pool = discoverProfiles({ ...createInitialDemo(), activeTrack: 'Make a Scene' });
+    for (const option of sceneSettings.filter((setting) => !setting.name.startsWith('Summer'))) {
+      assert.ok(pool.some((profile) => profile.scene?.setting === option.name), option.name);
+    }
+  });
+
   it('each show someone you can find, with a matching mood', () => {
     const pool = discoverProfiles({ ...createInitialDemo(), activeTrack: 'Make a Scene' });
     for (const group of rankScenes(pool, seededScenes)) {

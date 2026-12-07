@@ -427,7 +427,7 @@ const drafts: Draft[] = [
     identity: 'man',
     seeking: ['woman'],
     ageRange: { min: 28, max: 40 },
-    scene: { mood: 'Electric', setting: "New Year's Sparkle", line: 'Countdown from the back booth, pancakes at 1am' },
+    scene: { mood: 'Unhurried', setting: 'A free Saturday', line: 'The back booth and bottomless coffee' },
     responseRate: '82% reply rate within 1 day',
     interests: ['climbing', 'cooking', 'museums'],
     bounty: 'Market flowers and a long route',
