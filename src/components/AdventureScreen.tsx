@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { roundQuestions, scoreRound, simulatedAnswers, type Answer, type Comparison } from '../store/adventure';
 import { discoverProfiles } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { ConnectIntent, MockProfile } from '../types/demo';
@@ -9,14 +10,12 @@ import { ScreenHeading } from './ScreenHeading';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
 
-const prompts = [
-  'What is a plan that stays easy to leave?',
-  'What would you do with an extra hour tonight?',
-  'Which part of a night out do you skip on purpose?',
-];
+const QUESTION_SECONDS = 20;
+
+const comparisonLabel: Record<Comparison, string> = { same: 'Same', close: 'Close', apart: 'Apart', skipped: 'Skipped' };
 
 const rules = [
-  'One prompt, then you choose whether to continue.',
+  'Three quick questions, then you see how you compare and choose whether to continue.',
   'Chat, Dates, and IRL Friends save an intent in Exploring.',
   'A direct message opens only after you express consent.',
   'Parting ways leaves you as strangers.',
@@ -28,9 +27,24 @@ export function AdventureScreen() {
   const data = useAppStore();
   const [phase, setPhase] = useState<'rules' | 'prompt' | 'decision'>('rules');
   const [round, setRound] = useState(0);
-  const [answer, setAnswer] = useState('');
-  const [seconds, setSeconds] = useState(20);
+  // Your answers so far this round, one per question (null when the timer ran out).
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [seconds, setSeconds] = useState(QUESTION_SECONDS);
   const [person, setPerson] = useState<MockProfile | null>(null);
+  const questions = roundQuestions(round);
+  const question = questions[answers.length];
+  const first = person ? (person.name.split(' ')[0] ?? person.name) : '';
+
+  // Record an answer (or a skip) and move to the next question, or to the result after the last.
+  const answer = (value: Answer) => {
+    const next = [...answers, value];
+    setAnswers(next);
+    setSeconds(QUESTION_SECONDS);
+    if (next.length >= questions.length) {
+      setPhase('decision');
+    }
+  };
+
   useEffect(() => {
     if (phase !== 'prompt' || seconds <= 0) {
       return;
@@ -41,18 +55,21 @@ export function AdventureScreen() {
 
   useEffect(() => {
     if (phase === 'prompt' && seconds <= 0) {
-      setPhase('decision');
+      answer(null);
     }
+    // Only the timer reaching zero triggers a skip.
   }, [phase, seconds]);
 
   const start = (nextRound = round) => {
     const pool = discoverProfiles(data);
     const next = pool[nextRound % Math.max(pool.length, 1)] ?? null;
     setPerson(next);
-    setAnswer('');
-    setSeconds(20);
+    setAnswers([]);
+    setSeconds(QUESTION_SECONDS);
     setPhase(next ? 'prompt' : 'rules');
   };
+
+  const result = phase === 'decision' ? scoreRound(questions, answers, simulatedAnswers(answers)) : null;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -78,31 +95,61 @@ export function AdventureScreen() {
           </View>
         </SketchFrame>
       ) : null}
-      {data.adventureEnabled && phase === 'prompt' && person ? (
+      {data.adventureEnabled && phase === 'prompt' && person && question ? (
         <View style={styles.card}>
           <Text style={styles.heading}>Let's have a kiki, {data.userName}!</Text>
-          <Text style={styles.body}>{prompts[round % prompts.length]}</Text>
-          <Text style={styles.timer}>{seconds > 0 ? `${seconds}s left` : "Time's almost up"}</Text>
-          <TextInput
-            value={answer}
-            onChangeText={setAnswer}
-            placeholder="Answer"
-            placeholderTextColor={colors.muted}
-            style={styles.input}
-          />
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setPhase('decision')}
-            style={styles.button}
-          >
-            <Text style={styles.buttonText}>Submit</Text>
-          </Pressable>
+          <View style={styles.metaRow}>
+            <Text style={styles.step}>{`Question ${answers.length + 1} of ${questions.length}`}</Text>
+            <Text style={styles.timer} accessibilityLiveRegion="polite">
+              {seconds > 0 ? `${seconds}s left` : "Time's up"}
+            </Text>
+          </View>
+          <Text style={styles.prompt} accessibilityRole="header">
+            {question.prompt}
+          </Text>
+          <View style={styles.options}>
+            {question.options.map((option, index) => (
+              <Pressable
+                key={option}
+                accessibilityRole="button"
+                onPress={() => answer(index)}
+                style={({ pressed }) => [styles.option, pressed ? styles.pressed : null]}
+              >
+                <Text style={styles.secondaryText}>{option}</Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
       ) : null}
-      {data.adventureEnabled && phase === 'decision' && person ? (
+      {data.adventureEnabled && phase === 'decision' && person && result ? (
         <View style={styles.card}>
-          <Text style={styles.heading}>What do you think, {data.userName}?</Text>
-          <Text style={styles.body}>Do you want to continue with {person.name}?</Text>
+          <Text style={styles.heading} accessibilityRole="header">
+            {result.percent === null ? `No answers this round` : `You and ${first} are ${result.percent}% in sync`}
+          </Text>
+          {result.percent === null ? (
+            <Text style={styles.body}>The timer ran out on every question. Try another round?</Text>
+          ) : (
+            <View
+              style={styles.track}
+              accessibilityRole="progressbar"
+              accessibilityLabel={`${result.percent}% in sync`}
+              accessibilityValue={{ min: 0, max: 100, now: result.percent }}
+            >
+              <View style={[styles.fill, { width: `${result.percent}%` }]} />
+            </View>
+          )}
+          {result.items.map((item) => (
+            <View key={item.question.prompt} style={styles.compare}>
+              <Text style={styles.compareQuestion}>{item.question.prompt}</Text>
+              <View style={styles.compareRow}>
+                <Text style={[styles.body, styles.compareText]}>
+                  {`You: ${item.mine === null ? '—' : (item.question.options[item.mine] ?? '—')} · ${first}: ${item.question.options[item.theirs] ?? '—'}`}
+                </Text>
+                <Text style={[styles.tag, item.comparison === 'same' ? styles.tagSame : null]}>{comparisonLabel[item.comparison]}</Text>
+              </View>
+            </View>
+          ))}
+          <Text style={[styles.heading, styles.ask]}>Do you want to continue with {first}?</Text>
           <View style={styles.row}>
             <Pressable
               accessibilityRole="button"
@@ -123,7 +170,7 @@ export function AdventureScreen() {
               }}
               style={styles.secondary}
             >
-              <Text style={styles.secondaryText}>Thanks, but no further action</Text>
+              <Text style={styles.secondaryText}>Part ways</Text>
             </Pressable>
           </View>
           <Text style={styles.heading}>Or connect with intent</Text>
@@ -215,21 +262,74 @@ const useStyles = makeStyles(({ colors }) =>
     color: colors.ink,
     lineHeight: 20,
   },
+  metaRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
+  step: {
+    fontFamily: fonts.bodyBold,
+    color: colors.muted,
+  },
+  options: {
+    gap: spacing.sm,
+  },
+  option: {
+    minHeight: 48,
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: radii.button,
+    paddingHorizontal: spacing.md,
+    backgroundColor: colors.card,
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+  track: {
+    height: 10,
+    backgroundColor: colors.line,
+    overflow: 'hidden',
+  },
+  fill: {
+    height: '100%',
+    backgroundColor: colors.likeStamp,
+  },
+  compare: {
+    gap: 2,
+    paddingTop: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+  },
+  compareQuestion: {
+    fontFamily: fonts.bodyBold,
+    color: colors.muted,
+    fontSize: 13,
+  },
+  compareRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  compareText: {
+    flex: 1,
+    minWidth: 0,
+  },
+  tag: {
+    fontFamily: fonts.bodyBold,
+    color: colors.muted,
+    fontSize: 13,
+  },
+  tagSame: {
+    color: colors.likeStamp,
+  },
+  ask: {
+    marginTop: spacing.sm,
+  },
   timer: {
     fontFamily: fonts.bodyBold,
     color: colors.coralDeep,
-  },
-  input: {
-    fontFamily: fonts.body,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radii.stamp,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    color: colors.ink,
-    fontSize: 16,
-    lineHeight: 22,
-    userSelect: 'text',
   },
   row: {
     flexDirection: 'row',
