@@ -10,7 +10,10 @@ export function AppInfoScreen() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.title}>App info</Text>
       <Text style={styles.body}>
-        This demo supports five search styles, charisma for likes you send, a free reciprocate into Exploring, and Allow before a chat.
+        This demo has four search styles (Make a Scene, Common Ground, Adventure, Location), charisma for the likes you send, and Exploring before any chat: a short staged activity, then you connect with an intent or part ways.
+      </Text>
+      <Text style={styles.body}>
+        Everyone here is made up. People like you back right away so you can see each step.
       </Text>
       <Text style={styles.body}>
         Conduct: block and skip stay on this device. There is no report sent to a trust-and-safety team, because there is no server.

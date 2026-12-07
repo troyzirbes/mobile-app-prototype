@@ -8,10 +8,20 @@ import { AccessibilityChoices } from './AccessibilityChoices';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
 
-const included = [
-  'Four ways to look: Make a Scene, Common Ground, Adventure, and Location.',
-  'You hold up to 10 charisma, and 1 comes back every 30 minutes. A like costs 1, an intro note costs 3, and liking someone back is free.',
-  'Exploring comes before a chat: speed questions, a mini game, voice notes, and a co-op scene.',
+// The whole app in three steps, in the order a visitor meets them.
+const steps: Array<{ name: string; text: string }> = [
+  {
+    name: 'Find',
+    text: 'Four ways to look: Make a Scene, Common Ground, Adventure, and Location. Browsing is free. A like costs 1 charisma; you start with 8 of 10, and 1 comes back every 30 minutes.',
+  },
+  {
+    name: 'Explore',
+    text: 'When the interest is mutual, you do a short activity together before any chat: quick questions, voice notes, or a co-op board.',
+  },
+  {
+    name: 'Connect',
+    text: 'If it feels right, say what you want (Chat, Dates, or IRL Friends) and a chat opens. If not, you part ways as strangers.',
+  },
 ];
 
 const leftOut = [
@@ -20,7 +30,7 @@ const leftOut = [
   'Payments, photo upload, and a live map.',
 ];
 
-// A small constellation: the five search styles as stars on one path.
+// A small constellation of stars on one path.
 const stars: Array<[number, number, number]> = [
   [18, 58, 3],
   [74, 22, 4.5],
@@ -49,13 +59,16 @@ function Constellation() {
   );
 }
 
-function Item({ text }: { text: string }) {
+function Step({ index, name, text }: { index: number; name: string; text: string }) {
   const { type } = useTheme();
   const styles = useStyles();
   return (
     <View style={styles.item}>
-      <Text style={styles.bullet}>✦</Text>
-      <Text style={[type.body, styles.itemText]}>{text}</Text>
+      <Text style={styles.stepNumber}>{index + 1}</Text>
+      <View style={styles.itemText}>
+        <Text style={styles.stepName}>{name}</Text>
+        <Text style={type.body}>{text}</Text>
+      </View>
     </View>
   );
 }
@@ -82,29 +95,27 @@ export function IntroScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={[type.label, styles.gold]}>Case study companion</Text>
-      <Text style={styles.title}>A demo dating app to complement the case study</Text>
-      <Text style={type.bodySoft}>Paid features are unlocked. There is no account to create, just tell us what to call you.</Text>
+      <Text style={styles.title}>A dating app where attention is scarce</Text>
+      <Text style={type.bodySoft}>
+        A like costs something here, so each one means something. What you get back matches what you put in.
+      </Text>
       <Constellation />
       <View style={styles.comfort}>
         <Text style={type.bodySoft}>Set these before anything else. You can change them any time on My Profile.</Text>
         <AccessibilityChoices showMotion={false} />
       </View>
       <SketchFrame fill={colors.card} gilded style={styles.stretch}>
-        <Text style={[type.label, styles.listLabel]}>What it supports</Text>
+        <Text style={[type.label, styles.listLabel]}>How it works</Text>
         <View style={styles.stack}>
-          {included.map((item) => (
-            <Item key={item} text={item} />
+          {steps.map((step, index) => (
+            <Step key={step.name} index={index} name={step.name} text={step.text} />
           ))}
         </View>
       </SketchFrame>
-      <View style={styles.leftOut}>
-        <Text style={[type.label, styles.listLabel]}>Left out of this demo</Text>
-        {leftOut.map((item) => (
-          <Text key={item} style={type.bodySoft}>
-            {item}
-          </Text>
-        ))}
-      </View>
+      <Text style={type.bodySoft}>
+        This is a demo. Everyone in it is made up, people like you back right away, and the activities play themselves
+        out, so you can see every step. Nothing leaves this device.
+      </Text>
       <View style={styles.field}>
         <Text nativeID="name-label" style={[type.label, styles.gold]}>
           Your name <Text style={styles.required}>(required)</Text>
@@ -136,6 +147,14 @@ export function IntroScreen() {
         ) : null}
       </View>
       <SketchButton label="Let's go!" block onPress={start} />
+      <View style={styles.leftOut}>
+        <Text style={[type.label, styles.listLabel]}>Left out of this demo</Text>
+        {leftOut.map((item) => (
+          <Text key={item} style={type.bodySoft}>
+            {item}
+          </Text>
+        ))}
+      </View>
     </ScrollView>
   );
 }
@@ -176,13 +195,22 @@ const useStyles = makeStyles(({ colors, type }) =>
     flexDirection: 'row',
     gap: spacing.md,
   },
-  bullet: {
+  stepNumber: {
+    fontFamily: fonts.display,
+    fontSize: 22,
+    lineHeight: 26,
     color: colors.gold,
-    fontSize: 12,
+    width: 20,
+  },
+  stepName: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 16,
     lineHeight: 22,
+    color: colors.ink,
   },
   itemText: {
     flex: 1,
+    gap: 2,
   },
   field: {
     gap: spacing.sm,
@@ -216,7 +244,7 @@ const useStyles = makeStyles(({ colors, type }) =>
     paddingVertical: spacing.md,
     borderLeftWidth: 1,
     borderLeftColor: colors.hairline,
-    marginBottom: spacing.sm,
+    marginTop: spacing.md,
   },
   }),
 );

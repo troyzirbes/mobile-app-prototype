@@ -24,7 +24,9 @@ The bottom bar changes with the screen. The section you are already in is left o
 | --- | --- |
 | Intro | No contextual bar. The demo controls stay. |
 | Home, App Info | Profile, Likes & Connections (opens the hub), App Info |
-| Make a Scene, Common Ground, Adventure, Location | Home and the other three tracks |
+| Make a Scene, Common Ground, Adventure, Location | Home, the other three tracks, and Likes (opens the hub; added Dec 7, 2026 so a like's next step is one tap away) |
+
+**First five minutes** (Dec 7, 2026): the intro states the premise ("A dating app where attention is scarce") and the path in three steps, Find → Explore → Connect, and says plainly that the demo is staged: everyone is made up, likes are returned right away, activities play themselves out. After a like, the banner says so and links to Exploring (or Connections with Direct contact); banners with a link stay 9 seconds.
 | My Profile, Likes & Connections | Home, Interested, Exploring, Connections, Profile |
 
 An icon glows gold when something is waiting there: likes on Interested, your turn on Exploring, an unanswered message on Connections. Likes & Connections on the Home bar glows if any of those do.
@@ -113,7 +115,7 @@ Add a status takes a short line and where to show it: no location, your approxim
 
 Home asks "Where should we look tonight?" and shows one focus card above a half astrolabe dial.
 
-- The dial holds the four search styles as numbered nodes (I Make a Scene, II Common Ground, III Adventure, IV Location). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
+- The dial holds the four search styles as nodes with their names under them (the numerals I to IV were dropped Dec 7, 2026: nobody should have to tap to learn what each one is). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
 - The card shows the picked style's icon, number, name, one-line description, and "Enter [style] →", which opens that search style.
 - Home opens on the style you used last (`activeTrack`); picking one on the dial remembers it.
 - When Location is picked, the card offers Locals or Limited-Timers (`locationStartView`, remembered). Limited-Timers opens Location with the Limited-Timers drawer already expanded.

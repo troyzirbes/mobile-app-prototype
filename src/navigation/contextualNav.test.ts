@@ -13,7 +13,7 @@ describe('contextualNav', () => {
   it('omits the active discovery track', () => {
     const labels = contextualNav('Make a Scene').map((item) => item.label);
     assert.equal(labels.includes('Make a Scene'), false);
-    assert.deepEqual(labels, ['Home', 'Common Ground', 'Adventure', 'Location']);
+    assert.deepEqual(labels, ['Home', 'Common Ground', 'Adventure', 'Location', 'Likes']);
   });
 
   it('uses the likes bar on profile and the likes hub', () => {

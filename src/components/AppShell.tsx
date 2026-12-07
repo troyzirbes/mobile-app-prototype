@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { displayScale } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
-import { spacing } from '../theme';
+import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 import { AdventureScreen } from './AdventureScreen';
 import { AppInfoScreen } from './AppInfoScreen';
@@ -25,6 +25,7 @@ export function AppShell() {
   const screen = useAppStore((state) => state.activeScreen);
   const viewingProfileId = useAppStore((state) => state.viewingProfileId);
   const statusMessage = useAppStore((state) => state.statusMessage);
+  const statusLink = useAppStore((state) => state.statusLink);
   const userName = useAppStore((state) => state.userName);
   const invisible = useAppStore((state) => state.isIncognito);
   // An unknown saved size falls back to normal rather than collapsing the layout.
@@ -50,11 +51,12 @@ export function AppShell() {
         return;
       }
       const message = state.statusMessage;
+      // A banner with a link stays longer, so there's time to read it and tap.
       setTimeout(() => {
         if (useAppStore.getState().statusMessage === message) {
           useAppStore.getState().clearStatus();
         }
-      }, 2600);
+      }, state.statusLink ? 9000 : 2600);
     });
   }, []);
 
@@ -87,6 +89,20 @@ export function AppShell() {
   const notice = (
     <View style={styles.notice}>
       <Text style={styles.noticeText}>{statusMessage}</Text>
+      {statusLink ? (
+        <Pressable
+          accessibilityRole="link"
+          hitSlop={8}
+          onPress={() => {
+            const store = useAppStore.getState();
+            store.closePerson();
+            store.goTo('LikesHub', statusLink);
+            store.clearStatus();
+          }}
+        >
+          <Text style={styles.noticeLink}>Go to {statusLink} →</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 
@@ -167,6 +183,14 @@ const useStyles = makeStyles(({ colors, type }) =>
     color: colors.onInverse,
     fontSize: 13,
     lineHeight: 18,
+  },
+  noticeLink: {
+    ...type.body,
+    fontFamily: fonts.bodyBold,
+    color: colors.goldLight,
+    fontSize: 13,
+    lineHeight: 18,
+    marginTop: spacing.xs,
   },
   body: {
     flex: 1,

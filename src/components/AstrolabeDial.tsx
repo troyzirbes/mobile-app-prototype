@@ -3,12 +3,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { searchTrackMeta } from '../navigation/tracks';
 import type { SearchTrack } from '../types/demo';
+import { fonts } from '../theme';
 import { makeStyles, useTheme } from '../useTheme';
 import { WheelIcon, sparklePath } from './WheelIcon';
 
 // A half astrolabe rising from the bottom of Home. The search styles sit on its middle ring.
 const NODE = 52;
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
 // Node angles, left to right, in degrees above the horizon, spread evenly between 150 and 30.
 const COUNT = searchTrackMeta.length;
 const ANGLES = searchTrackMeta.map((_, index) => (COUNT === 1 ? 90 : 150 - (index * 120) / (COUNT - 1)));
@@ -88,7 +88,7 @@ export function AstrolabeDial({ track, onPick }: Props) {
               <Pressable
                 key={item.id}
                 accessibilityRole="button"
-                accessibilityLabel={`${NUMERALS[index] ?? ''}, ${item.id}`}
+                accessibilityLabel={item.id}
                 accessibilityState={{ selected: picked }}
                 onPress={() => onPick(item.id)}
                 hitSlop={6}
@@ -113,7 +113,7 @@ export function AstrolabeDial({ track, onPick }: Props) {
                 <View style={styles.icon} pointerEvents="none">
                   <WheelIcon track={item.id} size={36} />
                 </View>
-                <Text style={[styles.numeral, picked ? styles.numeralPicked : null]}>{NUMERALS[index]}</Text>
+                <Text style={[styles.name, picked ? styles.namePicked : null]}>{item.id}</Text>
               </Pressable>
             );
           })}
@@ -123,7 +123,7 @@ export function AstrolabeDial({ track, onPick }: Props) {
   );
 }
 
-const useStyles = makeStyles(({ colors, type }) =>
+const useStyles = makeStyles(({ colors }) =>
   StyleSheet.create({
     wrap: {
       alignSelf: 'stretch',
@@ -145,18 +145,19 @@ const useStyles = makeStyles(({ colors, type }) =>
       left: -12,
       top: -12,
     },
-    numeral: {
-      ...type.heading,
-      fontSize: 17,
-      lineHeight: 20,
+    // The style's name under its node, so nobody has to tap to learn what each one is.
+    name: {
+      fontFamily: fonts.bodyBold,
+      fontSize: 11,
+      lineHeight: 13,
       position: 'absolute',
-      top: NODE + 4,
-      left: -12,
-      right: -12,
+      top: NODE + 5,
+      left: -18,
+      right: -18,
       textAlign: 'center',
       color: colors.ink,
     },
-    numeralPicked: {
+    namePicked: {
       color: colors.sapphireDeep,
     },
   }),

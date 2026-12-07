@@ -27,7 +27,7 @@ export const searchTrackMeta: TrackMeta[] = [
     id: 'Adventure',
     blurb: 'Unfiltered serendipity outside your usual patterns.',
     line: 'Low-stakes excitement',
-    detail: 'An opt-in wildcard round. A chat still waits until you Allow DMs.',
+    detail: 'An opt-in wildcard round. A chat still waits until you connect with an intent.',
   },
   {
     id: 'Location',

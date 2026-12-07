@@ -54,7 +54,9 @@ Use these values, not approximations. (Your last brief listed `#FAF7F2`, `#13294
 
 ### Intro (wireframe 01)
 - Asks for your name. It's required, and the app uses it everywhere.
-- Display size and Color come first ("comfort and safety first"), then a short list of what the demo supports.
+- Headline: "A dating app where attention is scarce". Premise: "A like costs something here, so each one means something. What you get back matches what you put in."
+- Display size and Color come first ("comfort and safety first"), then **How it works** in three steps: Find, Explore, Connect.
+- It says plainly that the demo is staged: everyone is made up, people like you back right away, and activities play themselves out.
 
 ### Home (wireframe 02, now redesigned)
 - **Headline:** "Where should we look *tonight*, Troy?", with "tonight" in sapphire italic.

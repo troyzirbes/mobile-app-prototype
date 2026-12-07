@@ -92,8 +92,8 @@ type Actions = {
 
 export type AppState = DemoData & Actions;
 
-function apply(step: { data: DemoData; message: string | null }): DemoData {
-  return { ...step.data, statusMessage: step.message };
+function apply(step: { data: DemoData; message: string | null; link?: LikesTab }): DemoData {
+  return { ...step.data, statusMessage: step.message, statusLink: step.link ?? null };
 }
 
 export const useAppStore = create<AppState>()(
@@ -134,7 +134,7 @@ export const useAppStore = create<AppState>()(
       setExplorerDateRange: (explorerDateRange) => set({ explorerDateRange }),
       reshuffleRandom: () => set({ randomSalt: get().randomSalt + 1 }),
       setPaidMember: (isPaidMember) => set(setPaidMember(get(), isPaidMember, Date.now())),
-      clearStatus: () => set({ statusMessage: null }),
+      clearStatus: () => set({ statusMessage: null, statusLink: null }),
       sendChat: (chatId, text) => {
         const trimmed = text.trim();
         if (!trimmed) {
@@ -175,8 +175,8 @@ export const useAppStore = create<AppState>()(
       connectWithIntent: (profileId, intent) => set(apply(connectWithIntent(get(), profileId, intent))),
       setSafety: (patch) => set(patch),
       setProfileBio: (profileBio) => set({ profileBio }),
-      saveVoiceIntro: () => set({ voiceIntroSaved: true, statusMessage: 'Voice intro saved on this device.' }),
-      setLocationStatus: (locationStatus) => set({ locationStatus, statusMessage: locationStatus ? 'Status saved on this device.' : 'Status cleared.' }),
+      saveVoiceIntro: () => set({ voiceIntroSaved: true, statusMessage: 'Voice intro saved on this device.', statusLink: null }),
+      setLocationStatus: (locationStatus) => set({ locationStatus, statusMessage: locationStatus ? 'Status saved on this device.' : 'Status cleared.', statusLink: null }),
       setLocationLocalOnly: (locationLocalOnly) => set({ locationLocalOnly }),
       setLocationStartView: (locationStartView) => set({ locationStartView }),
       setUserName: (userName) => set({ userName: userName.trim() }),
@@ -190,14 +190,14 @@ export const useAppStore = create<AppState>()(
       resetDemo: () => {
         const { displaySize, reduceMotion, colorMode } = get();
         void useAppStore.persist.clearStorage();
-        set({ ...createInitialDemo(), displaySize, reduceMotion, colorMode, statusMessage: 'Demo state restored.' });
+        set({ ...createInitialDemo(), displaySize, reduceMotion, colorMode, statusMessage: 'Demo state restored.', statusLink: null });
       },
       setAccessibility: (patch) => set(patch),
       finishRound: (profileId, activity, round) => set(finishRound(get(), profileId, activity, round)),
       connectFromExploring: (profileId, intent) => set(apply(connectFromExploring(get(), profileId, intent, Date.now()))),
       saveConnectionNote: (profileId, note) => set(saveConnectionNote(get(), profileId, note)),
       markHubSeen: () => set(markHubSeen(get())),
-      notify: (statusMessage) => set({ statusMessage }),
+      notify: (statusMessage) => set({ statusMessage, statusLink: null }),
     }),
     {
       name: STORAGE_KEY,

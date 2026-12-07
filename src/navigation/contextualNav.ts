@@ -34,5 +34,7 @@ export function contextualNav(screen: AppScreen): NavItem[] {
     ...discovery
       .filter((item) => item !== screen)
       .map((item) => ({ label: item, screen: item })),
+    // Always one tap from where a like lands you: the buzz hub (Interested, Exploring, Connections).
+    { label: 'Likes', screen: 'LikesHub', likesTab: 'Buzz' },
   ];
 }

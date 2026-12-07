@@ -48,6 +48,8 @@ export type DemoData = {
   voiceHeardIds: string[];
   coOpCompletedIds: string[];
   statusMessage: string | null;
+  // Where the status banner's link goes (a Likes & Connections tab), when the message points somewhere.
+  statusLink: LikesTab | null;
   activeScreen: AppScreen;
   activeLikesTab: LikesTab;
   viewingProfileId: string | null;
@@ -100,6 +102,8 @@ export type Step = {
   data: DemoData;
   message: string | null;
   ok: boolean;
+  // A Likes & Connections tab the banner should link to.
+  link?: LikesTab;
 };
 
 function profilesByIds(ids: string[]): MockProfile[] {
@@ -140,6 +144,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     voiceHeardIds: [],
     coOpCompletedIds: [],
     statusMessage: null,
+    statusLink: null,
     activeScreen: 'Intro',
     activeLikesTab: 'Interested',
     viewingProfileId: null,
@@ -278,15 +283,17 @@ export function sendLike(data: DemoData, profileId: string, note: string | null,
   const cleared = withoutProfile(spent.data, profileId);
   const joined = connect({ ...spent.data, ...cleared }, profile, now);
   const first = profile.name.split(' ')[0] ?? profile.name;
+  // In the demo a like is always returned right away, so you can see the next step.
+  if (joined.place === 'chat') {
+    return { data: joined.data, ok: true, link: 'Connections', message: `${first} liked you back (in this demo, everyone does). Direct contact: your chat is open.` };
+  }
   return {
     data: joined.data,
     ok: true,
-    message:
-      joined.place === 'chat'
-        ? `Direct contact: your chat with ${first} is open.`
-        : note
-          ? `Note sent to ${profile.name}. They are in Exploring, not a chat.`
-          : `${profile.name} is in Exploring. Messaging stays closed until you allow it.`,
+    link: 'Exploring',
+    message: note
+      ? `Note sent. ${first} liked you back (in this demo, everyone does), so you're both in Exploring: a short activity before any chat.`
+      : `${first} liked you back (in this demo, everyone does), so you're both in Exploring: a short activity before any chat.`,
   };
 }
 
@@ -432,6 +439,7 @@ export function grantVerified(data: DemoData, profileId: string, now: number): D
     ...data,
     verifiedUntil: { ...data.verifiedUntil, [profileId]: now + DAY_MS },
     statusMessage: 'Recently Verified for 24 hours.',
+    statusLink: null,
   };
 }
 
