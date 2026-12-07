@@ -18,8 +18,8 @@ const prompts = [
 const rules = [
   'One prompt, then you choose whether to continue.',
   'Chat, Dates, and IRL Friends save an intent in Exploring.',
-  'A direct message opens only after Allow.',
-  'Thanks, but no further action leaves you strangers.',
+  'A direct message opens only after you express consent.',
+  'Parting ways leaves you as strangers.',
 ];
 
 export function AdventureScreen() {
