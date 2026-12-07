@@ -5,7 +5,7 @@ import { makeStyles, useTheme } from '../useTheme';
 
 export const commonalityChips = ['climbing', 'cooking', 'live music', 'night markets', 'museums'];
 
-// Activities match words in someone's date bounty.
+// Activities match words in someone's date plan (`bounty` in the code).
 export const activityChips: Array<{ label: string; words: string[] }> = [
   { label: 'Hikes', words: ['hike', 'ridge', 'route'] },
   { label: 'Coffee', words: ['coffee', 'thermos', 'breakfast'] },

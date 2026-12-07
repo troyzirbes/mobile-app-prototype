@@ -41,7 +41,7 @@ export function ProfileDetailsPanel({
     profile.responseRate,
     profile.scene ? `Scene · ${profile.scene.setting}, ${profile.scene.mood}${profile.scene.line ? ` · “${profile.scene.line}”` : ''}` : null,
     profile.vibe ? `Vibe · ${profile.vibe}` : null,
-    profile.bounty ? `Date bounty (a plan they're up for) · ${profile.bounty}` : null,
+    profile.bounty ? `Date plan · ${profile.bounty}` : null,
     profile.isExplorer ? `Limited Time · ${profile.explorerDates ?? 'soon'}. Not a local resident.` : null,
   ].filter((fact): fact is string => fact !== null);
 

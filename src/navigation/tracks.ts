@@ -21,7 +21,7 @@ export const searchTrackMeta: TrackMeta[] = [
     id: 'Common Ground',
     blurb: 'Shared hobbies, and plans people are already up for.',
     line: 'Who intrigues you',
-    detail: 'Overlap on the interests on your profile, plus date bounties: outings someone is already willing to do.',
+    detail: 'Overlap on the interests on your profile, plus date plans: outings someone is already up for.',
   },
   {
     id: 'Adventure',

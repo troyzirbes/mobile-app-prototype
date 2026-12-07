@@ -76,8 +76,9 @@ export type MockProfile = {
   scene?: Scene;
   responseRate: string;
   interests: string[];
+  // Their date plan: an outing they're already up for, in their own words. Was "date bounty" until Dec 7, 2026.
   bounty: string;
-  // The hobbies a bounty relates to (the Common Ground chips), so plans match by meaning, not exact words.
+  // The hobbies a date plan relates to (the Common Ground chips), so plans match by meaning, not exact words.
   bountyTags: string[];
   isExplorer: boolean;
   explorerDates?: string;

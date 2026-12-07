@@ -88,10 +88,10 @@ export function filterProfilesForTrack(
   return pool;
 }
 
-// The hobbies Common Ground filters by. Bounty tags use the same words.
+// The hobbies Common Ground filters by. Date plan tags (`bountyTags`) use the same words.
 export const commonGroundHobbies = ['climbing', 'cooking', 'live music', 'night markets', 'museums'];
 
-// A plan someone is already up for (their date bounty) that relates to this hobby.
+// A date plan someone is already up for (`bounty` in the code) that relates to this hobby.
 export function planMatches(profile: MockProfile, hobby: string): boolean {
   return profile.bountyTags.includes(hobby);
 }
@@ -120,7 +120,7 @@ export type GroundMatch = {
   profile: MockProfile;
   // The picked hobbies they share, through their interests or their plan, in pick order.
   shared: string[];
-  // Their date bounty relates to a picked hobby, or mentions the typed words.
+  // Their date plan relates to a picked hobby, or mentions the typed words.
   hasPlan: boolean;
 };
 
