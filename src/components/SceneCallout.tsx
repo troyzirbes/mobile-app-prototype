@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { SceneSuggestion } from '../store/scenes';
+import { limitedUntil, type SceneSuggestion } from '../store/scenes';
 import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 
 type Props = {
-  // The scene that would show you the most new people.
+  // The scene to suggest: limited-time first, and never one nobody has made.
   next: SceneSuggestion;
   // True before you've made any scene.
   first: boolean;
@@ -12,10 +12,10 @@ type Props = {
   onSeeAll: () => void;
 };
 
-// Top of Your matches: one clear prompt to make one specific scene, and why (who's waiting).
+// Top of Your matches: one clear prompt to make one specific scene. No head counts.
 export function SceneCallout({ next, first, onMake, onSeeAll }: Props) {
   const styles = useStyles();
-  const people = `${next.waiting} ${next.waiting === 1 ? 'person' : 'people'}`;
+  const until = limitedUntil(next.setting);
 
   return (
     <View style={styles.wrap}>
@@ -25,8 +25,10 @@ export function SceneCallout({ next, first, onMake, onSeeAll }: Props) {
       </Text>
       <Text style={styles.body}>
         {first
-          ? `You'll see the scenes of people who made the same one. ${people} already did.`
-          : `See ${people} who made it too${next.limited ? ', before it ends' : ''}.`}
+          ? "You'll see the scenes of people who made the same one, and they'll see yours."
+          : next.limited && until
+            ? `Here ${until.replace(/^Until/, 'until')}. Make it to see who else did.`
+            : 'Make it to see who else did, and to be seen by them.'}
       </Text>
       <View style={styles.actions}>
         <Pressable accessibilityRole="button" accessibilityLabel={`Make ${next.setting}`} onPress={() => onMake(next.setting)} style={styles.make}>

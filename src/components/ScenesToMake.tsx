@@ -8,7 +8,7 @@ type Props = {
   onMake: (setting: string) => void;
 };
 
-// Your scenes tab, top section: every scene you could still make, with who's waiting in it.
+// Your scenes tab, top section: every scene you could still make, limited-time ones first.
 export function ScenesToMake({ scenes, onMake }: Props) {
   const styles = useStyles();
 
@@ -21,19 +21,19 @@ export function ScenesToMake({ scenes, onMake }: Props) {
       {scenes.length === 0 ? <Text style={styles.help}>You've made every scene on offer. New ones arrive with the seasons.</Text> : null}
       {scenes.map((item) => {
         const until = limitedUntil(item.setting);
-        const waiting = item.waiting === 0 ? 'Be the first' : `${item.waiting} waiting`;
-        const meta = [item.limited && until ? `✦ ${until.replace(/ /g, ' ')}` : null, waiting].filter(Boolean).join(' · ');
+        // No head counts (Troy's call, Dec 7, 2026): a number means nothing without a sense of the city's size.
+        const meta = item.limited && until ? `✦ Limited time · ${until}` : null;
         return (
           <Pressable
             key={item.setting}
             accessibilityRole="button"
-            accessibilityLabel={`Make ${item.setting}. ${item.limited && until ? `Limited time, ${until.toLowerCase()}. ` : ''}${waiting}`}
+            accessibilityLabel={`Make ${item.setting}${item.limited && until ? `. Limited time, ${until.toLowerCase()}` : ''}`}
             onPress={() => onMake(item.setting)}
             style={({ pressed }) => [styles.row, item.limited ? styles.rowLimited : null, pressed ? styles.pressed : null]}
           >
             <View style={styles.rowText}>
               <Text style={styles.name}>{item.setting}</Text>
-              <Text style={[styles.meta, item.limited ? styles.metaLimited : null]}>{meta}</Text>
+              {meta ? <Text style={[styles.meta, styles.metaLimited]}>{meta}</Text> : null}
             </View>
             <Text style={styles.make}>Make →</Text>
           </Pressable>

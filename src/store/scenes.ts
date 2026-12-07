@@ -119,8 +119,9 @@ export function sharedLabel(match: SceneMatch): string | null {
 
 export type SceneSuggestion = { setting: string; waiting: number; limited: boolean };
 
-// Your scenes tab, "Make a new scene": every scene on offer you haven't made, with how many people
-// you'd see by making it. Limited-time ones first (they won't last), then most people, then catalog order.
+// Your scenes tab, "Make a new scene": every scene on offer you haven't made.
+// Limited-time ones first (they won't last), then ones more people made, then catalog order.
+// `waiting` orders the list and keeps the callout off empty scenes; it's never shown.
 export function scenesToMake(pool: MockProfile[], mine: Scene[], now = Date.now()): SceneSuggestion[] {
   const made = new Set(mine.map((scene) => scene.setting));
   return offeredSettings(now)
@@ -133,13 +134,11 @@ export function scenesToMake(pool: MockProfile[], mine: Scene[], now = Date.now(
     .sort((left, right) => Number(right.limited) - Number(left.limited) || right.waiting - left.waiting);
 }
 
-// Your matches tab, the callout: the one scene that would show you the most new people.
-// Ties go to limited-time scenes. None when every scene with people waiting is already yours.
+// Your matches tab, the callout: one scene to make next. Limited-time first (it won't last),
+// and never one nobody has made, so it always leads somewhere. The count stays internal:
+// the screens show no head counts (Troy's call, Dec 7, 2026).
 export function nextScene(pool: MockProfile[], mine: Scene[], now = Date.now()): SceneSuggestion | null {
-  const best = [...scenesToMake(pool, mine, now)]
-    .filter((suggestion) => suggestion.waiting > 0)
-    .sort((left, right) => right.waiting - left.waiting || Number(right.limited) - Number(left.limited));
-  return best[0] ?? null;
+  return scenesToMake(pool, mine, now).find((suggestion) => suggestion.waiting > 0) ?? null;
 }
 
 // A nudge on one of your scenes, when it needs an update: no line yet, or a limited-time scene that ended.

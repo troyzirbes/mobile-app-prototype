@@ -134,11 +134,11 @@ describe('scenes to make', () => {
     assert.ok(scenesToMake(pool, [], day('2027-03-01')).every((item) => !item.limited));
   });
 
-  it('points the callout at the scene with the most people waiting', () => {
+  it('points the callout at a scene someone made, limited-time first', () => {
     const next = nextScene(pool, seededScenes, december);
-    assert.ok(next && next.waiting > 0);
-    const most = Math.max(...scenesToMake(pool, seededScenes, december).map((item) => item.waiting));
-    assert.equal(next && next.waiting, most);
+    assert.ok(next && next.waiting > 0 && next.limited);
+    const later = nextScene(pool, seededScenes, day('2027-03-01'));
+    assert.ok(later && later.waiting > 0 && !later.limited);
   });
 
   it('flags a scene with no line, and a limited-time scene that ended', () => {
