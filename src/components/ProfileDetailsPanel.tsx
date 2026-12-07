@@ -93,7 +93,7 @@ export function ProfileDetailsPanel({
 
         <View style={styles.rule} />
         <Text style={[type.label, styles.gold]}>Voice notes</Text>
-        <VoiceNotes prompts={profile.audioPrompts} onHeard={onHeard} />
+        <VoiceNotes prompts={profile.audioPrompts} name={first} onHeard={onHeard} />
         {hidden ? <Text style={styles.soft}>Playing one reveals {first}'s photos.</Text> : null}
 
         <View style={styles.rule} />

@@ -60,9 +60,9 @@ export type RoundAnswer = {
 
 export type ConnectIntent = 'Chat' | 'Dates' | 'IRL Friends';
 
+// A voice note's prompt. The demo plays no audio: tapping one explains what would play.
 export type AudioPrompt = {
   promptText: string;
-  audioUrl: string;
 };
 
 export type MockProfile = {

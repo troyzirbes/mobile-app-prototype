@@ -1,5 +1,4 @@
 import { visit } from './limitedTime';
-import { localTones } from '../audio/localTone';
 import type { ConnectIntent, DemoUser, ExploreActivity, MockProfile, Scene } from '../types/demo';
 
 export const demoUser: DemoUser = {
@@ -13,21 +12,12 @@ export const demoUser: DemoUser = {
 };
 
 type Draft = Omit<MockProfile, 'audioPrompts' | 'photos'> & {
-  tone: 0 | 1 | 2;
   color: string;
 };
 
-function prompts(name: string, tone: 0 | 1 | 2): MockProfile['audioPrompts'] {
-  return [
-    {
-      promptText: 'A Sunday I would repeat',
-      audioUrl: localTones[tone],
-    },
-    {
-      promptText: `What ${name.split(' ')[0]} plays too loud`,
-      audioUrl: localTones[(tone + 1) % localTones.length],
-    },
-  ];
+// Voice notes are prompts only: the demo records and plays nothing.
+function prompts(name: string): MockProfile['audioPrompts'] {
+  return [{ promptText: 'A Sunday I would repeat' }, { promptText: `What ${name.split(' ')[0]} plays too loud` }];
 }
 
 const drafts: Draft[] = [
@@ -45,7 +35,6 @@ const drafts: Draft[] = [
     bountyTags: [],
     isExplorer: false,
     bio: 'Sous chef who trains for short races and keeps Sundays unscheduled.',
-    tone: 0,
     color: '#C44734',
     vibe: 'Looking for late-night boba',
   },
@@ -63,7 +52,6 @@ const drafts: Draft[] = [
     bountyTags: ['cooking'],
     isExplorer: false,
     bio: 'Harbor regular who waves at every boat and still cooks enough for whoever stays.',
-    tone: 2,
     color: '#1F8A4C',
     vibe: 'On the beach until the light goes',
   },
@@ -81,7 +69,6 @@ const drafts: Draft[] = [
     bountyTags: ['museums'],
     isExplorer: false,
     bio: 'Architect who sketches bakeries for fun and answers messages before noon.',
-    tone: 1,
     color: '#3F4A50',
   },
   {
@@ -98,7 +85,6 @@ const drafts: Draft[] = [
     bountyTags: [],
     isExplorer: false,
     bio: 'Field producer who would rather walk somewhere than reserve a table.',
-    tone: 2,
     color: '#1F8A4C',
     vibe: 'Free after 8, near the river',
   },
@@ -117,7 +103,6 @@ const drafts: Draft[] = [
     isExplorer: false,
     vibe: 'Two tickets for tonight',
     bio: 'Record-store buyer with strong opinions and a soft spot for weeknights.',
-    tone: 0,
     color: '#78716C',
   },
   {
@@ -134,7 +119,6 @@ const drafts: Draft[] = [
     bountyTags: ['cooking'],
     isExplorer: false,
     bio: 'Stylist who will plan the outfit and let you plan the restaurant.',
-    tone: 1,
     color: '#E25B45',
   },
   {
@@ -152,7 +136,6 @@ const drafts: Draft[] = [
     isExplorer: false,
     vibe: 'Long coffee on 5th, come say hi',
     bio: 'Editor who reads on the train and texts back when the chapter ends.',
-    tone: 0,
     color: '#1C1917',
   },
   {
@@ -170,7 +153,6 @@ const drafts: Draft[] = [
     isExplorer: false,
     vibe: 'Market run at 9, want company?',
     bio: 'Product lead who guards his evenings and spends them cooking for people.',
-    tone: 1,
     color: '#3F4A50',
   },
   {
@@ -187,7 +169,6 @@ const drafts: Draft[] = [
     isExplorer: true,
     ...visit(21, 11),
     bio: 'Musician on a tour stop. His dates are the only window he is here.',
-    tone: 2,
     color: '#E25B45',
   },
   {
@@ -204,7 +185,6 @@ const drafts: Draft[] = [
     isExplorer: true,
     ...visit(1, 3),
     bio: 'In town for a friend’s wedding and staying through the weekend to climb.',
-    tone: 0,
     color: '#B5713A',
   },
   {
@@ -221,7 +201,6 @@ const drafts: Draft[] = [
     isExplorer: true,
     ...visit(0, 6),
     bio: 'Architect here for a design conference, with his evenings free.',
-    tone: 1,
     color: '#4E6A7D',
   },
   {
@@ -238,7 +217,6 @@ const drafts: Draft[] = [
     isExplorer: true,
     ...visit(8, 4),
     bio: 'Touring sound engineer with four nights between two cities.',
-    tone: 2,
     color: '#7A4FA0',
   },
   {
@@ -255,7 +233,6 @@ const drafts: Draft[] = [
     isExplorer: true,
     ...visit(9, 4),
     bio: 'Chef on a one-week guest residency, curious about where locals eat.',
-    tone: 0,
     color: '#C2563F',
   },
   {
@@ -272,7 +249,6 @@ const drafts: Draft[] = [
     isExplorer: true,
     ...visit(23, 7),
     bio: 'Photographer covering a festival, happiest on foot.',
-    tone: 1,
     color: '#2F6F6A',
   },
   {
@@ -289,7 +265,6 @@ const drafts: Draft[] = [
     isExplorer: true,
     ...visit(28, 7),
     bio: 'Visiting his sister for a week and looking for a reason to stay out late.',
-    tone: 2,
     color: '#5C7A3A',
   },
   {
@@ -306,7 +281,6 @@ const drafts: Draft[] = [
     bountyTags: [],
     isExplorer: false,
     bio: 'Trail runner who keeps a paper map in his pack and a free hour after work.',
-    tone: 0,
     color: '#C44734',
   },
   {
@@ -323,7 +297,6 @@ const drafts: Draft[] = [
     bountyTags: ['climbing'],
     isExplorer: false,
     bio: 'Gallery installer who owns four shirts and will talk about a painting for an hour.',
-    tone: 1,
     color: '#3F4A50',
   },
   {
@@ -340,7 +313,6 @@ const drafts: Draft[] = [
     bountyTags: ['night markets'],
     isExplorer: false,
     bio: 'Sound tech who spends late nights outside and still makes it to the first stall.',
-    tone: 2,
     color: '#1F8A4C',
   },
   {
@@ -357,7 +329,6 @@ const drafts: Draft[] = [
     bountyTags: ['cooking'],
     isExplorer: false,
     bio: 'Wardrobe assistant who cooks on Sundays and keeps a list of rooms with good sound.',
-    tone: 0,
     color: '#78716C',
   },
   {
@@ -374,7 +345,6 @@ const drafts: Draft[] = [
     bountyTags: ['museums'],
     isExplorer: false,
     bio: 'Pattern maker who dresses simply and will cross town for a well-set table.',
-    tone: 1,
     color: '#E25B45',
   },
   {
@@ -391,7 +361,6 @@ const drafts: Draft[] = [
     bountyTags: [],
     isExplorer: false,
     bio: 'Coach and part-time usher. He will climb, cook, and still catch the opener.',
-    tone: 2,
     color: '#1C1917',
   },
   {
@@ -408,7 +377,6 @@ const drafts: Draft[] = [
     bountyTags: ['night markets'],
     isExplorer: false,
     bio: 'Physical therapist who keeps his week spare and his weekends full of people.',
-    tone: 1,
     color: '#3F4A50',
   },
   {
@@ -425,7 +393,6 @@ const drafts: Draft[] = [
     bountyTags: ['live music'],
     isExplorer: false,
     bio: 'Caterer who packs a jacket for the weather and another one for the room.',
-    tone: 2,
     color: '#E25B45',
   },
   {
@@ -443,7 +410,6 @@ const drafts: Draft[] = [
     isExplorer: false,
     vibe: 'At the climbing gym until 7',
     bio: 'Drummer who trains in the morning and keeps the rest of the day loose.',
-    tone: 0,
     color: '#1F8A4C',
   },
 ];
@@ -466,7 +432,7 @@ export const mockProfiles: MockProfile[] = drafts.map((draft) => ({
   bio: draft.bio,
   vibe: draft.vibe,
   photos: [draft.color],
-  audioPrompts: prompts(draft.name, draft.tone),
+  audioPrompts: prompts(draft.name),
 }));
 
 export function getProfileById(id: string): MockProfile | undefined {

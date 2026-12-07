@@ -80,7 +80,7 @@ Age and identity have to fit both people. Residents and Limited-Timers never sha
 
 ## Profile actions
 
-On someone else's profile: Like · 1, Intro · 3, Skip 30 days, Block, voice notes, co-op, and Challenge authenticity. A challenge can start once every 24 hours. Passing adds Recently Verified for 24 hours. Starting the challenge uses that day even if time runs out.
+On someone else's profile: Like · 1, Intro · 3, Skip 30 days, Block, voice notes, and Challenge authenticity. Tapping a voice note plays no sound (Dec 7, 2026): a pop-up says this is where their recorded answer would play, and it still counts as heard for Speed Running. A challenge can start once every 24 hours. Passing adds Recently Verified for 24 hours. Starting the challenge uses that day even if time runs out.
 
 "After a like" is one choice, not two switches: **Exploring first** (default) puts both people in Exploring and chat waits for Allow; **Direct contact** opens a chat right away. Code: `likePlusExploration` (true = Exploring first).
 
