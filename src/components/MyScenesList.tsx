@@ -98,8 +98,10 @@ export function MyScenesList({ scenes, onEdit, onDelete }: Props) {
 
 const useStyles = makeStyles(({ colors, type }) =>
   StyleSheet.create({
+    // Extra room above, so it reads as its own section after "Make a new scene".
     wrap: {
       gap: spacing.xs,
+      marginTop: spacing.xl,
     },
     heading: {
       ...type.label,
