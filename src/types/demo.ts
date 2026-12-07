@@ -28,6 +28,17 @@ export type Exploration = {
   rounds: number;
   // A round finished and you haven't said what you think yet (wireframe 10be).
   decide: boolean;
+  // The answers from the last question round, shown on "What do you think?". Saved with the demo.
+  lastRound?: RoundAnswer[];
+};
+
+// One question from a finished round: your answer (null when time ran out), theirs,
+// and in Read the Room, your guess at theirs.
+export type RoundAnswer = {
+  prompt: string;
+  mine: string | null;
+  theirs: string;
+  guess?: string | null;
 };
 
 export type ConnectIntent = 'Chat' | 'Dates' | 'IRL Friends';

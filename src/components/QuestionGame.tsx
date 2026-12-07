@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { guessQuestions, neverOptions, neverStatements, speedQuestions, type GameQuestion } from '../data/exploreGames';
 import { partnerChoice } from '../store/matching';
-import type { MockProfile } from '../types/demo';
+import type { MockProfile, RoundAnswer } from '../types/demo';
 import { fonts, radii, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 
@@ -20,16 +20,17 @@ const decks: Record<QuestionMode, { questions: GameQuestion[]; offset: number }>
   },
 };
 
-type Phase = 'mine' | 'guess' | 'thinking' | 'reveal' | 'done';
+type Phase = 'mine' | 'guess' | 'thinking' | 'reveal';
 
 type Props = {
   profile: MockProfile;
   mode: QuestionMode;
-  onFinish: () => void;
+  onFinish: (answers: RoundAnswer[]) => void;
 };
 
 // Speed Question Rounds, Read the Room, and Never Have I Ever share one engine:
 // a prompt, your answer (and in Read the Room, your guess at theirs), then both answers side by side.
+// The finished round's answers go to "What do you think?", which shows the results.
 // Their answers are simulated on this device.
 export function QuestionGame({ profile, mode, onFinish }: Props) {
   const styles = useStyles();
@@ -40,8 +41,7 @@ export function QuestionGame({ profile, mode, onFinish }: Props) {
   const [mine, setMine] = useState<number | null>(null);
   const [guess, setGuess] = useState<number | null>(null);
   const [seconds, setSeconds] = useState(SPEED_SECONDS);
-  const [matches, setMatches] = useState(0);
-  const [rightGuesses, setRightGuesses] = useState(0);
+  const [answers, setAnswers] = useState<RoundAnswer[]>([]);
   const question = questions[index];
   const theirs = question ? partnerChoice(profile.id, offset + index, question.options.length) : 0;
 
@@ -66,20 +66,22 @@ export function QuestionGame({ profile, mode, onFinish }: Props) {
       return undefined;
     }
     const wait = setTimeout(() => {
-      if (mine === theirs) {
-        setMatches((value) => value + 1);
-      }
-      if (guess === theirs) {
-        setRightGuesses((value) => value + 1);
+      if (question) {
+        const row: RoundAnswer = {
+          prompt: question.prompt,
+          mine: mine === null ? null : (question.options[mine] ?? null),
+          theirs: question.options[theirs] ?? '',
+        };
+        setAnswers((rows) => [...rows, mode === 'guess' ? { ...row, guess: guess === null ? null : (question.options[guess] ?? null) } : row]);
       }
       setPhase('reveal');
     }, THINKING_MS);
     return () => clearTimeout(wait);
-  }, [phase, mine, guess, theirs]);
+  }, [phase, mine, guess, theirs, question, mode]);
 
   const next = () => {
     if (index + 1 >= questions.length) {
-      setPhase('done');
+      onFinish(answers);
       return;
     }
     setIndex(index + 1);
@@ -89,21 +91,8 @@ export function QuestionGame({ profile, mode, onFinish }: Props) {
     setPhase('mine');
   };
 
-  if (phase === 'done' || !question) {
-    return (
-      <View style={styles.card}>
-        <Text style={styles.prompt}>Round complete</Text>
-        <Text style={styles.body}>
-          {mode === 'never'
-            ? `You and ${firstName} answered the same way ${matches} of ${questions.length} times.`
-            : `You matched ${firstName} on ${matches} of ${questions.length}.`}
-          {mode === 'guess' ? ` You read the room right ${rightGuesses} of ${questions.length} times.` : ''}
-        </Text>
-        <Pressable accessibilityRole="button" onPress={onFinish} style={styles.primary}>
-          <Text style={styles.primaryText}>What do you think? →</Text>
-        </Pressable>
-      </View>
-    );
+  if (!question) {
+    return null;
   }
 
   const pickOptions = (onPick: (value: number) => void, selected: number | null) => (
@@ -180,7 +169,7 @@ export function QuestionGame({ profile, mode, onFinish }: Props) {
                 : 'Different answers. Something to talk about.'}
           </Text>
           <Pressable accessibilityRole="button" onPress={next} style={styles.primary}>
-            <Text style={styles.primaryText}>{index + 1 >= questions.length ? 'Finish' : 'Next'}</Text>
+            <Text style={styles.primaryText}>{index + 1 >= questions.length ? 'See how you compare →' : 'Next'}</Text>
           </Pressable>
         </View>
       ) : null}

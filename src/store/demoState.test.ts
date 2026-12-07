@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { summarizeRound } from './exploreRound';
 import { describe, it } from 'node:test';
 import {
   allowDM,
@@ -108,6 +109,18 @@ describe('exploring activities', () => {
     assert.ok(connected.data.activeChats.some((chat) => chat.profile.id === 'jonah-reed'));
     assert.equal(connected.data.connectionIntents['jonah-reed'], 'Dates');
     assert.equal(connected.data.explorations['jonah-reed'], undefined);
+  });
+
+  it('keeps the last round answers for "What do you think?" and tallies them', () => {
+    const answers = [
+      { prompt: 'Weekend plan?', mine: 'Out', theirs: 'Out', guess: 'Out' },
+      { prompt: 'Text or call?', mine: 'Text', theirs: 'Call', guess: 'Text' },
+      { prompt: 'Early or late?', mine: null, theirs: 'Late', guess: null },
+    ];
+    const played = finishRound(createInitialDemo(now), 'jonah-reed', 'guess', answers);
+    assert.deepEqual(played.explorations['jonah-reed']?.lastRound, answers);
+    assert.deepEqual(summarizeRound(answers), { answered: 2, same: 1, percent: 50, guesses: 2, rightGuesses: 1 });
+    assert.equal(summarizeRound([]).percent, null);
   });
 
   it('voice Q&A and co-op scenes reveal photos under Speed Running', () => {

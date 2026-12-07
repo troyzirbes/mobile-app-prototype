@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { activityMeta } from '../data/exploreGames';
 import { useAppStore } from '../store/useAppStore';
-import type { ExploreActivity, MockProfile } from '../types/demo';
+import type { ExploreActivity, MockProfile, RoundAnswer } from '../types/demo';
 import { fonts, radii, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 import { CoOpModal } from './CoOpModal';
@@ -25,8 +25,8 @@ export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
   const [coOpOpen, setCoOpOpen] = useState(activity === 'coop');
   const [coOpDone, setCoOpDone] = useState(false);
 
-  const finish = () => {
-    finishRound(profile.id, activity);
+  const finish = (answers: RoundAnswer[] = []) => {
+    finishRound(profile.id, activity, answers);
     onDone();
   };
 
@@ -43,7 +43,7 @@ export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
       {activity === 'speed' || activity === 'guess' || activity === 'never' ? (
         <QuestionGame profile={profile} mode={activity} onFinish={finish} />
       ) : null}
-      {activity === 'voice' ? <VoiceQA profile={profile} onFinish={finish} /> : null}
+      {activity === 'voice' ? <VoiceQA profile={profile} onFinish={() => finish()} /> : null}
       {activity === 'coop' ? (
         <View style={styles.card}>
           <Text style={styles.body}>

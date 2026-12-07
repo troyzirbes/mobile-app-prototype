@@ -13,6 +13,7 @@ import type {
   ConnectIntent,
   DateRange,
   Exploration,
+  RoundAnswer,
   ExploreActivity,
   LikesTab,
   MockProfile,
@@ -596,7 +597,12 @@ export function yourTurnIds(data: DemoData): string[] {
   return data.exploringQueue.filter((profile) => isYourTurn(data, profile.id)).map((profile) => profile.id);
 }
 
-export function finishRound(data: DemoData, profileId: string, activity: ExploreActivity): DemoData {
+export function finishRound(
+  data: DemoData,
+  profileId: string,
+  activity: ExploreActivity,
+  answers: RoundAnswer[] = [],
+): DemoData {
   if (!data.exploringQueue.some((item) => item.id === profileId)) {
     return data;
   }
@@ -605,7 +611,7 @@ export function finishRound(data: DemoData, profileId: string, activity: Explore
     ...data,
     explorations: {
       ...data.explorations,
-      [profileId]: { activity, proposedBy: null, rounds: exploration.rounds + 1, decide: true },
+      [profileId]: { activity, proposedBy: null, rounds: exploration.rounds + 1, decide: true, lastRound: answers },
     },
   };
   if (activity === 'voice') {

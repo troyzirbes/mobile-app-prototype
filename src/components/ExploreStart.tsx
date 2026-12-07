@@ -25,7 +25,6 @@ export function ExploreStart({ profile, onBack, onPlay }: Props) {
   const online = Boolean(profile.vibe);
   const theirPick = exploration.proposedBy === 'them' ? exploration.activity : null;
   const [choice, setChoice] = useState<ExploreActivity>(theirPick ?? (online ? 'speed' : 'guess'));
-  const chosen = activityMeta(choice);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -38,13 +37,12 @@ export function ExploreStart({ profile, onBack, onPlay }: Props) {
       />
 
       <View style={styles.rules}>
-        <Text style={styles.rulesTitle}>Rules of engagement</Text>
+        <Text style={styles.sectionLabel}>Rules of engagement</Text>
         {rulesOfEngagement.map((rule) => (
           <Text key={rule} style={styles.rule}>
             · {rule}
           </Text>
         ))}
-        <Text style={styles.rule}>· {chosen.rule}</Text>
       </View>
 
       <View style={styles.who}>
@@ -65,30 +63,35 @@ export function ExploreStart({ profile, onBack, onPlay }: Props) {
         </View>
       </View>
 
-      <Text style={styles.actionsLabel}>Actions ↓</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.actions}>
+      <View accessibilityRole="radiogroup" accessibilityLabel="Pick an activity">
+        <Text style={[styles.sectionLabel, styles.listLabel]}>Pick an activity</Text>
         {activities.map((item) => {
           const blocked = item.needsOnline && !online;
           const on = item.id === choice;
+          const blurb = blocked ? `Needs you both online. ${firstName} isn't right now.` : item.blurb;
           return (
             <Pressable
               key={item.id}
               accessibilityRole="radio"
               accessibilityState={{ checked: on, disabled: blocked }}
-              accessibilityLabel={`${item.label}. ${blocked ? `Needs you both online. ${firstName} isn't right now.` : item.blurb}`}
+              accessibilityLabel={`${item.label}. ${blurb}`}
               disabled={blocked}
               onPress={() => setChoice(item.id)}
-              style={[styles.action, on ? styles.actionOn : null, blocked ? styles.actionBlocked : null]}
+              style={[styles.action, blocked ? styles.actionBlocked : null]}
             >
-              <Text style={[styles.actionTitle, on ? styles.actionTitleOn : null]}>{item.label}</Text>
-              <Text style={[styles.actionBlurb, on ? styles.actionBlurbOn : null]}>
-                {blocked ? `Needs you both online. ${firstName} isn't right now.` : item.blurb}
-              </Text>
-              {item.id === theirPick ? <Text style={[styles.badge, on ? styles.actionBlurbOn : null]}>Their pick</Text> : null}
+              <View style={[styles.radio, on ? styles.radioOn : null]}>{on ? <View style={styles.radioDot} /> : null}</View>
+              <View style={styles.actionText}>
+                <View style={styles.actionHead}>
+                  <Text style={styles.actionTitle}>{item.label}</Text>
+                  {item.id === theirPick ? <Text style={styles.badge}>Their pick</Text> : null}
+                </View>
+                <Text style={styles.actionBlurb}>{blurb}</Text>
+                {on ? <Text style={styles.actionRule}>{item.rule}</Text> : null}
+              </View>
             </Pressable>
           );
         })}
-      </ScrollView>
+      </View>
 
       <Pressable accessibilityRole="button" onPress={() => onPlay(choice)} style={styles.go}>
         <Text style={styles.goText}>Let's go!</Text>
@@ -115,18 +118,12 @@ const useStyles = makeStyles(({ colors }) =>
       color: colors.sapphire,
     },
     rules: {
-      borderWidth: 1,
-      borderColor: colors.line,
-      backgroundColor: colors.card,
-      borderRadius: radii.card,
-      padding: spacing.lg,
       gap: spacing.xs,
     },
-    rulesTitle: {
-      fontFamily: fonts.display,
-      fontSize: 18,
+    sectionLabel: {
+      fontFamily: fonts.bodyBold,
+      fontSize: 15,
       color: colors.ink,
-      marginBottom: spacing.xs,
     },
     rule: {
       fontFamily: fonts.body,
@@ -154,52 +151,70 @@ const useStyles = makeStyles(({ colors }) =>
       fontSize: 13,
       color: colors.muted,
     },
-    actionsLabel: {
+    listLabel: {
+      marginBottom: spacing.xs,
+    },
+    action: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: spacing.md,
+      paddingVertical: spacing.md,
+      borderTopWidth: 1,
+      borderTopColor: colors.hairline,
+    },
+    actionBlocked: {
+      opacity: 0.5,
+    },
+    radio: {
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      borderWidth: 2,
+      borderColor: colors.line,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginTop: 1,
+    },
+    radioOn: {
+      borderColor: colors.sapphire,
+    },
+    radioDot: {
+      width: 10,
+      height: 10,
+      borderRadius: 5,
+      backgroundColor: colors.sapphire,
+    },
+    actionText: {
+      flex: 1,
+      gap: 2,
+    },
+    actionHead: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: spacing.sm,
+    },
+    actionTitle: {
       fontFamily: fonts.bodyBold,
       fontSize: 15,
       color: colors.ink,
     },
-    actions: {
-      gap: spacing.sm,
-      paddingRight: spacing.lg,
-    },
-    action: {
-      width: 150,
-      minHeight: 112,
-      borderWidth: 1,
-      borderColor: colors.sapphire,
-      backgroundColor: colors.washSky,
-      borderRadius: radii.card,
-      padding: spacing.md,
-      gap: spacing.xs,
-    },
-    actionOn: {
-      backgroundColor: colors.sapphire,
-    },
-    actionBlocked: {
-      opacity: 0.5,
-      borderColor: colors.line,
-    },
-    actionTitle: {
-      fontFamily: fonts.bodyBold,
-      fontSize: 14,
-      color: colors.ink,
-    },
-    actionTitleOn: {
-      color: colors.onAccent,
-    },
     actionBlurb: {
       fontFamily: fonts.body,
-      fontSize: 12,
-      lineHeight: 17,
+      fontSize: 13,
+      lineHeight: 18,
       color: colors.muted,
     },
-    actionBlurbOn: {
-      color: colors.onAccent,
+    actionRule: {
+      fontFamily: fonts.body,
+      fontSize: 13,
+      lineHeight: 18,
+      color: colors.ink,
+      marginTop: spacing.xs,
     },
     badge: {
       fontFamily: fonts.mono,
-      fontSize: 9,
+      fontSize: 10,
       textTransform: 'uppercase',
       color: colors.gold,
     },

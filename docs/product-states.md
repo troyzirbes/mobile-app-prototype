@@ -37,7 +37,7 @@ Demo controls on every screen: +3 Charisma, −3 Charisma, Simulate Like, Reset 
 | --- | --- | --- | --- |
 | Stranger | On a search track when age and identity match both ways. | Default. Also Disallow, Pass, or Skip. | Like, Like + intro, or an incoming like. |
 | Interested | They liked you. | First open seeds four. Simulate Like adds another local match. | Yeah (reciprocate) moves them to Exploring and spends 0 charisma; they arrive having proposed an activity. Nope removes them. |
-| Exploring | Both people opted in. Messaging is closed. | A like or a like back while "After a like" is Exploring first, or an Adventure intent. | Connecting with an intent (Chat, Dates, IRL Friends) opens a chat. "Thanks, but not a fit right now" returns to strangers. |
+| Exploring | Both people opted in. Messaging is closed. | A like or a like back while "After a like" is Exploring first, or an Adventure intent. | Connecting with an intent (Chat, Dates, IRL Friends) opens a chat. "Part ways" returns to strangers. |
 | Connection | Messages are open. | Connecting from Exploring. | End chat (tap twice) removes it. |
 
 A like from a search track costs 1. An intro note costs 3. Those are the only charisma spends for a relationship. Skip hides someone for 30 days. Block removes them on this device.
@@ -50,8 +50,8 @@ A like from a search track costs 1. An intro note costs 3. Those are the only ch
 | Interested | 10ba | A grid of people who liked you, with Filters (Newest, Most in common, Free now). Tap a portrait to pick them, then Nope or Yeah. "See profile" opens them over the grid. |
 | Their profile | 10bb | The full profile, with Nope and Yeah in place of the usual actions. You return to the grid. |
 | Exploring | 10bc | "Your turn with" (they proposed something, or a round ended and you haven't decided) and "Start something with". Filters: Everyone, Online now. If After a like is Direct contact, a note says new likes skip Exploring. |
-| Let's explore | 10bd | Rules of engagement, then an activity to propose and Let's go! |
-| What do you think? | 10be | Propose another round, Thanks but not a fit, or connect with an intent. Something happen? holds Issue bot challenge (one a day) and Report & Block. |
+| Let's explore | 10bd | Rules of engagement, then all five activities in one list (the picked one shows its own rule) and Let's go! |
+| What do you think? | 10be | Opens on the round's results (each answer side by side, Same / Different). Connect with an intent is the main action; Propose another round and Part ways sit under "Not sure yet?". Something happen? holds Issue bot challenge (one a day) and Report & Block. |
 | Connections | 10c | Each connection with their intent, and chat, call, and note icons. Filters by intent. Call isn't in the demo and says so. The note is private and stays on the device. |
 
 Activities (all free, all on the device; the other person's answers are simulated):

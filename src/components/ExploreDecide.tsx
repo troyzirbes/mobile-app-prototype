@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { activityMeta } from '../data/exploreGames';
 import { explorationFor, photosRevealed } from '../store/demoState';
 import { DAY_MS } from '../store/energy';
 import { useAppStore } from '../store/useAppStore';
@@ -11,6 +10,7 @@ import { Avatar } from './Avatar';
 import { ChallengeModal } from './ChallengeModal';
 import { InfoBubble } from './InfoBubble';
 import { ReportModal } from './ReportModal';
+import { RoundResults } from './RoundResults';
 import { ScreenHeading } from './ScreenHeading';
 
 const intents: ConnectIntent[] = ['Chat', 'Dates', 'IRL Friends'];
@@ -21,8 +21,8 @@ type Props = {
   onAnotherRound: () => void;
 };
 
-// Wireframe 10be: after an activity, decide. Keep exploring, part ways kindly,
-// or connect with an intent (which opens a chat). Safety tools sit at the bottom.
+// Wireframe 10be: after an activity, see how the round went, then decide. Connect with an intent
+// (which opens a chat), keep exploring, or part ways. Safety tools sit at the bottom.
 export function ExploreDecide({ profile, onBack, onAnotherRound }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
@@ -40,15 +40,8 @@ export function ExploreDecide({ profile, onBack, onAnotherRound }: Props) {
       <Pressable accessibilityRole="button" onPress={onBack} hitSlop={8} style={styles.back}>
         <Text style={styles.link}>← Exploring</Text>
       </Pressable>
-      <ScreenHeading
-        title={`What do you think, ${data.userName}?`}
-        detail={`${firstName} only learns what you pick. "Not a fit" makes you strangers again, quietly.`}
-      />
-      {exploration.activity && exploration.rounds > 0 ? (
-        <Text style={styles.played}>
-          You played {activityMeta(exploration.activity).label}. {exploration.rounds} {exploration.rounds === 1 ? 'round' : 'rounds'} together so far.
-        </Text>
-      ) : null}
+      <ScreenHeading title={`What do you think, ${data.userName}?`} detail={`${firstName} only learns what you pick.`} />
+      <RoundResults exploration={exploration} firstName={firstName} />
 
       <View style={styles.who}>
         <Avatar
@@ -60,24 +53,9 @@ export function ExploreDecide({ profile, onBack, onAnotherRound }: Props) {
         />
         <Text style={styles.question}>Do you want to continue with {firstName}?</Text>
       </View>
-      <View style={styles.row}>
-        <Pressable accessibilityRole="button" onPress={onAnotherRound} style={[styles.choice, styles.go]}>
-          <Text style={styles.goText}>Propose another round</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => {
-            data.disallowDM(profile.id);
-            onBack();
-          }}
-          style={[styles.choice, styles.quiet]}
-        >
-          <Text style={styles.quietText}>Thanks, but not a fit right now</Text>
-        </Pressable>
-      </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionLabel}>Let's make a connection with intent:</Text>
+      <View style={styles.group}>
+        <Text style={styles.sectionLabel}>Make a connection with intent</Text>
         <Text style={styles.hint}>Opens a chat with {firstName}, and you both see why you're there.</Text>
         <View style={styles.row}>
           {intents.map((intent) => (
@@ -95,6 +73,27 @@ export function ExploreDecide({ profile, onBack, onAnotherRound }: Props) {
             </Pressable>
           ))}
         </View>
+      </View>
+
+      <View style={styles.group}>
+        <Text style={styles.sectionLabel}>Not sure yet?</Text>
+        <View style={styles.row}>
+          <Pressable accessibilityRole="button" onPress={onAnotherRound} style={[styles.choice, styles.quiet]}>
+            <Text style={styles.quietText}>Propose another round</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityHint="Parting ways leaves you as strangers."
+            onPress={() => {
+              data.disallowDM(profile.id);
+              onBack();
+            }}
+            style={[styles.choice, styles.quiet]}
+          >
+            <Text style={styles.quietText}>Part ways</Text>
+          </Pressable>
+        </View>
+        <Text style={styles.hint}>Parting ways leaves you as strangers.</Text>
       </View>
 
       <View style={styles.section}>
@@ -166,12 +165,8 @@ const useStyles = makeStyles(({ colors }) =>
       fontFamily: fonts.bodyBold,
       color: colors.sapphire,
     },
-    played: {
-      fontFamily: fonts.body,
-      fontSize: 14,
-      lineHeight: 20,
-      color: colors.muted,
-      textAlign: 'center',
+    group: {
+      gap: spacing.sm,
     },
     who: {
       flexDirection: 'row',
@@ -210,12 +205,12 @@ const useStyles = makeStyles(({ colors }) =>
       textAlign: 'center',
     },
     quiet: {
-      backgroundColor: colors.parchmentStrong,
+      backgroundColor: 'transparent',
       borderColor: colors.line,
     },
     quietText: {
       fontFamily: fonts.bodyBold,
-      color: colors.ink,
+      color: colors.sapphire,
       textAlign: 'center',
     },
     section: {

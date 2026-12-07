@@ -84,7 +84,7 @@ Use these values, not approximations. (Your last brief listed `#FAF7F2`, `#13294
 ### Likes & Connections (wireframe 10, rebuilt Dec 5)
 - **Hub:** "Here's what's buzzing" shows what's new since your last visit. Nav icons glow when something is waiting.
 - **Interested:** people who liked you, with filters and Nope / Yeah.
-- **Exploring:** "Your turn with" and "Start something with". You pick an activity, play it, then decide: another round, not a fit, connect with an intent (Chat, Dates, IRL Friends), challenge whether they're a bot, or Report & Block.
+- **Exploring:** "Your turn with" and "Start something with". You pick an activity from a list, play it, see how your answers compared, then decide: another round, part ways, connect with an intent (Chat, Dates, IRL Friends), challenge whether they're a bot, or Report & Block.
 - **Activities:** Speed Question Rounds (both must be online, 10-second timer), Read the Room, Never Have I Ever, Voice Q&A, Co-op Scene.
 - **Connections:** each connection shows its intent and has chat, call, and a private note.
 
