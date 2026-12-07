@@ -79,7 +79,8 @@ function stageBoard(profileId: string, round: number): StagedRound {
   const theirAdd = theirAddition(profileId, round, withYours);
   const options = theirAdd ? [...withYours, theirAdd] : withYours;
   const theirs = theirPulls(profileId, round, options);
-  const rest = options.filter((option) => !theirs.includes(option));
+  // You pull one of the original options, never the word you just added.
+  const rest = options.filter((option) => !theirs.includes(option) && option !== board.yourAdd);
   const yours = rest[partnerChoice(profileId, 70 + round, rest.length)];
   const pulled: Record<string, 'you' | 'them'> = {};
   const beats: Beat[] = [

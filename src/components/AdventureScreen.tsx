@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { roundQuestions, scoreRound, simulatedAnswers, type Answer, type Comparison } from '../store/adventure';
+import { stageAdventure, type Comparison } from '../store/adventure';
 import { discoverProfiles } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { ConnectIntent, MockProfile } from '../types/demo';
@@ -9,8 +9,7 @@ import { makeStyles, useTheme } from '../useTheme';
 import { ScreenHeading } from './ScreenHeading';
 import { SketchButton } from './SketchButton';
 import { SketchFrame } from './SketchFrame';
-
-const QUESTION_SECONDS = 20;
+import { StagedPlayer } from './StagedPlayer';
 
 const comparisonLabel: Record<Comparison, string> = { same: 'Same', close: 'Close', apart: 'Apart', skipped: 'Skipped' };
 
@@ -25,51 +24,21 @@ export function AdventureScreen() {
   const { colors } = useTheme();
   const styles = useStyles();
   const data = useAppStore();
-  const [phase, setPhase] = useState<'rules' | 'prompt' | 'decision'>('rules');
+  const [phase, setPhase] = useState<'rules' | 'play' | 'decision'>('rules');
   const [round, setRound] = useState(0);
-  // Your answers so far this round, one per question (null when the timer ran out).
-  const [answers, setAnswers] = useState<Answer[]>([]);
-  const [seconds, setSeconds] = useState(QUESTION_SECONDS);
   const [person, setPerson] = useState<MockProfile | null>(null);
-  const questions = roundQuestions(round);
-  const question = questions[answers.length];
   const first = person ? (person.name.split(' ')[0] ?? person.name) : '';
-
-  // Record an answer (or a skip) and move to the next question, or to the result after the last.
-  const answer = (value: Answer) => {
-    const next = [...answers, value];
-    setAnswers(next);
-    setSeconds(QUESTION_SECONDS);
-    if (next.length >= questions.length) {
-      setPhase('decision');
-    }
-  };
-
-  useEffect(() => {
-    if (phase !== 'prompt' || seconds <= 0) {
-      return;
-    }
-    const timer = setTimeout(() => setSeconds((value) => value - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [phase, seconds]);
-
-  useEffect(() => {
-    if (phase === 'prompt' && seconds <= 0) {
-      answer(null);
-    }
-    // Only the timer reaching zero triggers a skip.
-  }, [phase, seconds]);
+  // Each round is staged: a scripted round plays out, then the result shows (80% in sync).
+  const staged = useMemo(() => stageAdventure(round), [round]);
 
   const start = (nextRound = round) => {
     const pool = discoverProfiles(data);
     const next = pool[nextRound % Math.max(pool.length, 1)] ?? null;
     setPerson(next);
-    setAnswers([]);
-    setSeconds(QUESTION_SECONDS);
-    setPhase(next ? 'prompt' : 'rules');
+    setPhase(next ? 'play' : 'rules');
   };
 
-  const result = phase === 'decision' ? scoreRound(questions, answers, simulatedAnswers(answers)) : null;
+  const result = phase === 'decision' ? staged.result : null;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -91,34 +60,15 @@ export function AdventureScreen() {
                 - {rule}
               </Text>
             ))}
-            <SketchButton label="Let's go!" seed={8} onPress={() => start()} />
+            <SketchButton label="Watch it play" seed={8} onPress={() => start()} />
           </View>
         </SketchFrame>
       ) : null}
-      {data.adventureEnabled && phase === 'prompt' && person && question ? (
+      {data.adventureEnabled && phase === 'play' && person ? (
         <View style={styles.card}>
           <Text style={styles.heading}>Let's have a kiki, {data.userName}!</Text>
-          <View style={styles.metaRow}>
-            <Text style={styles.step}>{`Question ${answers.length + 1} of ${questions.length}`}</Text>
-            <Text style={styles.timer} accessibilityLiveRegion="polite">
-              {seconds > 0 ? `${seconds}s left` : "Time's up"}
-            </Text>
-          </View>
-          <Text style={styles.prompt} accessibilityRole="header">
-            {question.prompt}
-          </Text>
-          <View style={styles.options}>
-            {question.options.map((option, index) => (
-              <Pressable
-                key={option}
-                accessibilityRole="button"
-                onPress={() => answer(index)}
-                style={({ pressed }) => [styles.option, pressed ? styles.pressed : null]}
-              >
-                <Text style={styles.secondaryText}>{option}</Text>
-              </Pressable>
-            ))}
-          </View>
+          <Text style={styles.step}>Three quick questions with {first}</Text>
+          <StagedPlayer key={round} beats={staged.beats} theirName={first} onDone={() => setPhase('decision')} />
         </View>
       ) : null}
       {data.adventureEnabled && phase === 'decision' && person && result ? (
@@ -211,34 +161,6 @@ const useStyles = makeStyles(({ colors }) =>
   stack: {
     gap: spacing.sm,
   },
-  top: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-    alignItems: 'flex-start',
-  },
-  prompt: {
-    fontFamily: fonts.display,
-    flex: 1,
-    color: colors.ink,
-    fontSize: 22,
-    lineHeight: 28,
-  },
-  info: {
-    fontFamily: fonts.bodyBold,
-    width: 22,
-    height: 22,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    borderColor: colors.muted,
-    color: colors.muted,
-    textAlign: 'center',
-    overflow: 'hidden',
-  },
-  help: {
-    fontFamily: fonts.body,
-    color: colors.muted,
-    lineHeight: 20,
-  },
   card: {
     backgroundColor: colors.card,
     borderRadius: radii.card,
@@ -262,30 +184,9 @@ const useStyles = makeStyles(({ colors }) =>
     color: colors.ink,
     lineHeight: 20,
   },
-  metaRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
   step: {
     fontFamily: fonts.bodyBold,
     color: colors.muted,
-  },
-  options: {
-    gap: spacing.sm,
-  },
-  option: {
-    minHeight: 48,
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radii.button,
-    paddingHorizontal: spacing.md,
-    backgroundColor: colors.card,
-  },
-  pressed: {
-    opacity: 0.7,
   },
   track: {
     height: 10,
@@ -326,10 +227,6 @@ const useStyles = makeStyles(({ colors }) =>
   },
   ask: {
     marginTop: spacing.sm,
-  },
-  timer: {
-    fontFamily: fonts.bodyBold,
-    color: colors.coralDeep,
   },
   row: {
     flexDirection: 'row',

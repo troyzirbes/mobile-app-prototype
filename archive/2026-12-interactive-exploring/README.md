@@ -8,7 +8,7 @@ the other side was simulated.
 Why it changed (Troy's call): in a demo there is no second person, so the visitor ended up playing both
 sides of a staged game. Now each round is **staged**: a short script plays out line by line under a clear
 "Staged demo" label, and "What do you think?" shows the results. Much simpler, and honest about what's
-real. The script lives in `src/store/stagedRound.ts`; the player is `src/components/StagedRound.tsx`.
+real. The script lives in `src/store/stagedRound.ts`; the player is `src/components/StagedPlayer.tsx`.
 
 Files: `QuestionGame.tsx` (Speed Question Rounds, Read the Room, Never Have I Ever), `VoiceQA.tsx`,
 `CoOpBoard.tsx`.

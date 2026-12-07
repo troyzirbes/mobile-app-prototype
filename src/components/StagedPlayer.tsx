@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { stageRound } from '../store/stagedRound';
+import type { Beat } from '../store/stagedRound';
 import { useAppStore } from '../store/useAppStore';
-import type { ExploreActivity, MockProfile, RoundRecord } from '../types/demo';
 import { fonts, radii, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 
@@ -10,21 +9,18 @@ import { makeStyles } from '../useTheme';
 const BEAT_MS = 1100;
 
 type Props = {
-  profile: MockProfile;
-  activity: ExploreActivity;
-  // Rounds already played with this person; Co-op Board rotates boards by round.
-  round: number;
-  onFinish: (record: RoundRecord) => void;
+  beats: Beat[];
+  // The other person's first name, shown on their lines.
+  theirName: string;
+  onDone: () => void;
 };
 
-// The demo's Exploring rounds are staged: a short script plays out line by line, clearly labeled,
-// so you see how the activity works without playing both sides.
-export function StagedRound({ profile, activity, round, onFinish }: Props) {
+// The demo's rounds (Exploring activities, Adventure) are staged: a short script plays out line by line,
+// clearly labeled, so you see how it works without playing both sides. Give it a key per round.
+export function StagedPlayer({ beats, theirName, onDone }: Props) {
   const styles = useStyles();
   const reduceMotion = useAppStore((state) => state.reduceMotion);
-  const firstName = profile.name.split(' ')[0] ?? profile.name;
-  const staged = useMemo(() => stageRound(activity, profile, round), [activity, profile, round]);
-  const total = staged.beats.length;
+  const total = beats.length;
   const [shown, setShown] = useState(reduceMotion ? total : 1);
   const done = shown >= total;
 
@@ -46,7 +42,7 @@ export function StagedRound({ profile, activity, round, onFinish }: Props) {
       </View>
 
       <View style={styles.script} accessibilityLiveRegion="polite">
-        {staged.beats.slice(0, shown).map((beat, index) =>
+        {beats.slice(0, shown).map((beat, index) =>
           beat.who === 'note' ? (
             <Text key={`${index}-${beat.text}`} style={[styles.note, index > 0 ? styles.noteGap : null]}>
               {beat.text}
@@ -54,11 +50,11 @@ export function StagedRound({ profile, activity, round, onFinish }: Props) {
           ) : (
             <View key={`${index}-${beat.text}`} style={styles.beat}>
               <Text style={[styles.who, beat.who === 'them' ? styles.whoThem : null]}>
-                {beat.who === 'you' ? 'You' : firstName}
+                {beat.who === 'you' ? 'You' : theirName}
               </Text>
               <Text style={styles.text}>{beat.text}</Text>
               {beat.tag ? (
-                <Text style={[styles.tag, beat.tag === 'Same' || beat.tag === 'Right' ? styles.tagGood : null]}>
+                <Text style={[styles.tag, beat.tag === 'Same' || beat.tag === 'Right' || beat.tag === 'Close' ? styles.tagGood : null]}>
                   {beat.tag}
                 </Text>
               ) : null}
@@ -68,7 +64,7 @@ export function StagedRound({ profile, activity, round, onFinish }: Props) {
       </View>
 
       {done ? (
-        <Pressable accessibilityRole="button" onPress={() => onFinish(staged.record)} style={styles.primary}>
+        <Pressable accessibilityRole="button" onPress={onDone} style={styles.primary}>
           <Text style={styles.primaryText}>See how it went →</Text>
         </Pressable>
       ) : (

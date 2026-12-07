@@ -52,6 +52,7 @@ Nothing open. Cleared Dec 5, 2026: Learning Stage leftovers renamed to Exploring
 - Styles follow the Color setting (Standard, High contrast, Dark): build them with `makeStyles(({ colors, type, shadow }) => StyleSheet.create({...}))` and call `const styles = useStyles()` in the component; read colors in JSX with `const { colors } = useTheme()` (`src/useTheme.ts`). Never import `colors`/`type`/`shadow` from `theme.ts` into a live screen (those are static Standard values, kept for unused legacy files and pixel art). Use `onAccent` for text on sapphire/red/gold fills and `inverse`/`onInverse` for panels that stay dark in every mode. Reuse existing spacing.
 - **Settings pattern:** every setting is a labeled choice (`SettingChoice`: segmented options, never a button whose label flips) with one plain sentence under it saying what the current pick means. Settings that answer the same question are one choice, not two switches. Group them with `SettingSection` / `SettingGroup`, as on My Profile.
 - **Balance is a guiding principle** (Troy's call, Dec 6, 2026): what you get from the app should match the effort and time you put in, on both sides. Examples: charisma makes likes cost something, Make a Scene shows others' scenes only for scenes you've made, Exploring comes before chat. When designing a feature, ask what each person puts in and what they get back, and keep it even.
+- **Games are staged** (Troy's call, Dec 7, 2026): the demo has no second person, so any round played with someone (Exploring activities, Adventure) plays out as a short script in `StagedPlayer` under a "Staged demo" label, instead of asking the visitor to play both sides. Keep new games simple and staged the same way.
 - **Comfort and safety are the first lens:** accessibility (`AccessibilityChoices`: display size, reduce motion) and safety come first on the intro, before anything else. On My Profile the order is Profile, Safety & Security, Accessibility, then Account. **Account is always the very last section** (Troy's call, Dec 5, 2026). New motion must respect `reduceMotion`; new fixed-width layouts must fit when display size zooms the app (`displayScale` in `AppShell`).
 - **Search-style icons are constellations** (`WheelIcon`) at 32px and up; the nav bar keeps the solid emblems (`variant="emblem"`) because constellations get spidery when small.
 - Keep everything on the device: no network calls for people, likes, voice notes, or chats.
@@ -63,7 +64,7 @@ Nothing open. Cleared Dec 5, 2026: Learning Stage leftovers renamed to Exploring
 npm install         # install packages
 npm run web         # run in the browser
 npm start           # Expo dev server for phone (Expo Go) or simulator
-npm test            # 72 tests: charisma, matching, Common Ground, Make a Scene, Adventure, Co-op Board, guild, demo state, exploring, save migration, navigation
+npm test            # 73 tests: charisma, matching, Common Ground, Make a Scene, Adventure, Co-op Board, guild, demo state, exploring, save migration, navigation
 npm run typecheck   # TypeScript check
 ```
 

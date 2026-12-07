@@ -43,5 +43,6 @@ describe('staged rounds', () => {
     const pulled = [...board.pulledByYou, ...board.pulledByThem];
     assert.ok(board.kept.every((option) => !pulled.includes(option)));
     assert.ok([...board.kept, ...pulled].includes('Night swim'));
+    assert.ok(!board.pulledByYou.includes('Night swim'));
   });
 });

@@ -1,4 +1,5 @@
 import { ADVENTURE_ROUND_SIZE, adventureQuestions, type AdventureQuestion } from '../data/adventureQuestions';
+import type { Beat } from './stagedRound';
 
 // Adventure's quick-question rounds: three questions, then a result before you decide to continue.
 // The other person's answers are simulated on the device.
@@ -56,4 +57,24 @@ export function scoreRound(questions: AdventureQuestion[], mine: Answer[], their
   const answered = items.flatMap((item) => (item.comparison === 'skipped' ? [] : [credit[item.comparison]]));
   const percent = answered.length === 0 ? null : Math.round(answered.reduce((sum, value) => sum + value, 0) / answered.length);
   return { percent, items };
+}
+
+// The demo stages each Adventure round: your answers are scripted (they shift by round so rounds differ),
+// and theirs follow simulatedAnswers, so the result still lands at 80% in sync.
+export function stagedAnswers(round: number): Answer[] {
+  return roundQuestions(round).map((_, index) => (round + index * 2) % 3);
+}
+
+const comparisonTag: Record<Comparison, string> = { same: 'Same', close: 'Close', apart: 'Apart', skipped: 'Skipped' };
+
+export function stageAdventure(round: number): { beats: Beat[]; result: RoundResult } {
+  const questions = roundQuestions(round);
+  const mine = stagedAnswers(round);
+  const result = scoreRound(questions, mine, simulatedAnswers(mine));
+  const beats = result.items.flatMap((item): Beat[] => [
+    { who: 'note', text: item.question.prompt },
+    { who: 'you', text: item.mine === null ? 'Skipped' : (item.question.options[item.mine] ?? '') },
+    { who: 'them', text: item.question.options[item.theirs] ?? '', tag: comparisonTag[item.comparison] },
+  ]);
+  return { beats, result };
 }

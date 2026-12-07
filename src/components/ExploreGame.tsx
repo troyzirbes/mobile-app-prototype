@@ -1,11 +1,13 @@
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { activityMeta } from '../data/exploreGames';
 import { explorationFor } from '../store/demoState';
+import { stageRound } from '../store/stagedRound';
 import { useAppStore } from '../store/useAppStore';
 import type { ExploreActivity, MockProfile, RoundRecord } from '../types/demo';
 import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
-import { StagedRound } from './StagedRound';
+import { StagedPlayer } from './StagedPlayer';
 
 type Props = {
   profile: MockProfile;
@@ -22,6 +24,8 @@ export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
   const firstName = profile.name.split(' ')[0] ?? profile.name;
   const rounds = useAppStore((state) => explorationFor(state, profile.id).rounds);
 
+  const staged = useMemo(() => stageRound(activity, profile, rounds), [activity, profile, rounds]);
+
   const finish = (round: RoundRecord) => {
     finishRound(profile.id, activity, round);
     onDone();
@@ -37,7 +41,7 @@ export function ExploreGame({ profile, activity, onBack, onDone }: Props) {
         <Text style={styles.title}>{meta.label}</Text>
         <Text style={styles.rule}>{meta.rule}</Text>
       </View>
-      <StagedRound profile={profile} activity={activity} round={rounds} onFinish={finish} />
+      <StagedPlayer beats={staged.beats} theirName={firstName} onDone={() => finish(staged.record)} />
     </ScrollView>
   );
 }

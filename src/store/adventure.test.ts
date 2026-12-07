@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { adventureQuestions } from '../data/adventureQuestions.ts';
-import { compare, roundQuestions, scoreRound, simulatedAnswers } from './adventure.ts';
+import { compare, roundQuestions, scoreRound, simulatedAnswers, stageAdventure } from './adventure.ts';
 
 describe('Adventure rounds', () => {
   it('ask three different questions per round, then repeat', () => {
@@ -38,5 +38,17 @@ describe('Adventure rounds', () => {
     assert.equal(compare(0, 1), 'close');
     assert.equal(compare(0, 2), 'apart');
     assert.equal(compare(null, 2), 'skipped');
+  });
+
+  it('stages each round as a script that lands at 80% in sync', () => {
+    for (const round of [0, 1, 2]) {
+      const staged = stageAdventure(round);
+      assert.equal(staged.result.percent, 80);
+      assert.equal(staged.beats.length, 9);
+      assert.deepEqual(
+        staged.beats.filter((beat) => beat.tag).map((beat) => beat.tag),
+        ['Same', 'Same', 'Close'],
+      );
+    }
   });
 });
