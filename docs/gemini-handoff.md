@@ -60,6 +60,7 @@ Use these values, not approximations. (Your last brief listed `#FAF7F2`, `#13294
 
 ### Home (wireframe 02, now redesigned)
 - **Headline:** "Where should we look *tonight*, Troy?", with "tonight" in sapphire italic.
+- **What's buzzing** sits right under it: three tappable lines (Interested, Exploring, Connections), then "Or find someone new".
 - **Focus card:** shows the picked style with its constellation, its number (I / IV), name, a one-line description, and a rounded navy **Enter [Style] →** pill with the style name in gold. Swipe the card sideways to change styles.
 - **Astrolabe dial:** a half dial below the card, with four numbered nodes on concentric gold and navy rings. Tap a node to pick it; the picked node gets a gold halo.
 - **Remembers your style:** Home opens on the style you used last.

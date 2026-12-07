@@ -178,8 +178,8 @@ export function MyProfileScreen() {
             onChange={(blindAudition) => data.setSafety({ blindAudition })}
             description={
               data.blindAudition
-                ? 'Photos stay hidden until you play a voice note or finish a co-op scene with that person.'
-                : 'Photos show right away.'
+                ? 'Voices before faces: photos stay hidden until you play a voice note or finish a Co-op Board with that person.'
+                : 'Photos show right away. Turn it on to hear people before you see them.'
             }
           />
           <SettingChoice

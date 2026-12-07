@@ -75,8 +75,8 @@ export function ConnectionsView({ onOpenChat }: Props) {
                     style={styles.icon}
                   >
                     <ContactIcon name="chat" />
+                    <Text style={styles.iconLabel}>Chat</Text>
                   </Pressable>
-                  <Text style={styles.dash}>–</Text>
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`Call ${firstName}`}
@@ -85,8 +85,8 @@ export function ConnectionsView({ onOpenChat }: Props) {
                     style={styles.icon}
                   >
                     <ContactIcon name="call" />
+                    <Text style={styles.iconLabel}>Call</Text>
                   </Pressable>
-                  <Text style={styles.dash}>–</Text>
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={note ? `Edit your note about ${firstName}` : `Add a note about ${firstName}`}
@@ -99,6 +99,7 @@ export function ConnectionsView({ onOpenChat }: Props) {
                     style={styles.icon}
                   >
                     <ContactIcon name="note" />
+                    <Text style={styles.iconLabel}>Note</Text>
                   </Pressable>
                 </View>
               </View>
@@ -202,18 +203,21 @@ const useStyles = makeStyles(({ colors }) =>
     },
     icons: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
       alignItems: 'center',
-      gap: spacing.xs,
+      columnGap: spacing.lg,
       marginTop: 2,
     },
     icon: {
-      width: 36,
-      height: 36,
+      minHeight: 36,
+      flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'center',
+      gap: spacing.xs,
     },
-    dash: {
-      color: colors.muted,
+    iconLabel: {
+      fontFamily: fonts.bodyBold,
+      fontSize: 13,
+      color: colors.sapphire,
     },
     preview: {
       fontFamily: fonts.body,

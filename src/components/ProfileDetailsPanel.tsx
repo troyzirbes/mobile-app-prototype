@@ -41,7 +41,7 @@ export function ProfileDetailsPanel({
     profile.responseRate,
     profile.scene ? `Scene · ${profile.scene.setting}, ${profile.scene.mood}${profile.scene.line ? ` · “${profile.scene.line}”` : ''}` : null,
     profile.vibe ? `Vibe · ${profile.vibe}` : null,
-    profile.bounty ? `Date bounty · ${profile.bounty}` : null,
+    profile.bounty ? `Date bounty (a plan they're up for) · ${profile.bounty}` : null,
     profile.isExplorer ? `Limited Time · ${profile.explorerDates ?? 'soon'}. Not a local resident.` : null,
   ].filter((fact): fact is string => fact !== null);
 
@@ -54,8 +54,11 @@ export function ProfileDetailsPanel({
         onPress={onToggle}
         style={[styles.tab, { width: tab }]}
       >
-        <View style={styles.grip} />
-        <View style={styles.grip} />
+        <View style={styles.tabLabelBox} pointerEvents="none">
+          <Text style={styles.tabLabel} numberOfLines={1}>
+            {open ? 'Close' : 'Details'}
+          </Text>
+        </View>
       </Pressable>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} nestedScrollEnabled showsVerticalScrollIndicator={false}>
         <Text style={[type.label, styles.gold]}>In common</Text>
@@ -119,12 +122,17 @@ const useStyles = makeStyles(({ colors }) =>
     flexDirection: 'row',
     gap: 3,
   },
-  grip: {
-    width: 2,
-    height: 36,
-    borderRadius: 1,
-    backgroundColor: colors.goldLight,
-    opacity: 0.8,
+  // The label is turned on its side so it reads along the narrow tab.
+  tabLabelBox: {
+    width: 90,
+    alignItems: 'center',
+    transform: [{ rotate: '-90deg' }],
+  },
+  tabLabel: {
+    fontFamily: fonts.mono,
+    fontSize: 10,
+    textTransform: 'uppercase',
+    color: colors.goldLight,
   },
   scroll: {
     flex: 1,

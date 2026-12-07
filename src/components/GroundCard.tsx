@@ -51,7 +51,7 @@ export function GroundCard({ match, picked, hidden, onOpen }: Props) {
             <Text style={styles.name}>{`${first}, ${profile.age}`}</Text>
             {picked.length > 0 ? (
               <View style={styles.score}>
-                <Text style={styles.match}>{`${shared.length}/${picked.length}`}</Text>
+                <Text style={styles.match}>{`${shared.length} of ${picked.length} shared`}</Text>
                 {picked.map((hobby, slot) =>
                   shared.includes(hobby) ? <View key={hobby} style={[styles.dot, { backgroundColor: slotColors[slot] }]} /> : null,
                 )}

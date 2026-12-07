@@ -1,3 +1,4 @@
+import { anyTime } from '../data/limitedTime';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { approximateArea, landmarks, milesFrom } from '../data/cityMap';
@@ -47,7 +48,10 @@ export function LocationScreen() {
   );
   const explorers = data.locationLocalOnly
     ? []
-    : discoverProfiles({ ...data, activeTrack: 'Location' }).filter((profile) => matchesFilters(profile, picks.selected, picks.typed));
+    : // No dates picked means any time: everyone visiting soon.
+      discoverProfiles({ ...data, activeTrack: 'Location', explorerDateRange: data.explorerDateRange ?? anyTime() }).filter((profile) =>
+        matchesFilters(profile, picks.selected, picks.typed),
+      );
 
   const people: MapPerson[] = locals.map((profile) => ({
     profile,

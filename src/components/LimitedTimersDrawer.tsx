@@ -26,16 +26,16 @@ export function LimitedTimersDrawer({ limitedTimers, isHidden, hasDates, onSelec
   return (
     <View style={styles.drawer}>
       <View style={styles.header}>
-        <DrawerToggle label={`Limited-Timers · ${limitedTimers.length}`} open={open} onPress={() => setOpen(!open)} />
+        <DrawerToggle label={limitedTimers.length > 0 ? `Limited-Timers · ${limitedTimers.length} in town soon` : 'Limited-Timers'} open={open} onPress={() => setOpen(!open)} />
         <InfoBubble open={info} onPress={() => setInfo(!info)} />
       </View>
       {info ? (
-        <Text style={styles.note}>In town for a Limited Time, not local residents. They show up only for the dates they're here, and never on the map.</Text>
+        <Text style={styles.note}>In town for a Limited Time, not local residents. They show up only for the dates they're here, and never on the map. Narrow the dates in Filters.</Text>
       ) : null}
       {open ? (
         limitedTimers.length === 0 ? (
           <Text style={styles.note}>
-            {hasDates ? 'No Limited-Timers during those dates.' : 'Pick Limited Time dates in Filters to see who is in town.'}
+            {hasDates ? 'No Limited-Timers during those dates. Clear the dates in Filters to see everyone visiting soon.' : 'Nobody is visiting in the next two months.'}
           </Text>
         ) : (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.grid}>

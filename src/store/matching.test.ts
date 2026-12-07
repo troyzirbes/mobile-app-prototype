@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { demoUser, mockProfiles } from '../data/mockData.ts';
+import { datePresets } from '../data/limitedTime.ts';
 import {
   commonGroundHobbies,
   filterProfilesForTrack,
@@ -60,11 +61,13 @@ describe('filterProfilesForTrack', () => {
       [],
     );
     assert.equal(local.some((profile) => profile.isExplorer), false);
+    const [thisWeek, , later] = datePresets();
+    assert.ok(thisWeek && later);
     const away = filterProfilesForTrack(
       mockProfiles,
       demoUser,
       'Location',
-      { startDate: '2027-05-02', endDate: '2027-05-10' },
+      later,
       1,
       [],
     );
@@ -73,7 +76,7 @@ describe('filterProfilesForTrack', () => {
       mockProfiles,
       demoUser,
       'Location',
-      { startDate: '2026-10-17', endDate: '2026-10-20' },
+      thisWeek,
       1,
       [],
     );

@@ -109,7 +109,7 @@ Each search style remembers its own picked traits and typed text, even after swi
 
 An illustrated, invented neighborhood (no live map, nothing leaves the device). Drag to pan; pinch, scroll, or use + and − to zoom; the ring button centers on you. People appear as soft circles around an approximate area, never an exact spot. Gold circles mean they've posted a status; status tags appear once you zoom in. Tapping someone opens a quick view (distance, things in common, status, Like · 1, Full profile). The full profile opens over the map, so closing it returns to the same zoom, position, and quick view.
 
-Add a status takes a short line and where to show it: no location, your approximate area, or a landmark. Filters (remembered): local only or local and Limited-Timers, commonalities, activities (matched to date bounties), statuses relating to a word, and Limited Time dates. Limited-Timers never appear on the map; they sit in their own drawer for the dates they're here.
+Add a status takes a short line and where to show it: no location, your approximate area, or a landmark. Filters (remembered): local only or local and Limited-Timers, commonalities, activities (matched to date bounties), statuses relating to a word, and Limited Time dates. Limited-Timers never appear on the map; they sit in their own drawer for the dates they're here. Their visits are counted from today (`src/data/limitedTime.ts`), so the demo never goes stale: with no dates picked the drawer shows everyone visiting in the next two months ("Limited-Timers · 7 in town soon"), and Filters narrows to This week, Next week, or Later.
 
 ## Home: astrolabe dial
 
@@ -118,6 +118,7 @@ Home asks "Where should we look tonight?" and shows one focus card above a half 
 - The dial holds the four search styles as nodes with their names under them (the numerals I to IV were dropped Dec 7, 2026: nobody should have to tap to learn what each one is). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
 - The card shows the picked style's icon, number, name, one-line description, and "Enter [style] →", which opens that search style.
 - Home opens on the style you used last (`activeTrack`); picking one on the dial remembers it.
+- Home opens with **What's buzzing** (the hub's three lines: Interested, Exploring, Connections; added Dec 7, 2026), then "Or find someone new" with the card and dial. Tapping the charisma count in the top strip explains charisma in one line.
 - When Location is picked, the card offers Locals or Limited-Timers (`locationStartView`, remembered). Limited-Timers opens Location with the Limited-Timers drawer already expanded.
 - The earlier flat disc wheel is in `archive/2026-12-mode-wheel/`.
 

@@ -1,4 +1,5 @@
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { datePresets } from '../data/limitedTime';
 import { fonts, spacing } from '../theme';
 import { makeStyles, useTheme } from '../useTheme';
 
@@ -13,11 +14,6 @@ export const activityChips: Array<{ label: string; words: string[] }> = [
   { label: 'Shows', words: ['show', 'band', 'stage', 'music'] },
 ];
 
-const datePresets = [
-  { label: 'Oct 17–20', startDate: '2026-10-17', endDate: '2026-10-20' },
-  { label: 'Nov 2–9', startDate: '2026-11-02', endDate: '2026-11-09' },
-  { label: 'May 2027', startDate: '2027-05-01', endDate: '2027-05-12' },
-];
 
 type Props = {
   localOnly: boolean;
@@ -110,7 +106,7 @@ export function LocationFilterPanel({
           <>
             <Text style={[type.label, styles.gold]}>Limited Time dates</Text>
             <View style={styles.chips}>
-              {datePresets.map((preset) => {
+              {datePresets().map((preset) => {
                 const on = dateStart === preset.startDate;
                 return (
                   <Pressable
