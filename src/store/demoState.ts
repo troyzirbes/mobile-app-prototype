@@ -1,4 +1,12 @@
-import { demoUser, getProfileById, mockProfiles, seededConnections, seededExploring, seededIncomingIds } from '../data/mockData';
+import {
+  demoUser,
+  getProfileById,
+  mockProfiles,
+  seededConnections,
+  seededExploring,
+  seededIncomingIds,
+  seededScenes,
+} from '../data/mockData';
 import type {
   ActiveChat,
   AppScreen,
@@ -107,7 +115,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
     isPaidMember: true,
     isIncognito: false,
     activeTrack: 'Common Ground',
-    myScenes: [],
+    myScenes: seededScenes.map((scene) => ({ ...scene })),
     explorerDateRange: null,
     randomSalt: 1,
     lastChallengeIssuedTimestamp: null,

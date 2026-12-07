@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { mockProfiles } from '../data/mockData.ts';
+import { mockProfiles, seededScenes } from '../data/mockData.ts';
+import { createInitialDemo, discoverProfiles } from './demoState.ts';
 import { sceneMoods, sceneSettings } from '../data/scenes.ts';
 import { isBlockedText, limitedUntil, SCENE_LINE_MAX, offeredSettings, rankScenes, sharedLabel } from './scenes.ts';
 
@@ -96,6 +97,15 @@ describe('rankScenes', () => {
   it('gives every catalog setting at least one local to see', () => {
     for (const option of sceneSettings.filter((setting) => !setting.name.startsWith('Summer'))) {
       assert.ok(locals.some((profile) => profile.scene?.setting === option.name), option.name);
+    }
+  });
+});
+
+describe('starter scenes', () => {
+  it('each show someone you can find, with a matching mood', () => {
+    const pool = discoverProfiles({ ...createInitialDemo(), activeTrack: 'Make a Scene' });
+    for (const group of rankScenes(pool, seededScenes)) {
+      assert.ok(group.matches[0]?.sharesMood, group.mine.setting);
     }
   });
 });

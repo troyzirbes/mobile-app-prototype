@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { migrateSave } from './migrateSave.ts';
+import { seededScenes } from '../data/mockData.ts';
+import { migrateSave, SAVE_VERSION } from './migrateSave.ts';
 
 describe('migrateSave', () => {
   it('moves Commonalities and Activities saves onto Common Ground', () => {
@@ -25,7 +26,7 @@ describe('migrateSave', () => {
 
   it('leaves current saves alone', () => {
     const current = { activeTrack: 'Location', activeScreen: 'Home', trackPicks: {} };
-    assert.deepEqual(migrateSave(current, 7), current);
+    assert.deepEqual(migrateSave(current, SAVE_VERSION), current);
   });
 });
 
@@ -53,7 +54,19 @@ describe('migrateSave to several scenes', () => {
   it('turns your one saved scene into a list', () => {
     const scene = { mood: 'Intimate', setting: 'Holiday Chalet', line: 'One candle' };
     assert.deepEqual(migrateSave({ myScene: scene }, 5), { myScenes: [scene] });
-    assert.deepEqual(migrateSave({ myScene: null }, 5), { myScenes: [] });
+  });
+});
+
+describe('migrateSave to starter scenes', () => {
+  it('gives a saved demo with no scenes the two starter scenes, once', () => {
+    assert.deepEqual(migrateSave({ myScenes: [] }, 7), { myScenes: seededScenes });
+    assert.deepEqual(migrateSave({ myScene: null }, 5), { myScenes: seededScenes });
+    assert.deepEqual(migrateSave({ myScenes: [] }, 8), { myScenes: [] });
+  });
+
+  it('keeps scenes you already made', () => {
+    const mine = { mood: 'Electric', setting: "New Year's Sparkle", line: '' };
+    assert.deepEqual(migrateSave({ myScenes: [mine] }, 7), { myScenes: [mine] });
   });
 });
 

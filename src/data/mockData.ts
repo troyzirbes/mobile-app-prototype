@@ -1,5 +1,5 @@
 import { localTones } from '../audio/localTone';
-import type { ConnectIntent, DemoUser, ExploreActivity, MockProfile } from '../types/demo';
+import type { ConnectIntent, DemoUser, ExploreActivity, MockProfile, Scene } from '../types/demo';
 
 export const demoUser: DemoUser = {
   id: 'demo-user',
@@ -376,7 +376,7 @@ const drafts: Draft[] = [
     identity: 'man',
     seeking: ['woman'],
     ageRange: { min: 24, max: 34 },
-    scene: { mood: 'Playful', setting: 'Holiday Chalet', line: 'Matching sweaters ironically, cocoa unironically' },
+    scene: { mood: 'Playful', setting: 'After work', line: 'A room with good sound, then late noodles' },
     responseRate: '93% reply rate within 2 hours',
     interests: ['cooking', 'live music'],
     bounty: 'A fitting, then dinner at home',
@@ -393,7 +393,7 @@ const drafts: Draft[] = [
     identity: 'man',
     seeking: ['woman'],
     ageRange: { min: 26, max: 38 },
-    scene: { mood: 'Intimate', setting: 'On payday', line: 'A well-set table and nobody checking phones' },
+    scene: { mood: 'Intimate', setting: 'Ideal 1st date', line: 'A well-set table for two, phones face down' },
     responseRate: '85% reply rate within 5 hours',
     interests: ['cooking', 'museums'],
     bounty: 'Two galleries and a shared plate',
@@ -499,6 +499,13 @@ export const mockProfiles: MockProfile[] = drafts.map((draft) => ({
 export function getProfileById(id: string): MockProfile | undefined {
   return mockProfiles.find((profile) => profile.id === id);
 }
+
+// The two scenes you start the demo with (Make a Scene), so its feed has people to show right away.
+// Lines are the catalog's examples; each mood matches one local, so "Same mood as yours" shows too.
+export const seededScenes: Scene[] = [
+  { mood: 'Intimate', setting: 'Ideal 1st date', line: 'A small bar, two seats at the counter' },
+  { mood: 'Playful', setting: 'After work', line: 'A walk by the water, then tacos' },
+];
 
 // Kept small so every search style still has people in each region.
 export const seededIncomingIds = ['jordan-hale', 'andre-brooks', 'adrian-cole', 'nico-alvarez'];

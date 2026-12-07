@@ -33,6 +33,10 @@ describe('first download', () => {
     assert.equal(initial.reduceMotion, false);
     assert.equal(initial.activeTrack, 'Common Ground');
     assert.deepEqual(
+      initial.myScenes.map((scene) => scene.setting),
+      ['Ideal 1st date', 'After work'],
+    );
+    assert.deepEqual(
       initial.incomingLikes.map((profile) => profile.id),
       seededIncomingIds,
     );

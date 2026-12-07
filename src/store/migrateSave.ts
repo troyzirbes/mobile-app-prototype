@@ -1,3 +1,5 @@
+import { seededScenes } from '../data/mockData';
+
 // Carries older saved demos forward when the shape of saved state changes.
 // Version 1 (Dec 5, 2026): "learningStageQueue" became "exploringQueue".
 // Version 2 (Dec 5, 2026): your own "vibe" status was removed (no screen set it).
@@ -7,7 +9,9 @@
 // Version 6 (Dec 6, 2026): you can make several scenes, so "myScene" became the list "myScenes".
 // Version 7 (Dec 6, 2026): everyday scenes became occasions (Ideal 1st date, After work, ...);
 // your scenes in the retired settings were dropped, since they can't be edited any more.
-export const SAVE_VERSION = 7;
+// Version 8 (Dec 7, 2026): the demo starts with two scenes (Ideal 1st date, After work);
+// saved demos with no scenes get them once.
+export const SAVE_VERSION = 8;
 
 const retiredSettings = ['Candlelit Booth', 'Rooftop Dusk', 'Late-Night Diner', 'Mountain Morning', 'Rainy Day Vinyl'];
 
@@ -85,6 +89,9 @@ export function migrateSave(persisted: unknown, version: number): Record<string,
       (scene: unknown) =>
         !(typeof scene === 'object' && scene !== null && 'setting' in scene && retiredSettings.includes(String(scene.setting))),
     );
+  }
+  if (version < 8 && (!Array.isArray(saved.myScenes) || saved.myScenes.length === 0)) {
+    saved.myScenes = seededScenes.map((scene) => ({ ...scene }));
   }
   return saved;
 }

@@ -141,14 +141,18 @@ describe('rankCommonGround', () => {
   const locals = mockProfiles.filter((profile) => !profile.isExplorer);
   const hobbies = ['night markets', 'climbing', 'cooking'];
 
-  it('ranks by hobbies shared, then a matching plan, then live now', () => {
+  it('ranks by hobbies shared, then a matching plan, then A to Z', () => {
     const ranked = rankCommonGround(locals, hobbies, '');
     assert.ok(ranked.length > 0);
     for (let index = 1; index < ranked.length; index += 1) {
       const before = ranked[index - 1];
       const after = ranked[index];
       assert.ok(before && after);
-      const order = [before.shared.length - after.shared.length, Number(before.hasPlan) - Number(after.hasPlan), Number(before.isLive) - Number(after.isLive)];
+      const order = [
+        before.shared.length - after.shared.length,
+        Number(before.hasPlan) - Number(after.hasPlan),
+        after.profile.name.localeCompare(before.profile.name),
+      ];
       const first = order.find((difference) => difference !== 0) ?? 0;
       assert.ok(first >= 0, `${before.profile.id} before ${after.profile.id}`);
     }

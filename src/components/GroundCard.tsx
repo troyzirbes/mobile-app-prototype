@@ -20,11 +20,11 @@ function listOf(items: string[]): string {
 }
 
 // One person in the Common Ground feed. A matching plan gets the gold callout;
-// without one, a quiet line of shared hobbies, so plans stand out.
+// without one, a quiet line of shared hobbies, so plans stand out. No live status: that's Location's.
 export function GroundCard({ match, picked, hidden, onOpen }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
-  const { profile, shared, hasPlan, isLive } = match;
+  const { profile, shared, hasPlan } = match;
   const slotColors = [colors.slot1, colors.slot2, colors.slot3];
   const first = profile.name.split(' ')[0] ?? profile.name;
   const sharedLine = shared.length > 0 ? `Into ${listOf(shared)}` : `Into ${listOf(profile.interests.slice(0, 3))}`;
@@ -32,7 +32,6 @@ export function GroundCard({ match, picked, hidden, onOpen }: Props) {
     `${first}, ${profile.age}`,
     picked.length > 0 ? `Shares ${shared.length} of ${picked.length}: ${shared.map(hobbyLabel).join(', ')}` : null,
     hasPlan ? `Plan: ${profile.bounty}` : sharedLine,
-    isLive && profile.vibe ? `Now: ${profile.vibe}` : null,
   ]
     .filter(Boolean)
     .join('. ');
@@ -66,12 +65,6 @@ export function GroundCard({ match, picked, hidden, onOpen }: Props) {
           ) : (
             <Text style={styles.shared}>{sharedLine}</Text>
           )}
-          {isLive && profile.vibe ? (
-            <View style={styles.live}>
-              <View style={styles.liveDot} />
-              <Text style={styles.liveText}>{profile.vibe}</Text>
-            </View>
-          ) : null}
         </View>
       </View>
     </Pressable>
@@ -145,31 +138,6 @@ const useStyles = makeStyles(({ colors, type, shadow }) =>
       ...type.bodySoft,
       fontSize: 14,
       lineHeight: 20,
-    },
-    live: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      alignSelf: 'flex-start',
-      maxWidth: '100%',
-      gap: 6,
-      borderWidth: 1,
-      borderColor: colors.verdant,
-      borderRadius: 999,
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 3,
-    },
-    liveDot: {
-      width: 7,
-      height: 7,
-      borderRadius: 4,
-      backgroundColor: colors.verdant,
-    },
-    liveText: {
-      ...type.body,
-      fontSize: 13,
-      lineHeight: 18,
-      color: colors.verdant,
-      flexShrink: 1,
     },
   }),
 );
