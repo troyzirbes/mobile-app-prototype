@@ -13,7 +13,8 @@ type Props = {
 };
 
 // Your scenes tab, below "Make a new scene": what you've made, with Edit and Delete on each.
-// A scene that needs an update says so (no line yet, or a limited-time scene that ended).
+// A plain list, not boxes. A scene that needs an update says so: "Add a line" when it has none,
+// or a note when a limited-time scene has ended.
 // Delete asks once, in place, before it removes anything.
 export function MyScenesList({ scenes, onEdit, onDelete }: Props) {
   const styles = useStyles();
@@ -25,21 +26,19 @@ export function MyScenesList({ scenes, onEdit, onDelete }: Props) {
         {`Scenes you've made · ${scenes.length}`}
       </Text>
       {scenes.length === 0 ? <Text style={styles.help}>None yet. Pick one above to start.</Text> : null}
-      {scenes.map((scene) => {
+      {scenes.map((scene, index) => {
         const until = limitedUntil(scene.setting);
         const limited = sceneSettings.some((option) => option.name === scene.setting && option.limited);
-        const status = until ? `✦ Limited · ${until}` : limited ? 'Limited · Ended' : 'Everyday';
+        const status = until ? `✦ Limited · ${until}` : limited ? 'Limited · Ended' : null;
         const needs = sceneNeeds(scene);
         const asking = confirming === scene.setting;
         return (
-          <View key={scene.setting} style={[styles.row, needs ? styles.rowNeeds : null]}>
-            <Text style={[styles.status, until ? styles.statusLimited : null]}>{status}</Text>
+          <View key={scene.setting} style={[styles.row, index > 0 ? styles.divider : null]}>
+            {status ? <Text style={styles.status}>{status}</Text> : null}
             <Text style={styles.title}>{`${scene.setting} · ${scene.mood}`}</Text>
             {scene.line ? <Text style={styles.line}>{`“${scene.line}”`}</Text> : null}
-            {needs === 'line' ? (
-              <Text style={styles.prompt}>No line yet. Add one so people know what you'd do.</Text>
-            ) : needs === 'ended' ? (
-              <Text style={styles.prompt}>This scene has ended, so nobody new will see it. Delete it to tidy up.</Text>
+            {needs === 'ended' ? (
+              <Text style={styles.note}>Ended, so nobody new will see it.</Text>
             ) : null}
             {asking ? (
               <View style={styles.actions} accessibilityLiveRegion="polite">
@@ -51,33 +50,40 @@ export function MyScenesList({ scenes, onEdit, onDelete }: Props) {
                     setConfirming(null);
                     onDelete(scene.setting);
                   }}
-                  style={[styles.action, styles.danger]}
+                  style={styles.link}
                 >
                   <Text style={styles.dangerText}>Delete</Text>
                 </Pressable>
-                <Pressable accessibilityRole="button" onPress={() => setConfirming(null)} style={styles.action}>
-                  <Text style={styles.actionText}>Keep</Text>
+                <Pressable accessibilityRole="button" onPress={() => setConfirming(null)} style={styles.link}>
+                  <Text style={styles.linkText}>Keep</Text>
                 </Pressable>
               </View>
             ) : (
               <View style={styles.actions}>
-                {needs === 'ended' ? null : (
+                {needs === 'line' ? (
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel={needs === 'line' ? `Add a line to your ${scene.setting} scene` : `Edit your ${scene.setting} scene`}
+                    accessibilityLabel={`Add a line to your ${scene.setting} scene`}
                     onPress={() => onEdit(scene.setting)}
-                    style={[styles.action, needs === 'line' ? styles.actionPrimary : null]}
+                    style={styles.link}
                   >
-                    <Text style={needs === 'line' ? styles.primaryText : styles.actionText}>
-                      {needs === 'line' ? 'Add a line' : 'Edit'}
-                    </Text>
+                    <Text style={styles.promptText}>✦ Add a line →</Text>
+                  </Pressable>
+                ) : needs === 'ended' ? null : (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Edit your ${scene.setting} scene`}
+                    onPress={() => onEdit(scene.setting)}
+                    style={styles.link}
+                  >
+                    <Text style={styles.linkText}>Edit</Text>
                   </Pressable>
                 )}
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={`Delete your ${scene.setting} scene`}
                   onPress={() => setConfirming(scene.setting)}
-                  style={styles.action}
+                  style={styles.link}
                 >
                   <Text style={styles.deleteText}>Delete</Text>
                 </Pressable>
@@ -93,7 +99,7 @@ export function MyScenesList({ scenes, onEdit, onDelete }: Props) {
 const useStyles = makeStyles(({ colors, type }) =>
   StyleSheet.create({
     wrap: {
-      gap: spacing.sm,
+      gap: spacing.xs,
     },
     heading: {
       ...type.label,
@@ -102,24 +108,19 @@ const useStyles = makeStyles(({ colors, type }) =>
     help: {
       ...type.bodySoft,
     },
+    // A plain list (Troy's call, Dec 7, 2026): no boxes, just thin rules between scenes.
     row: {
       gap: 2,
-      padding: spacing.md,
-      backgroundColor: colors.parchment,
-      borderWidth: 1,
-      borderColor: colors.border,
+      paddingTop: spacing.sm,
     },
-    rowNeeds: {
-      borderLeftWidth: 4,
-      borderLeftColor: colors.gold,
+    divider: {
+      borderTopWidth: 1,
+      borderTopColor: colors.border,
     },
     status: {
       ...type.label,
       fontSize: 11,
       lineHeight: 15,
-      color: colors.inkSoft,
-    },
-    statusLimited: {
       color: colors.gold,
     },
     title: {
@@ -134,39 +135,29 @@ const useStyles = makeStyles(({ colors, type }) =>
       lineHeight: 21,
       color: colors.ink,
     },
-    prompt: {
+    note: {
       ...type.bodySoft,
       fontSize: 14,
       lineHeight: 20,
-      marginTop: spacing.xs,
     },
     actions: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: spacing.sm,
-      marginTop: spacing.sm,
+      columnGap: spacing.lg,
     },
-    action: {
+    // Text links, with a full-size tap area but no border.
+    link: {
       minHeight: 44,
-      minWidth: 64,
       justifyContent: 'center',
-      alignItems: 'center',
-      paddingHorizontal: spacing.md,
-      borderWidth: 1,
-      borderColor: colors.border,
     },
-    actionPrimary: {
-      backgroundColor: colors.sapphire,
-      borderColor: colors.sapphire,
-    },
-    actionText: {
+    linkText: {
       ...type.button,
       color: colors.sapphireDeep,
     },
-    primaryText: {
+    promptText: {
       ...type.button,
-      color: colors.onAccent,
+      color: colors.gold,
     },
     deleteText: {
       ...type.button,
@@ -176,13 +167,9 @@ const useStyles = makeStyles(({ colors, type }) =>
       ...type.body,
       fontSize: 14,
     },
-    danger: {
-      backgroundColor: colors.ember,
-      borderColor: colors.ember,
-    },
     dangerText: {
       ...type.button,
-      color: colors.onAccent,
+      color: colors.ember,
     },
   }),
 );
