@@ -70,7 +70,7 @@ Activities (all free, all on the device). **In the demo every round is staged** 
 
 | Track | What you do | Result |
 | --- | --- | --- |
-| Home | Tap a style on the dial (or swipe the card), then Enter. | Opens that track. |
+| Home | Tap one of the four style cards. | Opens that track in one tap. |
 | Make a Scene | The demo starts with two scenes already made: Ideal 1st date (Intimate) and After work (Playful), with the example lines. Two tabs (Dec 7, 2026). **Your matches** opens with one callout naming one specific scene to make: limited-time first, never one nobody has made ("Make New Year's Sparkle · Here until Jan 2. Make it to see who else did. · Make it →", or "Start with …" before you have any; no head counts), plus "See all scenes". **Your scenes** lists **Make a new scene** first (every scene on offer you haven't made, limited-time ones first with their dates; no head counts), then **Scenes you've made** (status, setting and mood, your line, Edit and Delete; Delete confirms in place). A scene that needs an update says so: "Add a line" when it has none, or a note when a limited-time scene has ended. Making or editing a scene (the scene's own question, one mood, an optional line of up to 80 characters; body or background words can't be saved) replaces the tab for a moment, and Save or Cancel returns you to the same tab. | Make a scene, see a scene: only locals whose setting matches one you've made, grouped under each of your scenes ("Ideal 1st date · 2 others", or "no one else yet"). Within a group, the same mood first ("Same mood as yours"), then A to Z. Scene Cards: limited-time badge, photo (or a scene crest with Speed Running), setting and mood, their line, then name and age. Tapping a card opens the profile. |
 | Common Ground | Opens on your first three interests. Toggle up to three hobby chips (a fourth tap explains the limit; + More reveals the rest), or search names, hobbies, and plans. | A ranked feed of locals: most picked hobbies shared, then a date plan tagged with a picked hobby, then A to Z. Live statuses don't show or count here (they belong to Location; Dec 7, 2026). A matching plan shows as a gold callout; otherwise a line of shared hobbies. Colored dots match the chip colors. No results offers Clear search text and Reset to my interests. Merged Commonalities and Activities on Dec 6, 2026; feed design by Gemini. |
 | Adventure | Read the rules, then Watch it play: a staged round (Dec 7, 2026) plays three quick questions out line by line under a "Staged demo" label (three answers each on a scale). With a real match, each person would answer live with 20 seconds per question. | A result first (Dec 7, 2026): "You and Kai are 80% in sync" with a bar and each question's answers side by side (Same, Close, Apart, or Skipped; same counts 100, one step apart 40, opposite 0, over the ones you answered). Their answers are simulated: the same as yours on two questions and one step off on the third, so the demo shows 80%. Then "Do you want to continue?": Propose Another Round, Part ways, or save Chat / Dates / IRL Friends into Exploring. |
@@ -111,20 +111,19 @@ An illustrated, invented neighborhood (no live map, nothing leaves the device). 
 
 Add a status takes a short line and where to show it: no location, your approximate area, or a landmark. Filters (remembered): local only or local and Limited-Timers, commonalities, activities (matched to date plans), statuses relating to a word, and Limited Time dates. Limited-Timers never appear on the map; they sit in their own drawer for the dates they're here. Their visits are counted from today (`src/data/limitedTime.ts`), so the demo never goes stale: with no dates picked the drawer shows everyone visiting in the next two months ("Limited-Timers · 7 in town soon"), and Filters narrows to This week, Next week, or Later.
 
-## Home: astrolabe dial
+## Home: four style cards
 
-Home asks "Where should we look tonight?" and shows one focus card above a half astrolabe dial.
+Home asks "Where should we look tonight?" and opens with **What's buzzing** (the hub's three lines: Interested, Exploring, Connections; added Dec 7, 2026), then "Or find someone new" with the four search styles as cards, two across (`SearchStyleGrid`). Tapping the charisma count in the top strip explains charisma in one line.
 
-- The dial holds the four search styles as nodes with their names under them (the numerals I to IV were dropped Dec 7, 2026: nobody should have to tap to learn what each one is). Tapping a node, or swiping the card sideways, picks that style; the picked node gets a gold halo and the card cross-fades (it switches instantly with Reduce motion on).
-- The card shows the picked style's icon, number, name, one-line description, and "Enter [style] →", which opens that search style.
-- Home opens on the style you used last (`activeTrack`); picking one on the dial remembers it.
-- Home opens with **What's buzzing** (the hub's three lines: Interested, Exploring, Connections; added Dec 7, 2026), then "Or find someone new" with the card and dial. Tapping the charisma count in the top strip explains charisma in one line.
-- When Location is picked, the card offers Locals or Limited-Timers (`locationStartView`, remembered). Limited-Timers opens Location with the Limited-Timers drawer already expanded.
-- The earlier flat disc wheel is in `archive/2026-12-mode-wheel/`.
+- Each card shows the style's constellation, name, one-line description, and "Open →". One tap opens that style: no picking first (Dec 8, 2026, Troy's call: the half astrolabe dial was two steps and more decoration than control).
+- The style you used last (`activeTrack`) has a gold border and reads "Last used · Open →".
+- Location always opens on the map with the Limited-Timers drawer closed; the drawer is one tap away. The old Locals / Limited-Timers choice on Home went with the dial (`locationStartView` is still saved, but nothing sets it now).
+- With a large display size the cards stack to one column.
+- Earlier pickers are archived: the flat disc wheel in `archive/2026-12-mode-wheel/`, the astrolabe dial and focus card in `archive/2026-12-astrolabe-dial/`.
 
 ## Find your guild (Home)
 
-The text box under the astrolabe dial ("Or find your guild") turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
+The text box under the style cards ("Or find your guild") turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
 
 - Runs on the device with simple word matching (`src/store/matchmaker.ts`): interests and their synonyms, age phrases ("30s", "under 35", "older"), "tonight/now" (favors people with a live status), and other words found in bios, date plans, and statuses.
 - When nothing in the request matches, the guild fills with the people who share the most interests with you, labeled that way.

@@ -8,9 +8,8 @@ import { fonts, spacing } from '../theme';
 import { makeStyles } from '../useTheme';
 import { BuzzLines } from './BuzzLines';
 import { GuildList } from './GuildList';
+import { SearchStyleGrid } from './SearchStyleGrid';
 import { SketchField } from './SketchField';
-import { AstrolabeDial } from './AstrolabeDial';
-import { StyleFocusCard } from './StyleFocusCard';
 
 export function HomeScreen() {
   const styles = useStyles();
@@ -30,9 +29,8 @@ export function HomeScreen() {
       <Text style={styles.sectionLabel}>What's buzzing</Text>
       <BuzzLines news={hubNews(data)} />
       <Text style={styles.sectionLabel}>Or find someone new</Text>
-      {/* Opens on the last style you used; picking another on the dial remembers it. */}
-      <StyleFocusCard track={data.activeTrack} onPick={data.setTrack} onEnter={data.goTo} />
-      <AstrolabeDial track={data.activeTrack} onPick={data.setTrack} />
+      {/* One tap opens a style; the one you used last is marked. */}
+      <SearchStyleGrid track={data.activeTrack} onEnter={data.goTo} />
       <SketchField
         value={draft}
         onChangeText={setDraft}

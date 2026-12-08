@@ -7,7 +7,7 @@ For Gemini, our concept designer. This catches you up on two days of changes sin
 - **The whole app wears Troy's portfolio look** (digitaltroyzirbes.com, "Celestial Systems Workshop"): parchment surfaces, sapphire ink, gilded gold details, square corners, constellations and four-point sparkles.
 - **Fonts:** Lora for display, Archivo for body text, IBM Plex Mono for labels.
 - **There are four search styles now, not five.** Commonalities and Activities merged into **Common Ground** (more below).
-- **Home is an astrolabe dial with a focus card.** The spinning disc wheel is gone.
+- **Home shows the four search styles as plain cards** (Dec 8, 2026). One tap opens a style. The astrolabe dial and the disc wheel before it are archived.
 - **Likes & Connections was rebuilt** to match wireframe 10, with games in the Exploring stage.
 - **Comfort and safety come first.** Display size, Reduce motion, and a Color setting (Standard, High contrast, Dark) apply live across the app.
 
@@ -61,12 +61,11 @@ Use these values, not approximations. (Your last brief listed `#FAF7F2`, `#13294
 ### Home (wireframe 02, now redesigned)
 - **Headline:** "Where should we look *tonight*, Troy?", with "tonight" in sapphire italic.
 - **What's buzzing** sits right under it: three tappable lines (Interested, Exploring, Connections), then "Or find someone new".
-- **Focus card:** shows the picked style with its constellation, its number (I / IV), name, a one-line description, and a rounded navy **Enter [Style] →** pill with the style name in gold. Swipe the card sideways to change styles.
-- **Astrolabe dial:** a half dial below the card, with four numbered nodes on concentric gold and navy rings. Tap a node to pick it; the picked node gets a gold halo.
-- **Remembers your style:** Home opens on the style you used last.
-- **Location option:** when Location is picked, the card offers **Locals / Limited-Timers**. Limited-Timers opens Location with its drawer already open.
-- **Find your guild:** under the dial. Type who you hope to meet and get the five best-fitting locals, ranked, with reasons ("Into live music", "Athletic style").
-- **What was tried and dropped:** a flat disc carousel (archived), a star chart, a galaxy map, a spinning card drum, and an editorial list of rows. Troy's reasons: the top half felt flat or "arcade machine", and overlapping graphics were confusing.
+- **Style cards:** the four search styles as cards, two across. Each has its constellation, name, a one-line description, and "Open →". One tap opens the style.
+- **Remembers your style:** the style you used last has a gold border and reads "Last used".
+- **Dropped Dec 8, 2026:** the focus card and half astrolabe dial. Troy's reason: picking a style took two steps, and the dial was decoration more than a control. The Locals / Limited-Timers option on Home went with it; Location's drawer is one tap away on the map.
+- **Find your guild:** under the style cards. Type who you hope to meet and get the five best-fitting locals, ranked, with reasons ("Into live music", "Athletic style").
+- **What was tried and dropped:** a flat disc carousel (archived), a star chart, a galaxy map, a spinning card drum, an editorial list of rows, and the astrolabe dial. Troy's reasons: the top half felt flat or "arcade machine", and overlapping graphics were confusing.
 
 ### Search styles (wireframes 03–07)
 - **Make a Scene** (replaced Aesthetic, Dec 6, 2026): people connect over a dream date moment, not looks. The screen has two tabs (Dec 7, 2026): **Your matches** (a callout naming one scene to make, then the people) and **Your scenes** (scenes you could make, then yours, with Edit, Delete, and update prompts). A scene is a mood and an optional line; you can have several. You see other people's as large Scene Cards, but only for settings you've made yourself (make a scene, see a scene), grouped under each of your scenes. Limited-time settings (Holiday Chalet, New Year's Sparkle, Summer Solstice Picnic) show only during their dates, with a gold badge. Speed Running shows a scene-themed crest. Style words are retired (Dec 6, 2026). The Aesthetic look-book (and its brief, `docs/briefs/aesthetic.md`) is archived. Decision record: `docs/briefs/make-a-scene.md`.
