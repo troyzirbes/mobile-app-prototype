@@ -33,7 +33,7 @@ export function MyProfileScreen() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.title}>My Profile</Text>
       <Text style={styles.lead}>
-        {data.userName}, {demoUser.age}. Everything here stays on this device.
+        {data.userName}, {demoUser.age}. You look suspiciously like the designer of this app.
       </Text>
 
       <SettingSection title="Profile">
