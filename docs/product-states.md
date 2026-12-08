@@ -123,7 +123,7 @@ Home asks "Where should we look tonight?" and opens with **What's buzzing** (the
 
 ## Find your guild (Home)
 
-The text box above the style cards ("Tell us who you hope to meet")  turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
+The text box above the style cards ("Tell us who you hope to meet") turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
 
 - Runs on the device with simple word matching (`src/store/matchmaker.ts`): interests and their synonyms, age phrases ("30s", "under 35", "older"), "tonight/now" (favors people with a live status), and other words found in bios, date plans, and statuses.
 - When nothing in the request matches, the guild fills with the people who share the most interests with you, labeled that way.
