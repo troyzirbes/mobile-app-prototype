@@ -113,7 +113,7 @@ Add a status takes a short line and where to show it: no location, your approxim
 
 ## Home: four style cards
 
-Home asks "Where should we look tonight?" and opens with **What's buzzing** (the hub's three lines: Interested, Exploring, Connections; added Dec 7, 2026), then "Or find someone new" with the four search styles as cards, two across (`SearchStyleGrid`). Tapping the charisma count in the top strip explains charisma in one line.
+Home asks "Where should we look tonight?" and opens with **What's buzzing** (the hub's three lines: Interested, Exploring, Connections; added Dec 7, 2026), then **Tell us who you hope to meet** (the guild text box, below), then "Or browse by search style" with the four search styles as cards, two across (`SearchStyleGrid`). Describing who you want comes first and browsing is the manual way (Dec 8, 2026, Troy's call). Tapping the charisma count in the top strip explains charisma in one line.
 
 - Each card shows the style's constellation, name, one-line description, and "Open →". One tap opens that style: no picking first (Dec 8, 2026, Troy's call: the half astrolabe dial was two steps and more decoration than control).
 - The style you used last (`activeTrack`) has a gold border and reads "Last used · Open →".
@@ -123,7 +123,7 @@ Home asks "Where should we look tonight?" and opens with **What's buzzing** (the
 
 ## Find your guild (Home)
 
-The text box under the style cards ("Or find your guild") turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
+The text box above the style cards ("Tell us who you hope to meet")  turns a plain-language request into the five local people who fit it best, ranked, each with the reasons why ("Into live music", "Athletic style", "32, in their 30s").
 
 - Runs on the device with simple word matching (`src/store/matchmaker.ts`): interests and their synonyms, age phrases ("30s", "under 35", "older"), "tonight/now" (favors people with a live status), and other words found in bios, date plans, and statuses.
 - When nothing in the request matches, the guild fills with the people who share the most interests with you, labeled that way.

@@ -60,11 +60,11 @@ Use these values, not approximations. (Your last brief listed `#FAF7F2`, `#13294
 
 ### Home (wireframe 02, now redesigned)
 - **Headline:** "Where should we look *tonight*, Troy?", with "tonight" in sapphire italic.
-- **What's buzzing** sits right under it: three tappable lines (Interested, Exploring, Connections), then "Or find someone new".
+- **What's buzzing** sits right under it: three tappable lines (Interested, Exploring, Connections), then **Tell us who you hope to meet** (find your guild), then "Or browse by search style" (Dec 8, 2026: describing comes first, browsing is the manual way).
 - **Style cards:** the four search styles as cards, two across. Each has its constellation, name, a one-line description, and "Open →". One tap opens the style.
 - **Remembers your style:** the style you used last has a gold border and reads "Last used".
 - **Dropped Dec 8, 2026:** the focus card and half astrolabe dial. Troy's reason: picking a style took two steps, and the dial was decoration more than a control. The Locals / Limited-Timers option on Home went with it; Location's drawer is one tap away on the map.
-- **Find your guild:** under the style cards. Type who you hope to meet and get the five best-fitting locals, ranked, with reasons ("Into live music", "Athletic style").
+- **Find your guild:** above the style cards, headed "Tell us who you hope to meet". Type who you hope to meet and get the five best-fitting locals, ranked, with reasons ("Into live music", "Athletic style").
 - **What was tried and dropped:** a flat disc carousel (archived), a star chart, a galaxy map, a spinning card drum, an editorial list of rows, and the astrolabe dial. Troy's reasons: the top half felt flat or "arcade machine", and overlapping graphics were confusing.
 
 ### Search styles (wireframes 03–07)

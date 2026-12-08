@@ -28,13 +28,12 @@ export function HomeScreen() {
       {/* What's waiting for you, so the first screen answers "what do I do here?" */}
       <Text style={styles.sectionLabel}>What's buzzing</Text>
       <BuzzLines news={hubNews(data)} />
-      <Text style={styles.sectionLabel}>Or find someone new</Text>
-      {/* One tap opens a style; the one you used last is marked. */}
-      <SearchStyleGrid track={data.activeTrack} onEnter={data.goTo} />
+      {/* Lead with describing who you hope to meet; browsing by search style is the manual way. */}
       <SketchField
+        align="start"
         value={draft}
         onChangeText={setDraft}
-        label="Or find your guild"
+        label="Tell us who you hope to meet"
         placeholder="Describe who you’d want in your guild"
         onSubmit={() => data.setGuildRequest(draft)}
       />
@@ -50,8 +49,11 @@ export function HomeScreen() {
           }}
         />
       ) : (
-        <Text style={styles.help}>Your guild is the five people nearby who best fit what you describe.</Text>
+        <Text style={styles.help}>We'll find your guild: the five people nearby who best fit what you describe.</Text>
       )}
+      <Text style={styles.sectionLabel}>Or browse by search style</Text>
+      {/* One tap opens a style; the one you used last is marked. */}
+      <SearchStyleGrid track={data.activeTrack} onEnter={data.goTo} />
     </ScrollView>
   );
 }
