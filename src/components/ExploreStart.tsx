@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { activities, activityMeta, rulesOfEngagement } from '../data/exploreGames';
-import { explorationFor, photosRevealed } from '../store/demoState';
+import { explorationFor } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { ExploreActivity, MockProfile } from '../types/demo';
 import { fonts, radii, spacing } from '../theme';
@@ -50,7 +50,6 @@ export function ExploreStart({ profile, onBack, onPlay }: Props) {
           name={profile.name}
           profileId={profile.id}
           color={profile.photos[0] ?? colors.pass}
-          hidden={!photosRevealed(data, profile.id)}
           size={56}
         />
         <View style={styles.whoText}>

@@ -7,13 +7,12 @@ import { Avatar } from './Avatar';
 type Props = {
   request: string;
   result: MatchResult;
-  isHidden: (profileId: string) => boolean;
   onOpen: (profileId: string) => void;
   onClear: () => void;
 };
 
 // "Find your guild": the five people who best fit what you typed, each with the reasons why.
-export function GuildList({ request, result, isHidden, onOpen, onClear }: Props) {
+export function GuildList({ request, result, onOpen, onClear }: Props) {
   const { colors, type } = useTheme();
   const styles = useStyles();
   return (
@@ -51,7 +50,6 @@ export function GuildList({ request, result, isHidden, onOpen, onClear }: Props)
               name={match.profile.name}
               profileId={match.profile.id}
               color={match.profile.photos[0] ?? colors.pass}
-              hidden={isHidden(match.profile.id)}
               size={48}
             />
             <View style={styles.body}>

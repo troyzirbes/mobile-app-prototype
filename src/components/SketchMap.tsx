@@ -13,7 +13,6 @@ export type MapPerson = {
   x: number;
   y: number;
   radius: number;
-  hidden: boolean;
   status: string | null;
 };
 
@@ -209,7 +208,6 @@ export function SketchMap({ people, selectedId, onSelect, yourStatus, yourLandma
                       name={person.profile.name}
                       profileId={person.profile.id}
                       color={person.profile.photos[0] ?? colors.pass}
-                      hidden={person.hidden}
                       size={PIN}
                     />
                   </View>

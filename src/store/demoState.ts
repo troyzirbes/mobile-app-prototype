@@ -43,10 +43,6 @@ export type DemoData = {
   exploringQueue: MockProfile[];
   activeChats: ActiveChat[];
   verifiedUntil: Record<string, number>;
-  revealedIds: string[];
-  blindAudition: boolean;
-  voiceHeardIds: string[];
-  coOpCompletedIds: string[];
   statusMessage: string | null;
   // Where the status banner's link goes (a Likes & Connections tab), when the message points somewhere.
   statusLink: LikesTab | null;
@@ -149,10 +145,6 @@ export function createInitialDemo(now = Date.now()): DemoData {
         : [];
     }),
     verifiedUntil: {},
-    revealedIds: [],
-    blindAudition: false,
-    voiceHeardIds: [],
-    coOpCompletedIds: [],
     statusMessage: null,
     statusLink: null,
     activeScreen: 'Intro',
@@ -459,38 +451,6 @@ export function grantVerified(data: DemoData, profileId: string, now: number): D
   };
 }
 
-function rememberReveal(data: DemoData, profileId: string): DemoData {
-  if (data.revealedIds.includes(profileId)) {
-    return data;
-  }
-  return { ...data, revealedIds: [...data.revealedIds, profileId] };
-}
-
-export function markVoiceHeard(data: DemoData, profileId: string): DemoData {
-  const voiceHeardIds = data.voiceHeardIds.includes(profileId)
-    ? data.voiceHeardIds
-    : [...data.voiceHeardIds, profileId];
-  return rememberReveal({ ...data, voiceHeardIds }, profileId);
-}
-
-export function markCoOpComplete(data: DemoData, profileId: string): DemoData {
-  const coOpCompletedIds = data.coOpCompletedIds.includes(profileId)
-    ? data.coOpCompletedIds
-    : [...data.coOpCompletedIds, profileId];
-  return rememberReveal({ ...data, coOpCompletedIds }, profileId);
-}
-
-export function photosRevealed(data: DemoData, profileId: string): boolean {
-  if (!data.blindAudition) {
-    return true;
-  }
-  return (
-    data.revealedIds.includes(profileId) ||
-    data.voiceHeardIds.includes(profileId) ||
-    data.coOpCompletedIds.includes(profileId)
-  );
-}
-
 export function discoverProfiles(data: DemoData, now = Date.now()): MockProfile[] {
   const busy = [
     ...data.incomingLikes.map((profile) => profile.id),
@@ -633,20 +593,13 @@ export function finishRound(
     return data;
   }
   const exploration = explorationFor(data, profileId);
-  const next: DemoData = {
+  return {
     ...data,
     explorations: {
       ...data.explorations,
       [profileId]: { activity, proposedBy: null, rounds: exploration.rounds + 1, decide: true, ...round },
     },
   };
-  if (activity === 'voice') {
-    return markVoiceHeard(next, profileId);
-  }
-  if (activity === 'coop') {
-    return markCoOpComplete(next, profileId);
-  }
-  return next;
 }
 
 // "Let's make a connection with intent": opens the chat and remembers why you're both there.

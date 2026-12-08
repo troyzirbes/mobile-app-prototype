@@ -8,12 +8,11 @@ type Props = {
   prompts: AudioPrompt[];
   // Whose voice notes these are, for the pop-up.
   name: string;
-  onHeard: () => void;
 };
 
 // Voice notes on a profile. The demo records and plays nothing, so tapping one opens a short
-// pop-up saying what would play there. It still counts as heard (Speed Running reveals photos).
-export function VoiceNotes({ prompts, name, onHeard }: Props) {
+// pop-up saying what would play there.
+export function VoiceNotes({ prompts, name }: Props) {
   const { type } = useTheme();
   const styles = useStyles();
   const [open, setOpen] = useState<AudioPrompt | null>(null);
@@ -24,10 +23,7 @@ export function VoiceNotes({ prompts, name, onHeard }: Props) {
           key={prompt.promptText}
           accessibilityRole="button"
           accessibilityLabel={`Voice note: ${prompt.promptText}`}
-          onPress={() => {
-            setOpen(prompt);
-            onHeard();
-          }}
+          onPress={() => setOpen(prompt)}
           style={styles.row}
         >
           <Text style={styles.play}>Play</Text>

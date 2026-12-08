@@ -10,14 +10,13 @@ import { InfoBubble } from './InfoBubble';
 
 type Props = {
   limitedTimers: MockProfile[];
-  isHidden: (profileId: string) => boolean;
   hasDates: boolean;
   onSelect: (profileId: string) => void;
 };
 
 // Wireframe 7c: Limited-Timers (people in town for a Limited Time) aren't on the map.
 // They sit in this drawer, for the dates they're here.
-export function LimitedTimersDrawer({ limitedTimers, isHidden, hasDates, onSelect }: Props) {
+export function LimitedTimersDrawer({ limitedTimers, hasDates, onSelect }: Props) {
   const { colors, type } = useTheme();
   const styles = useStyles();
   // Opens already expanded when you chose Limited-Timers on Home.
@@ -51,7 +50,6 @@ export function LimitedTimersDrawer({ limitedTimers, isHidden, hasDates, onSelec
                   name={profile.name}
                   profileId={profile.id}
                   color={profile.photos[0] ?? colors.pass}
-                  hidden={isHidden(profile.id)}
                   size={52}
                 />
                 <Text style={styles.name} numberOfLines={1}>

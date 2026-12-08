@@ -8,7 +8,6 @@ import { Avatar } from './Avatar';
 
 type Props = {
   profile: MockProfile;
-  hidden: boolean;
   status: string | null;
   distance: string;
   onClose: () => void;
@@ -17,7 +16,7 @@ type Props = {
 };
 
 // Tapping someone on the map shows this card first; the full profile is one tap further.
-export function MapQuickView({ profile, hidden, status, distance, onClose, onLike, onOpen }: Props) {
+export function MapQuickView({ profile, status, distance, onClose, onLike, onOpen }: Props) {
   const { colors, type } = useTheme();
   const styles = useStyles();
   const first = profile.name.split(' ')[0] ?? profile.name;
@@ -28,7 +27,7 @@ export function MapQuickView({ profile, hidden, status, distance, onClose, onLik
         <Text style={styles.closeText}>✕</Text>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={`Open ${first}'s full profile`} onPress={onOpen} style={styles.top}>
-        <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.pass} hidden={hidden} size={72} />
+        <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.pass} size={72} />
         <View style={styles.text}>
           <Text style={type.heading}>
             {first}, {profile.age}

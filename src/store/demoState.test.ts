@@ -29,7 +29,6 @@ describe('first download', () => {
     assert.equal(initial.energyTokens, 8);
     assert.equal(initial.isPaidMember, true);
     assert.equal(initial.isIncognito, false);
-    assert.equal(initial.blindAudition, false);
     assert.equal(initial.displaySize, 'default');
     assert.equal(initial.reduceMotion, false);
     assert.equal(initial.activeTrack, 'Common Ground');
@@ -121,12 +120,6 @@ describe('exploring activities', () => {
     assert.deepEqual(played.explorations['jonah-reed']?.lastRound, answers);
     assert.deepEqual(summarizeRound(answers), { answered: 2, same: 1, percent: 50, guesses: 2, rightGuesses: 1 });
     assert.equal(summarizeRound([]).percent, null);
-  });
-
-  it('voice Q&A and co-op scenes reveal photos under Speed Running', () => {
-    const base = { ...createInitialDemo(now), blindAudition: true };
-    assert.ok(finishRound(base, 'jonah-reed', 'voice').voiceHeardIds.includes('jonah-reed'));
-    assert.ok(finishRound(base, 'jonah-reed', 'coop').coOpCompletedIds.includes('jonah-reed'));
   });
 
   it('keeps private notes per connection, and an empty note clears it', () => {

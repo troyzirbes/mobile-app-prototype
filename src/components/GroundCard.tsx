@@ -8,7 +8,6 @@ type Props = {
   match: GroundMatch;
   // The picked hobbies, in pick order, so dots use the same colors as the chips.
   picked: string[];
-  hidden: boolean;
   onOpen: () => void;
 };
 
@@ -21,7 +20,7 @@ function listOf(items: string[]): string {
 
 // One person in the Common Ground feed. A matching plan gets the gold callout;
 // without one, a quiet line of shared hobbies, so plans stand out. No live status: that's Location's.
-export function GroundCard({ match, picked, hidden, onOpen }: Props) {
+export function GroundCard({ match, picked, onOpen }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
   const { profile, shared, hasPlan } = match;
@@ -45,7 +44,7 @@ export function GroundCard({ match, picked, hidden, onOpen }: Props) {
       style={({ pressed }) => [styles.card, pressed ? styles.pressed : null]}
     >
       <View style={styles.inner}>
-        <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.pass} hidden={hidden} size={64} />
+        <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.pass} size={64} />
         <View style={styles.body}>
           <View style={styles.top}>
             <Text style={styles.name}>{`${first}, ${profile.age}`}</Text>

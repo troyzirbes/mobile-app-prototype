@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { explorationFor, isYourTurn, photosRevealed } from '../store/demoState';
+import { explorationFor, isYourTurn } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
 import { fonts, radii, spacing } from '../theme';
@@ -43,7 +43,6 @@ export function ExploringList({ onOpen }: Props) {
         <PersonTile
           key={person.id}
           profile={person}
-          hidden={!photosRevealed(data, person.id)}
           size={64}
           tag={tagFor(person)}
           accessibilityLabel={`${verb} ${person.name}`}

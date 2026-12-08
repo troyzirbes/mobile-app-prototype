@@ -2,7 +2,7 @@ import { anyTime } from '../data/limitedTime';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { approximateArea, landmarks, milesFrom } from '../data/cityMap';
-import { discoverProfiles, photosRevealed } from '../store/demoState';
+import { discoverProfiles } from '../store/demoState';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
 import { fonts, spacing } from '../theme';
@@ -41,7 +41,6 @@ export function LocationScreen() {
   const [panel, setPanel] = useState<'none' | 'status' | 'filters'>('none');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const picks = data.trackPicks.Location ?? { selected: [], typed: '' };
-  const hidden = (profileId: string) => !photosRevealed(data, profileId);
 
   const locals = discoverProfiles({ ...data, activeTrack: 'Common Ground' }).filter((profile) =>
     matchesFilters(profile, picks.selected, picks.typed),
@@ -56,7 +55,6 @@ export function LocationScreen() {
   const people: MapPerson[] = locals.map((profile) => ({
     profile,
     ...approximateArea(profile.id),
-    hidden: hidden(profile.id),
     status: profile.vibe ?? null,
   }));
 
@@ -132,7 +130,6 @@ export function LocationScreen() {
             {selected ? (
               <MapQuickView
                 profile={selected}
-                hidden={hidden(selected.id)}
                 status={selected.vibe ?? null}
                 distance={distance}
                 onClose={() => setSelectedId(null)}
@@ -146,7 +143,6 @@ export function LocationScreen() {
             ) : data.locationLocalOnly ? null : (
               <LimitedTimersDrawer
                 limitedTimers={explorers}
-                isHidden={hidden}
                 hasDates={data.explorerDateRange !== null}
                 onSelect={setSelectedId}
               />

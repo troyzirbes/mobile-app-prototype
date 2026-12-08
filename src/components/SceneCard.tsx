@@ -7,15 +7,13 @@ import { Avatar } from './Avatar';
 
 type Props = {
   match: SceneMatch;
-  // Speed Running: their photo stays hidden until a voice note or co-op scene.
-  hidden: boolean;
   onOpen: () => void;
 };
 
 // The Scene Card: the profile preview in Make a Scene. The moment leads; the person follows.
-// Top to bottom: limited-time badge, image (or a scene-themed crest), setting and mood,
+// Top to bottom: limited-time badge, image, setting and mood,
 // their line, then name and age. Tapping anywhere opens the profile.
-export function SceneCard({ match, hidden, onOpen }: Props) {
+export function SceneCard({ match, onOpen }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
   const [width, setWidth] = useState(0);
@@ -29,7 +27,6 @@ export function SceneCard({ match, hidden, onOpen }: Props) {
     scene.line ? `“${scene.line}”` : null,
     shared,
     `${first}, ${profile.age}`,
-    hidden ? 'Photos hidden until a voice note or co-op scene' : null,
   ]
     .filter(Boolean)
     .join('. ');
@@ -51,18 +48,8 @@ export function SceneCard({ match, hidden, onOpen }: Props) {
       <View onLayout={(event) => setWidth(Math.floor(event.nativeEvent.layout.width))}>
         {width === 0 ? (
           <View style={styles.spacer} />
-        ) : hidden ? (
-          <View style={[styles.crest, { width, height: width }]}>
-            <View style={styles.crestInner}>
-              <Text style={styles.crestStar}>✦</Text>
-              <Text style={styles.crestKicker}>Scene first</Text>
-              <Text style={styles.crestSetting}>{scene.setting}</Text>
-              <Text style={styles.crestMood}>{scene.mood}</Text>
-              <Text style={styles.crestNote}>Photos after a voice note or co-op</Text>
-            </View>
-          </View>
         ) : (
-          <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.border} hidden={false} size={width} />
+          <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.border} size={width} />
         )}
       </View>
       <View style={styles.body}>
@@ -111,49 +98,6 @@ const useStyles = makeStyles(({ colors, type, shadow }) =>
     },
     spacer: {
       aspectRatio: 1,
-    },
-    crest: {
-      backgroundColor: colors.inverse,
-      padding: 8,
-    },
-    crestInner: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: spacing.sm,
-      borderWidth: 1,
-      borderColor: colors.goldCore,
-      padding: spacing.lg,
-    },
-    crestStar: {
-      fontSize: 34,
-      lineHeight: 42,
-      color: colors.goldLight,
-    },
-    crestKicker: {
-      ...type.label,
-      color: colors.goldLight,
-    },
-    crestSetting: {
-      fontFamily: fonts.display,
-      fontSize: 26,
-      lineHeight: 32,
-      color: colors.onInverse,
-      textAlign: 'center',
-    },
-    crestMood: {
-      fontFamily: fonts.displayItalic,
-      fontSize: 18,
-      lineHeight: 24,
-      color: colors.goldLight,
-      textAlign: 'center',
-    },
-    crestNote: {
-      ...type.bodySoft,
-      fontSize: 12,
-      lineHeight: 16,
-      color: colors.onInverseSoft,
-      textAlign: 'center',
     },
     body: {
       padding: spacing.md,

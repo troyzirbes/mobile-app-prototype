@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { chatNeedsReply, photosRevealed } from '../store/demoState';
+import { chatNeedsReply } from '../store/demoState';
 import { relayNumber } from '../store/privateLine';
 import { useAppStore } from '../store/useAppStore';
 import type { ConnectIntent } from '../types/demo';
@@ -60,7 +60,6 @@ export function ConnectionsView({ onOpenChat }: Props) {
                 name={person.name}
                 profileId={person.id}
                 color={person.photos[0] ?? colors.pass}
-                hidden={!photosRevealed(data, person.id)}
                 size={56}
               />
               <View style={styles.meta}>

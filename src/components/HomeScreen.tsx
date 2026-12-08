@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { demoUser } from '../data/mockData';
-import { discoverProfiles, hubNews, photosRevealed } from '../store/demoState';
+import { discoverProfiles, hubNews } from '../store/demoState';
 import { findYourGuild } from '../store/matchmaker';
 import { useAppStore } from '../store/useAppStore';
 import { fonts, spacing } from '../theme';
@@ -41,7 +41,6 @@ export function HomeScreen() {
         <GuildList
           request={data.guildRequest}
           result={guild}
-          isHidden={(profileId) => !photosRevealed(data, profileId)}
           onOpen={data.openPerson}
           onClear={() => {
             setDraft('');

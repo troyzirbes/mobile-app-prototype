@@ -15,9 +15,7 @@ import {
   disallowDM,
   finishRound,
   grantVerified,
-  markCoOpComplete,
   markHubSeen,
-  markVoiceHeard,
   passIncoming,
   reciprocateLike,
   saveConnectionNote,
@@ -49,9 +47,6 @@ type Actions = {
   toggleIncognito: () => void;
   sendLike: (profileId: string, note: string | null) => boolean;
   grantVerified: (profileId: string) => void;
-  markVoiceHeard: (profileId: string) => void;
-  markCoOpComplete: (profileId: string) => void;
-  toggleBlindAudition: () => void;
   setTrack: (track: SearchTrack) => void;
   // Adds a scene, or replaces the one you already have in that setting.
   saveScene: (scene: Scene) => void;
@@ -74,7 +69,7 @@ type Actions = {
   skipProfile: (profileId: string) => void;
   blockProfile: (profileId: string) => void;
   connectWithIntent: (profileId: string, intent: ConnectIntent) => void;
-  setSafety: (patch: Partial<Pick<DemoData, 'adventureEnabled' | 'locationEnabled' | 'likePlusExploration' | 'pacingEnabled' | 'maxDailyLikes' | 'blindAudition' | 'isIncognito'>>) => void;
+  setSafety: (patch: Partial<Pick<DemoData, 'adventureEnabled' | 'locationEnabled' | 'likePlusExploration' | 'pacingEnabled' | 'maxDailyLikes' | 'isIncognito'>>) => void;
   setProfileBio: (profileBio: string) => void;
   saveVoiceIntro: () => void;
   setLocationStatus: (locationStatus: string) => void;
@@ -124,9 +119,6 @@ export const useAppStore = create<AppState>()(
         return step.ok;
       },
       grantVerified: (profileId) => set(grantVerified(get(), profileId, Date.now())),
-      markVoiceHeard: (profileId) => set(markVoiceHeard(get(), profileId)),
-      markCoOpComplete: (profileId) => set(markCoOpComplete(get(), profileId)),
-      toggleBlindAudition: () => set({ blindAudition: !get().blindAudition }),
       setTrack: (activeTrack) => set({ activeTrack }),
       saveScene: (scene) => {
         const mine = get().myScenes;
@@ -223,10 +215,6 @@ export const useAppStore = create<AppState>()(
         exploringQueue: state.exploringQueue,
         activeChats: state.activeChats,
         verifiedUntil: state.verifiedUntil,
-        revealedIds: state.revealedIds,
-        blindAudition: state.blindAudition,
-        voiceHeardIds: state.voiceHeardIds,
-        coOpCompletedIds: state.coOpCompletedIds,
         activeScreen: state.activeScreen,
         activeLikesTab: state.activeLikesTab,
         viewingProfileId: state.viewingProfileId,

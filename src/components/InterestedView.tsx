@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { demoUser } from '../data/mockData';
-import { photosRevealed } from '../store/demoState';
 import { overlapScore } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
 import { fonts, spacing } from '../theme';
@@ -87,7 +86,6 @@ export function InterestedView() {
                 <PersonTile
                   key={person.id}
                   profile={person}
-                  hidden={!photosRevealed(data, person.id)}
                   size={64}
                   selected={person.id === picked?.id}
                   accessibilityLabel={`Pick ${person.name}`}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { explorationFor, photosRevealed } from '../store/demoState';
+import { explorationFor } from '../store/demoState';
 import { DAY_MS } from '../store/energy';
 import { useAppStore } from '../store/useAppStore';
 import type { ConnectIntent, MockProfile } from '../types/demo';
@@ -48,7 +48,6 @@ export function ExploreDecide({ profile, onBack, onAnotherRound }: Props) {
           name={profile.name}
           profileId={profile.id}
           color={profile.photos[0] ?? colors.pass}
-          hidden={!photosRevealed(data, profile.id)}
           size={56}
         />
         <Text style={styles.question}>Do you want to continue with {firstName}?</Text>

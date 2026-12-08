@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { discoverProfiles, photosRevealed } from '../store/demoState';
+import { discoverProfiles } from '../store/demoState';
 import { nextScene, rankScenes, scenesToMake } from '../store/scenes';
 import { useAppStore } from '../store/useAppStore';
 import { spacing } from '../theme';
@@ -93,7 +93,6 @@ export function MakeASceneScreen() {
                       <SceneCard
                         key={match.profile.id}
                         match={match}
-                        hidden={!photosRevealed(data, match.profile.id)}
                         onOpen={() => data.openPerson(match.profile.id)}
                       />
                     ))

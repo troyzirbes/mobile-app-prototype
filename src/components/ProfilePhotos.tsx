@@ -9,7 +9,6 @@ import { PixelSprite, spriteFor } from './PixelSprite';
 
 type Props = {
   profile: MockProfile;
-  hidden: boolean;
   width: number;
   height: number;
 };
@@ -21,7 +20,7 @@ const shots = [
   { label: 'Detail', scale: 1.45, shiftY: -0.18 },
 ];
 
-export function ProfilePhotos({ profile, hidden, width, height }: Props) {
+export function ProfilePhotos({ profile, width, height }: Props) {
   const { colors, type } = useTheme();
   const styles = useStyles();
   const pager = useRef<ScrollView>(null);
@@ -36,13 +35,13 @@ export function ProfilePhotos({ profile, hidden, width, height }: Props) {
     </LinearGradient>
   );
 
-  if (hidden || portrait === undefined) {
+  if (portrait === undefined) {
     return (
       <View style={[styles.frame, { width, height }]}>
         <View style={styles.center}>
           <PixelSprite sprite={spriteFor(profile.name)} palette="mystery" size={Math.min(width, height) * 0.62} />
           <Text style={[type.label, styles.hiddenNote]}>
-            {hidden ? 'Speed Running · play a voice note or a co-op scene to see photos' : 'No photo yet'}
+            No photo yet
           </Text>
         </View>
         {caption}

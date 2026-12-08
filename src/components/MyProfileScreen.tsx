@@ -37,8 +37,8 @@ export function MyProfileScreen() {
         <View style={styles.block}>
           <Text style={styles.itemLabel}>Photos</Text>
           <View style={styles.photos}>
-            <Avatar name={data.userName} color={colors.coralDeep} hidden={false} size={84} sprite="ranger" />
-            <Avatar name={`${data.userName} 2`} color={colors.pass} hidden={false} size={84} sprite="stargazer" palette="twilight" />
+            <Avatar name={data.userName} color={colors.coralDeep} size={84} sprite="ranger" />
+            <Avatar name={`${data.userName} 2`} color={colors.pass} size={84} sprite="stargazer" palette="twilight" />
             <View style={styles.emptyPhoto}>
               <Text style={styles.emptyPlus}>+</Text>
             </View>
@@ -83,8 +83,8 @@ export function MyProfileScreen() {
           </Pressable>
           <Text style={styles.description}>
             {data.voiceIntroSaved
-              ? 'Saved on this device. With Speed Running on, people hear this before they see you.'
-              : 'Not recorded yet. A voice intro lets people hear you before they see you.'}
+              ? 'Saved on this device. People can play it from your profile.'
+              : 'Not recorded yet. A voice intro lets people hear how you sound.'}
           </Text>
         </View>
       </SettingSection>
@@ -171,17 +171,6 @@ export function MyProfileScreen() {
         </SettingGroup>
 
         <SettingGroup title="Privacy">
-          <SettingChoice
-            label="Speed Running"
-            options={onOff}
-            value={data.blindAudition}
-            onChange={(blindAudition) => data.setSafety({ blindAudition })}
-            description={
-              data.blindAudition
-                ? 'Voices before faces: photos stay hidden until you play a voice note or finish a Co-op Board with that person.'
-                : 'Photos show right away. Turn it on to hear people before you see them.'
-            }
-          />
           <SettingChoice
             label="Invisibility Potion"
             options={[

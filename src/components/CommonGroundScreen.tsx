@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { demoUser } from '../data/mockData';
-import { discoverProfiles, photosRevealed } from '../store/demoState';
+import { discoverProfiles } from '../store/demoState';
 import { commonGroundHobbies, rankCommonGround } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
 import { fonts, spacing } from '../theme';
@@ -104,7 +104,6 @@ export function CommonGroundScreen() {
               key={match.profile.id}
               match={match}
               picked={selected}
-              hidden={!photosRevealed(data, match.profile.id)}
               onOpen={() => data.openPerson(match.profile.id)}
             />
           ))}

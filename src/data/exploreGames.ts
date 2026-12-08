@@ -40,14 +40,14 @@ export const activities: ActivityMeta[] = [
     id: 'voice',
     label: 'Voice Q&A',
     blurb: 'Hear their voice notes, record one back.',
-    rule: 'Voices before faces: with Speed Running on, this reveals photos.',
+    rule: 'Hear how they sound before you decide.',
     needsOnline: false,
   },
   {
     id: 'coop',
     label: 'Co-op Board',
     blurb: 'Add options, then pull away what you’re not into.',
-    rule: 'The first to lock in sets the boundary. With Speed Running on, finishing reveals photos.',
+    rule: 'The first to lock in sets the boundary.',
     needsOnline: false,
   },
 ];

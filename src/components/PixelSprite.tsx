@@ -95,7 +95,7 @@ const palettes: Record<'hero' | 'twilight' | 'mystery', Palette> = {
     c: colors.gold,
     W: colors.parchment,
   },
-  // Speed Running: a silhouette in the party colours, with no face.
+  // Someone with no portrait on their profile page: a silhouette in the party colours, with no face.
   mystery: {
     K: colors.ink,
     H: colors.twilightInk,

@@ -6,7 +6,6 @@ import { Avatar } from './Avatar';
 
 type Props = {
   profile: MockProfile;
-  hidden: boolean;
   size: number;
   selected?: boolean;
   // A short tag under the name, like "Online" or "Read the Room".
@@ -16,7 +15,7 @@ type Props = {
 };
 
 // One portrait in the Likes & Connections grids, with the first name underneath.
-export function PersonTile({ profile, hidden, size, selected = false, tag, accessibilityLabel, onPress }: Props) {
+export function PersonTile({ profile, size, selected = false, tag, accessibilityLabel, onPress }: Props) {
   const { colors } = useTheme();
   const styles = useStyles();
   const first = profile.name.split(' ')[0] ?? profile.name;
@@ -29,7 +28,7 @@ export function PersonTile({ profile, hidden, size, selected = false, tag, acces
       style={[styles.tile, { width: size + 8 }]}
     >
       <View style={[styles.ring, selected ? styles.ringOn : null]}>
-        <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.pass} hidden={hidden} size={size} />
+        <Avatar name={profile.name} profileId={profile.id} color={profile.photos[0] ?? colors.pass} size={size} />
       </View>
       <Text style={[styles.name, selected ? styles.nameOn : null]} numberOfLines={1}>
         {first}

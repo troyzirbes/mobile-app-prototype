@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { Animated, Pressable, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import { demoUser, getProfileById } from '../data/mockData';
-import { photosRevealed } from '../store/demoState';
 import { overlapScore } from '../store/matching';
 import { useAppStore } from '../store/useAppStore';
 import type { MockProfile } from '../types/demo';
@@ -36,7 +35,6 @@ export function PersonScreen() {
   }
   const firstName = profile.name.split(' ')[0] ?? profile.name;
   const shared = profile.interests.filter((interest) => demoUser.interests.includes(interest));
-  const hidden = !photosRevealed(data, profile.id);
   // Opened from Interested (wireframe 10bb): they already liked you, so the choice is Nope or Yeah.
   const incoming = data.incomingLikes.some((item) => item.id === profile.id);
   const verified = (data.verifiedUntil[profile.id] ?? 0) > Date.now();
@@ -86,7 +84,7 @@ export function PersonScreen() {
                     opacity: scrollX.interpolate({ inputRange: [0, travel], outputRange: [1, 0.45], extrapolate: 'clamp' }),
                   }}
                 >
-                  <ProfilePhotos profile={profile} hidden={hidden} width={card.width} height={card.height} />
+                  <ProfilePhotos profile={profile} width={card.width} height={card.height} />
                 </Animated.View>
               </View>
               <ProfileDetailsPanel
@@ -98,9 +96,7 @@ export function PersonScreen() {
                 shared={shared}
                 overlap={overlapScore(demoUser.interests, profile.interests)}
                 verified={verified}
-                hidden={hidden}
                 onToggle={toggleDetails}
-                onHeard={() => data.markVoiceHeard(profile.id)}
                 onChallenge={() => {
                   void data.issueChallenge(profile.id).then((ok) => {
                     if (ok) {
