@@ -10,12 +10,14 @@ type Props = {
   profileId?: string;
   sprite?: SpriteName;
   palette?: SpritePalette;
+  // A photo to show directly (your own photos on My Profile). Otherwise the profile's portrait.
+  photo?: number;
 };
 
 // Shows a person's Gemini portrait. Without one, it shows a pixel-art party member.
-export function Avatar({ name, size = 72, profileId, sprite, palette }: Props) {
+export function Avatar({ name, size = 72, profileId, sprite, palette, photo }: Props) {
   const styles = useStyles();
-  const portrait = profileId ? portraits[profileId] : undefined;
+  const portrait = photo ?? (profileId ? portraits[profileId] : undefined);
   if (portrait === undefined) {
     return (
       <View style={[styles.frame, { width: size, height: size }]}>

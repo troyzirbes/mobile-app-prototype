@@ -12,6 +12,9 @@ import { SettingChoice } from './SettingChoice';
 import { SettingGroup } from './SettingGroup';
 import { SettingSection } from './SettingSection';
 
+// The demo's own profile photos (Troy, the designer). They stay on the device like everything else.
+const myPhotos: number[] = [require('../../assets/me/troy-1.jpg'), require('../../assets/me/troy-2.jpg')];
+
 const onOff = [
   { label: 'Off', value: false },
   { label: 'On', value: true },
@@ -37,8 +40,8 @@ export function MyProfileScreen() {
         <View style={styles.block}>
           <Text style={styles.itemLabel}>Photos</Text>
           <View style={styles.photos}>
-            <Avatar name={data.userName} color={colors.coralDeep} size={84} sprite="ranger" />
-            <Avatar name={`${data.userName} 2`} color={colors.pass} size={84} sprite="stargazer" palette="twilight" />
+            <Avatar name={data.userName} color={colors.coralDeep} size={84} photo={myPhotos[0]} />
+            <Avatar name={`${data.userName} 2`} color={colors.pass} size={84} photo={myPhotos[1]} />
             <View style={styles.emptyPhoto}>
               <Text style={styles.emptyPlus}>+</Text>
             </View>
