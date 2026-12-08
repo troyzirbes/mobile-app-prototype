@@ -31,6 +31,7 @@ A local, on-device demo. No login, server, database, SMS, payments, photo upload
 | `design/dating-app.excalidraw` | Editable source of the wireframes (open at excalidraw.com) |
 | `design/dummy-profiles/`, `design/reference/` | Profile art and reference images |
 | `docs/cursor-handoff.md` | What Cursor knew when the project moved to Claude (Dec 5, 2026) |
+| `docs/portfolio-embed.md`, `.github/workflows/pages.yml` | The live demo on GitHub Pages (https://troyzirbes.github.io/mobile-app-prototype/, republished on every push to `main`) and the directions for embedding it on the portfolio site |
 | `docs/gemini-handoff.md`, `docs/briefs/` | Catch-up notes, design briefs, and decision records for Gemini, the concept designer |
 | `archive/` | Earlier experiments (energy card, swipe deck, discovery deck, mode wheel, astrolabe dial, overlap map, Aesthetic look-book, Co-op Scene pop-up, interactive Exploring games), kept for the case-study story; not type-checked |
 
