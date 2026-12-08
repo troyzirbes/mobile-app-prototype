@@ -33,6 +33,7 @@ import {
   type TrackPicks,
 } from './demoState';
 import { SAVE_VERSION, migrateSave } from './migrateSave';
+import { endPrivateLine, openPrivateLine } from './privateLine';
 
 const STORAGE_KEY = 'spark-local-demo-v4';
 
@@ -86,6 +87,8 @@ type Actions = {
   finishRound: (profileId: string, activity: ExploreActivity, round?: RoundRecord) => void;
   connectFromExploring: (profileId: string, intent: ConnectIntent) => void;
   saveConnectionNote: (profileId: string, note: string) => void;
+  openPrivateLine: (profileId: string) => void;
+  endPrivateLine: (profileId: string) => void;
   markHubSeen: () => void;
   notify: (message: string) => void;
 };
@@ -196,6 +199,8 @@ export const useAppStore = create<AppState>()(
       finishRound: (profileId, activity, round) => set(finishRound(get(), profileId, activity, round)),
       connectFromExploring: (profileId, intent) => set(apply(connectFromExploring(get(), profileId, intent, Date.now()))),
       saveConnectionNote: (profileId, note) => set(saveConnectionNote(get(), profileId, note)),
+      openPrivateLine: (profileId) => set(apply(openPrivateLine(get(), profileId, Date.now()))),
+      endPrivateLine: (profileId) => set(apply(endPrivateLine(get(), profileId))),
       markHubSeen: () => set(markHubSeen(get())),
       notify: (statusMessage) => set({ statusMessage, statusLink: null }),
     }),
@@ -229,6 +234,7 @@ export const useAppStore = create<AppState>()(
         skippedUntil: state.skippedUntil,
         explorations: state.explorations,
         connectionNotes: state.connectionNotes,
+        privateLines: state.privateLines,
         hubSeen: state.hubSeen,
         pacingEnabled: state.pacingEnabled,
         likesReceivedDay: state.likesReceivedDay,

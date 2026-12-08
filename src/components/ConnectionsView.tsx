@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { chatNeedsReply, photosRevealed } from '../store/demoState';
+import { relayNumber } from '../store/privateLine';
 import { useAppStore } from '../store/useAppStore';
 import type { ConnectIntent } from '../types/demo';
 import { fonts, radii, spacing } from '../theme';
@@ -8,6 +9,7 @@ import { makeStyles, useTheme } from '../useTheme';
 import { Avatar } from './Avatar';
 import { ContactIcon } from './ContactIcon';
 import { FilterRow } from './FilterRow';
+import { PrivateLineSheet } from './PrivateLineSheet';
 import { ScreenHeading } from './ScreenHeading';
 
 type Filter = 'Everyone' | ConnectIntent;
@@ -25,6 +27,8 @@ export function ConnectionsView({ onOpenChat }: Props) {
   const [filter, setFilter] = useState<Filter>('Everyone');
   const [noteFor, setNoteFor] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
+  const [lineFor, setLineFor] = useState<string | null>(null);
+  const lineChat = data.activeChats.find((chat) => chat.profile.id === lineFor);
   const chats = data.activeChats.filter(
     (chat) => filter === 'Everyone' || (data.connectionIntents[chat.profile.id] ?? 'Chat') === filter,
   );
@@ -33,7 +37,7 @@ export function ConnectionsView({ onOpenChat }: Props) {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <ScreenHeading
         title={`Reach out to your connections, ${data.userName}.`}
-        detail="People you connected with, and why. Chat any time, and keep a private note only you can see."
+        detail="People you connected with, and why. Chat any time, keep a private note only you can see, or open a private line to text from your phone without sharing your number."
       />
       <FilterRow options={filters} value={filter} onChange={setFilter} />
       {data.activeChats.length === 0 ? (
@@ -48,6 +52,7 @@ export function ConnectionsView({ onOpenChat }: Props) {
         const waiting = chatNeedsReply(chat);
         const note = data.connectionNotes[person.id];
         const editing = noteFor === person.id;
+        const line = data.privateLines[person.id];
         return (
           <View key={chat.id} style={styles.row}>
             <View style={styles.rowMain}>
@@ -101,6 +106,18 @@ export function ConnectionsView({ onOpenChat }: Props) {
                     <ContactIcon name="note" />
                     <Text style={styles.iconLabel}>Note</Text>
                   </Pressable>
+                  {line?.on ? null : (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`Open a private line with ${firstName}`}
+                      onPress={() => setLineFor(person.id)}
+                      hitSlop={6}
+                      style={styles.icon}
+                    >
+                      <ContactIcon name="line" />
+                      <Text style={styles.iconLabel}>Line</Text>
+                    </Pressable>
+                  )}
                 </View>
               </View>
             </View>
@@ -110,6 +127,24 @@ export function ConnectionsView({ onOpenChat }: Props) {
               </Text>
             ) : null}
             {!editing && note ? <Text style={styles.note}>Your note: {note}</Text> : null}
+            {line?.on ? (
+              <View style={styles.line}>
+                <ContactIcon name="line" size={18} />
+                <Text style={styles.lineText}>
+                  Private line on · <Text style={styles.lineNumber}>{line.number}</Text>
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`End your private line with ${firstName}`}
+                  onPress={() => data.endPrivateLine(person.id)}
+                  hitSlop={6}
+                >
+                  <Text style={styles.lineEnd}>End line</Text>
+                </Pressable>
+              </View>
+            ) : line ? (
+              <Text style={styles.lineEnded}>Private line ended. {line.number} no longer works.</Text>
+            ) : null}
             {editing ? (
               <View style={styles.noteEditor}>
                 <TextInput
@@ -142,6 +177,17 @@ export function ConnectionsView({ onOpenChat }: Props) {
           </View>
         );
       })}
+      {lineChat ? (
+        <PrivateLineSheet
+          theirName={lineChat.profile.name.split(' ')[0] ?? lineChat.profile.name}
+          number={relayNumber(lineChat.profile.id, (data.privateLines[lineChat.profile.id]?.opened ?? 0) + 1)}
+          onTurnOn={() => {
+            data.openPrivateLine(lineChat.profile.id);
+            setLineFor(null);
+          }}
+          onClose={() => setLineFor(null)}
+        />
+      ) : null}
     </ScrollView>
   );
 }
@@ -218,6 +264,36 @@ const useStyles = makeStyles(({ colors }) =>
       fontFamily: fonts.bodyBold,
       fontSize: 13,
       color: colors.sapphire,
+    },
+    line: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: spacing.sm,
+      backgroundColor: colors.chip,
+      borderRadius: radii.stamp,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+    },
+    lineText: {
+      flexShrink: 1,
+      fontFamily: fonts.body,
+      fontSize: 14,
+      color: colors.ink,
+    },
+    lineNumber: {
+      fontFamily: fonts.mono,
+      color: colors.sapphireDeep,
+    },
+    lineEnd: {
+      fontFamily: fonts.bodyBold,
+      fontSize: 13,
+      color: colors.sapphire,
+    },
+    lineEnded: {
+      fontFamily: fonts.body,
+      fontSize: 13,
+      color: colors.muted,
     },
     preview: {
       fontFamily: fonts.body,

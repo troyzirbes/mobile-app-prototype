@@ -83,8 +83,18 @@ export type DemoData = {
   explorations: Record<string, Exploration>;
   // Private notes you keep about a connection. Only you see them.
   connectionNotes: Record<string, string>;
+  // Private lines (Spark+): a relay number per connection so neither of you sees the other's real number.
+  privateLines: Record<string, PrivateLine>;
   // What the hub had already told you about, so "Here's what's buzzing" shows only what's new.
   hubSeen: HubSeen | null;
+};
+
+export type PrivateLine = {
+  on: boolean;
+  // The relay number for this pair. Ending the line retires it; turning it on again gets a new one.
+  number: string;
+  // How many times the line has been turned on, so each new line gets a new number.
+  opened: number;
 };
 
 export type HubSeen = { likes: string[]; turns: string[]; messages: string[] };
@@ -178,6 +188,7 @@ export function createInitialDemo(now = Date.now()): DemoData {
       ]),
     ),
     connectionNotes: {},
+    privateLines: {},
     hubSeen: null,
   };
 }
@@ -387,9 +398,14 @@ export function allowDM(data: DemoData, profileId: string, now: number): Step {
 }
 
 export function closeChat(data: DemoData, chatId: string): DemoData {
+  const closing = data.activeChats.find((chat) => chat.id === chatId);
   return {
     ...data,
     activeChats: data.activeChats.filter((chat) => chat.id !== chatId),
+    // Ending the chat ends its private line too.
+    privateLines: Object.fromEntries(
+      Object.entries(data.privateLines).filter(([id]) => id !== closing?.profile.id),
+    ),
   };
 }
 
@@ -515,6 +531,8 @@ export function blockProfile(data: DemoData, profileId: string): Step {
       exploringQueue: data.exploringQueue.filter((item) => item.id !== profileId),
       activeChats: data.activeChats.filter((chat) => chat.profile.id !== profileId),
       explorations: withoutExploration(data, profileId),
+      // Blocking ends a private line too: the relay number stops working.
+      privateLines: Object.fromEntries(Object.entries(data.privateLines).filter(([id]) => id !== profileId)),
       viewingProfileId: null,
     },
     ok: true,

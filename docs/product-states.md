@@ -54,7 +54,7 @@ A like from a search track costs 1. An intro note costs 3. Those are the only ch
 | Exploring | 10bc | "Your turn with" (they proposed something, or a round ended and you haven't decided) and "Start something with". Filters: Everyone, Online now. If After a like is Direct contact, a note says new likes skip Exploring. |
 | Let's explore | 10bd | Rules of engagement, then all five activities in one list (the picked one shows its own rule) and Watch it play. A line says rounds are staged in this demo. |
 | What do you think? | 10be | Opens on the round's results (each answer side by side, Same / Different). Connect with an intent is the main action; Propose another round and Part ways sit under "Not sure yet?". Something happen? holds Issue bot challenge (one a day) and Report & Block. |
-| Connections | 10c | Each connection with their intent, and chat, call, and note icons. Filters by intent. Call isn't in the demo and says so. The note is private and stays on the device. |
+| Connections | 10c | Each connection with their intent, and chat, call, note, and line icons. Filters by intent. Call isn't in the demo and says so. The note is private and stays on the device. **Line** opens a private line (below). |
 
 Activities (all free, all on the device). **In the demo every round is staged** (Troy's call, Dec 7, 2026): there's no second person, so instead of playing both sides, a short script plays out line by line under a "Staged demo" label (`src/store/stagedRound.ts`, `StagedPlayer`), then "What do you think?" shows the results. Reduce motion shows the whole round at once. The table describes how each activity works with a real match; the interactive versions are in `archive/2026-12-interactive-exploring/`.
 
@@ -65,6 +65,14 @@ Activities (all free, all on the device). **In the demo every round is staged** 
 | Never Have I Ever | Four statements: I have, or I haven't. |
 | Voice Q&A | Play one of their voice notes, then "record" an answer back (nothing is recorded). Reveals photos under Speed Running. |
 | Co-op Board | A prompt with eight options. Step 1: 20 seconds to add up to two words each (blocked-words check applies). Step 2: one shared board; either person taps to pull an option away for both. The first to lock in sets the boundary and the board freezes. Results show what you both kept and who pulled what. Reveals photos under Speed Running. Exploring only (the profile-screen Co-op button was retired Dec 7, 2026). |
+
+### Private line (Spark+, added Dec 8, 2026)
+
+Number masking for a connection: you text and call from your own phone through a relay number made for the two of you, and neither person sees the other's real number. A paid feature (Spark+), shown as unlocked in the demo. The principle (Troy's call, Dec 8, 2026): **safety stays free, convenience is paid**. Chatting in Spark already hides your number and is always free; Spark+ adds texting from your own phone.
+
+- **Both opt in, either can end it** (balance): the line opens only when both people turn it on. Either can tap **End line**; ending the chat or blocking ends it too. An ended number never works again, and turning the line on again gets a new one.
+- **History on both sides:** every text is kept on both phones and in the Spark chat, so nobody can quietly rewrite the conversation.
+- **In the demo:** Line opens a pop-up explaining the three points, then **Turn on the line** plays a staged script under "Staged demo" (both turn it on, the shared number appears, three texts go through it). **Keep the line on** turns it on and adds those texts to the Spark chat. The row then shows "Private line on · (555) 555-01NN · End line"; after ending, "Private line ended. … no longer works." Relay numbers are in the 555-0100 to 555-0199 range, which is set aside for fiction. No texts are sent. Logic is in `src/store/privateLine.ts`, saved as `privateLines`.
 
 ## Search tracks
 

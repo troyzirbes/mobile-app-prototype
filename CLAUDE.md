@@ -14,6 +14,7 @@ A local, on-device demo. No login, server, database, SMS, payments, photo upload
 - **Limited-Timers**: people in town for a **Limited Time** (the brand name for travel dates). They never appear on the map, only in the Limited-Timers drawer during their dates. Visit dates are counted from today (`visit()` in `src/data/limitedTime.ts`); never hard-code calendar dates in sample data. Don't call them "Explorers" (another company's term); the code still uses `isExplorer` / `explorerDates`. The **Exploring** relationship stage keeps its name (Troy's call, Dec 5, 2026): it describes a relationship, not a location, so it doesn't overlap with travelers.
 - **Find your guild**: on Home, type who you hope to meet and get the five best-fitting locals with reasons (`src/store/matchmaker.ts`, on-device word matching).
 - **Trust features**: Speed Running (photos hidden until a voice note or Co-op Board; was "blind audition", still `blindAudition` in the code), challenge authenticity, and the **Invisibility Potion** (makes you Invisible; was Incognito; still `isIncognito` in the code): nobody can find you and you can't use finding (Home, search styles, likes from discovery); Likes & Connections still work.
+- **Private line** (Spark+, Dec 8, 2026): number masking on Connections, so you can text from your phone without either person seeing the other's real number. Safety stays free (Spark chat never shows your number); convenience is paid. Both opt in, either can end it, history stays in the Spark chat. Staged in the demo; no texts are sent.
 
 **Source of truth for product rules:** `docs/product-states.md` and `src/store/demoState.ts`. If README text or an unused component disagrees, those two win; flag the disagreement to Troy.
 
@@ -64,7 +65,7 @@ Nothing open. Cleared Dec 5, 2026: Learning Stage leftovers renamed to Exploring
 npm install         # install packages
 npm run web         # run in the browser
 npm start           # Expo dev server for phone (Expo Go) or simulator
-npm test            # 73 tests: charisma, matching, Common Ground, Make a Scene, Adventure, Co-op Board, guild, demo state, exploring, save migration, navigation
+npm test            # 78 tests: charisma, matching, Common Ground, Make a Scene, Adventure, Co-op Board, private line, guild, demo state, exploring, save migration, navigation
 npm run typecheck   # TypeScript check
 ```
 

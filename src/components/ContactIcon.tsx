@@ -1,14 +1,14 @@
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../useTheme';
 
-export type ContactIconName = 'chat' | 'call' | 'note';
+export type ContactIconName = 'chat' | 'call' | 'note' | 'line';
 
 type Props = {
   name: ContactIconName;
   size?: number;
 };
 
-// Line icons for a connection row (wireframe 10c): chat, call, and a private note.
+// Line icons for a connection row (wireframe 10c): chat, call, a private note, and the private line (a lock).
 export function ContactIcon({ name, size = 22 }: Props) {
   const { colors } = useTheme();
   const stroke = colors.sapphire;
@@ -33,6 +33,15 @@ export function ContactIcon({ name, size = 22 }: Props) {
       {name === 'note' ? (
         <Path
           d="M4 20l1-4.5L15.5 5a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19zM13.5 7l3.5 3.5"
+          stroke={stroke}
+          strokeWidth={1.7}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+      ) : null}
+      {name === 'line' ? (
+        <Path
+          d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3M5.5 11h13v9h-13zM12 14.5v2"
           stroke={stroke}
           strokeWidth={1.7}
           strokeLinejoin="round"

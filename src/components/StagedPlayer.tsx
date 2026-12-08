@@ -13,11 +13,14 @@ type Props = {
   // The other person's first name, shown on their lines.
   theirName: string;
   onDone: () => void;
+  // What the banner says, when this isn't a round you'd play (like the private line).
+  intro?: string;
+  doneLabel?: string;
 };
 
 // The demo's rounds (Exploring activities, Adventure) are staged: a short script plays out line by line,
 // clearly labeled, so you see how it works without playing both sides. Give it a key per round.
-export function StagedPlayer({ beats, theirName, onDone }: Props) {
+export function StagedPlayer({ beats, theirName, onDone, intro, doneLabel = 'See how it went →' }: Props) {
   const styles = useStyles();
   const reduceMotion = useAppStore((state) => state.reduceMotion);
   const total = beats.length;
@@ -37,7 +40,7 @@ export function StagedPlayer({ beats, theirName, onDone }: Props) {
       <View style={styles.banner}>
         <Text style={styles.bannerKicker}>Staged demo</Text>
         <Text style={styles.bannerText}>
-          This round plays itself so you can see how it works. With a real match, you'd each play your own side.
+          {intro ?? "This round plays itself so you can see how it works. With a real match, you'd each play your own side."}
         </Text>
       </View>
 
@@ -65,7 +68,7 @@ export function StagedPlayer({ beats, theirName, onDone }: Props) {
 
       {done ? (
         <Pressable accessibilityRole="button" onPress={onDone} style={styles.primary}>
-          <Text style={styles.primaryText}>See how it went →</Text>
+          <Text style={styles.primaryText}>{doneLabel}</Text>
         </Pressable>
       ) : (
         <Pressable accessibilityRole="button" onPress={() => setShown(total)} style={styles.secondary}>
